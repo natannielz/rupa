@@ -1,0 +1,34 @@
+<script setup lang="ts">
+import type { ProyekLengkap } from '~/composables/usePortofolio'
+
+// Shared by the showcase and every member design; the design colours it through --mat.
+defineProps<{ proyek: ProyekLengkap }>()
+const emit = defineEmits<{ lihat: [proyek: ProyekLengkap] }>()
+</script>
+
+<template>
+  <article>
+    <div class="mat" :style="{ '--mat': proyek.pemilik.colors.bg, '--ink': proyek.pemilik.colors.ink }">
+      <img v-if="proyek.image" :src="proyek.image" :alt="`Tampilan ${proyek.title}`" loading="lazy">
+      <strong v-else aria-hidden="true">{{ proyek.title }}</strong>
+    </div>
+    <h3><NuxtLink :to="`/showcase/${proyek.alamat}`">{{ proyek.title }}</NuxtLink></h3>
+    <p>{{ proyek.description }}</p>
+    <slot />
+    <button type="button" :aria-label="`Lihat cepat ${proyek.title}`" @click="emit('lihat', proyek)">Lihat cepat</button>
+  </article>
+</template>
+
+<style scoped>
+article { position: relative; display: grid; gap: 10px; align-content: start; justify-items: start; text-align: left; min-width: 0; }
+.mat { width: 100%; aspect-ratio: 16 / 10.5; padding: 7% 7% 0; background: var(--mat); overflow: hidden; margin-bottom: 6px; }
+.mat img { width: 100%; height: 100%; object-fit: cover; object-position: top left; box-shadow: 0 10px 34px rgb(20 27 52 / 0.25); transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.mat strong { color: var(--ink); font-size: 2.6rem; line-height: 1; letter-spacing: -0.04em; }
+article:hover .mat img { transform: translateY(-3%) rotate(-1.2deg); }
+h3 { font-size: 1.5rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+h3 a { text-decoration: none; }
+h3 a:hover { text-decoration: underline; }
+/* The whole card opens the detail page; the button stays on top of it. */
+h3 a::after { content: ''; position: absolute; inset: 0; }
+button { position: relative; min-height: 44px; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+</style>

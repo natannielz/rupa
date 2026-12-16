@@ -36,8 +36,8 @@ export function band(ctx: BaseAudioContext, out: AudioNode) {
   }
 }
 
-/** Starts playing; call it from a click. Returns the stop function. */
-export function playMusic() {
+/** Starts playing; call it from a click, because browsers block sound before one. */
+export function createMusic() {
   const ctx = new AudioContext()
   const master = new GainNode(ctx, { gain: 0 })
   master.gain.linearRampToValueAtTime(0.8, ctx.currentTime + 1)
@@ -49,10 +49,10 @@ export function playMusic() {
   const fill = () => { while (next < ctx.currentTime + BAR * 2) { write(bar++, next); next += BAR } }
   fill()
   const timer = setInterval(fill, 500)
-  return () => {
-    clearInterval(timer)
-    master.gain.cancelScheduledValues(ctx.currentTime)
-    master.gain.setTargetAtTime(0, ctx.currentTime, 0.12)
-    setTimeout(() => ctx.close(), 700)
+  return {
+    // The context's clock stops too, so the song continues from the same note.
+    pause: () => ctx.suspend(),
+    play: () => ctx.resume(),
+    close: () => { clearInterval(timer); return ctx.close() },
   }
 }

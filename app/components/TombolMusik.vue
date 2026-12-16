@@ -1,19 +1,21 @@
 <script setup lang="ts">
-import { playMusic } from '~/rupa/musik'
+import { createMusic } from '~/rupa/musik'
 
-let stop: (() => void) | undefined
+// Nothing plays until the first press; leaving the page stops the music.
+let music: ReturnType<typeof createMusic> | undefined
 const on = ref(false)
 function toggle() {
   on.value = !on.value
-  if (on.value) stop = playMusic()
-  else stop?.()
+  if (!music) music = createMusic()
+  else if (on.value) music.play()
+  else music.pause()
 }
-onBeforeUnmount(() => { if (on.value) stop?.() })
+onBeforeUnmount(() => music?.close())
 </script>
 
 <template>
-  <button type="button" class="musik" :aria-pressed="on" @click="toggle">
-    <span class="nada" :class="{ on }" aria-hidden="true"><i /><i /><i /></span>{{ on ? 'Matikan musik' : 'Putar musik' }}
+  <button type="button" class="musik" @click="toggle">
+    <span class="nada" :class="{ on }" aria-hidden="true"><i /><i /><i /></span>{{ on ? 'Jeda musik' : 'Putar musik' }}
   </button>
 </template>
 

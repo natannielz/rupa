@@ -12,6 +12,7 @@ const anggota: Anggota = {
   projects: [
     {
       title: 'Unit Toko',
+      kategori: 'Bisnis',
       year: '2026',
       description: 'Platform operasional toko koperasi untuk cabang BNI, dari katalog sampai invoice. Proyek capstone yang masih dikerjakan.',
       tech: ['C#', '.NET', 'Next.js', 'MongoDB'],
@@ -24,6 +25,7 @@ const anggota: Anggota = {
     },
     {
       title: 'WareHouse',
+      kategori: 'Bisnis',
       year: '2026',
       description: 'Sistem manajemen gudang untuk Warung Pakpahan. Stok berubah sendiri setiap ada barang masuk atau keluar.',
       tech: ['Laravel', 'Blade', 'Alpine.js', 'Chart.js'],
@@ -35,6 +37,7 @@ const anggota: Anggota = {
     },
     {
       title: 'BagiPangan',
+      kategori: 'Sosial',
       year: '2026',
       description: 'Platform yang menyalurkan makanan berlebih dari donatur ke penerima, supaya tidak terbuang.',
       tech: ['Laravel', 'Alpine.js', 'Tailwind CSS'],
@@ -46,6 +49,7 @@ const anggota: Anggota = {
     },
     {
       title: 'Infrastructure Builder',
+      kategori: 'Alat',
       year: '2026',
       description: 'Kanvas untuk menggambar arsitektur jaringan: seret komponennya, sambungkan, lalu lihat datanya mengalir.',
       tech: ['React', 'Tailwind CSS', 'Vite'],
@@ -56,6 +60,7 @@ const anggota: Anggota = {
     },
     {
       title: 'Weight of the World',
+      kategori: 'Cerita',
       year: '2025',
       description: 'Ulasan lagu NieR: Automata dalam bentuk cerita yang dibuka dengan gulir, lengkap dengan adegan 3D.',
       tech: ['React', 'React Three Fiber', 'Framer Motion'],
@@ -73,6 +78,9 @@ const anggota: Anggota = {
     { role: 'Koordinator Logistik Paskah', period: '2024' },
     { role: 'Koordinator Logistik Natal', period: '2023' },
   ],
+
+  github: 'natannielz',
+  repos: ['Capstone', 'rupa', 'WareHouse_Website', 'BagiPangan_Proto', 'Network-Visual', 'The-weight-of-the-world', 'Ticket_Bus'],
 
   links: [
     { label: 'GitHub', url: 'https://github.com/natannielz' },

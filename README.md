@@ -15,13 +15,19 @@ Portofolio kelompok yang dibuka oleh objek 3D dari lembaran kertas.
 
 ## Tentang proyek
 
-Rupa adalah web portofolio kelompok untuk mata kuliah UI Lanjut. Tiap anggota punya halamannya sendiri yang berisi foto, penjelasan diri, proyek, dan pengalaman. Web ini hanya front end: tidak ada login, server, atau database. Semua isi ditulis di file anggota, lalu dibangun menjadi HTML statis.
+Rupa adalah web portofolio kelompok untuk mata kuliah UI Lanjut. Tiap anggota punya halamannya sendiri yang berisi foto, penjelasan diri, proyek, dan pengalaman. Web ini hanya front end: tidak ada login, server, atau database. Isi ditulis di file anggota lalu dibangun menjadi HTML statis, sedangkan daftar repo diambil langsung dari GitHub API di browser.
+
+Tempat setiap syarat Tugas Besar dikerjakan ada di [docs/tugas-besar.md](docs/tugas-besar.md).
 
 ## Fitur utama
 
 - **Beranda**: satu layar penuh tanpa gulir. 280 lembar kertas 3D menulis nama anggota bergantian, dengan warna masing-masing. Menyorot satu nama menahan animasi di nama itu, dan ada tombol jeda.
-- **Halaman anggota**: `/p/<nama>`, tiap orang punya desain sendiri.
-- **Halaman Yonathan**: papan jepit 3D yang lembarannya terbalik mengikuti gulir, satu bagian dan satu halaman untuk tiap proyek, dan musik yang dibuat langsung oleh browser.
+- **Tim**: enam punggung buku berwarna yang terbuka saat disorot.
+- **Showcase**: proyek kelompok dengan pencarian, filter kategori, dan lihat cepat. Tab kedua menampilkan repo GitHub tiap anggota.
+- **Detail**: satu halaman untuk tiap proyek, dengan tab dan data terbaru dari GitHub.
+- **Kontak**: form dengan pemeriksaan isian dan konfirmasi. Pesan dikirim sebagai issue di GitHub.
+- **Halaman anggota**: `/p/<nama>`, tiap orang punya desain sendiri di dalam kerangka yang sama.
+- **Halaman Yonathan**: papan jepit 3D yang lembarannya terbalik mengikuti gulir, versi ringan untuk HP, dan musik dengan tombol putar dan jeda.
 - **Anggota terdaftar otomatis**: file data di `app/anggota` langsung muncul di beranda.
 - **Aksesibilitas**: mode kurangi gerak dihormati, isi tetap terbaca tanpa WebGL, musik baru berbunyi setelah tombolnya ditekan.
 
@@ -33,18 +39,19 @@ Portofolio Yonathan sudah terisi, kecuali foto. Rayhan, Charles, Fahry, Farhan, 
 
 | Anggota | Isi | Tampilan | Gaya awal |
 |---|---|---|---|
-| M Rayhan Garci | `app/anggota/rayhan.ts` | `app/pages/p/rayhan.vue` | Nama raksasa, isi tiga kolom |
-| Charles Prayoga | `app/anggota/charles.ts` | `app/pages/p/charles.vue` | Pameran yang digeser ke samping |
-| Fahry | `app/anggota/fahry.ts` | `app/pages/p/fahry.vue` | Poster di tengah dengan foto bulat |
-| Farhan | `app/anggota/farhan.ts` | `app/pages/p/farhan.vue` | Papan mosaik |
-| Fathir | `app/anggota/fathir.ts` | `app/pages/p/fathir.vue` | Layar terbelah |
+| M Rayhan Garci | `app/anggota/rayhan.ts` | `app/desain/rayhan.vue` | Laut dengan gelombang bergerak |
+| Charles Prayoga | `app/anggota/charles.ts` | `app/desain/charles.vue` | Galeri seni yang digeser ke samping |
+| Fahry | `app/anggota/fahry.ts` | `app/desain/fahry.vue` | Poster dengan sinar berputar |
+| Farhan | `app/anggota/farhan.ts` | `app/desain/farhan.vue` | Papan widget dengan jam |
+| Fathir | `app/anggota/fathir.ts` | `app/desain/fathir.vue` | Layar terbelah dengan daftar isi |
 
 1. Buat branch, misalnya `feat/portofolio-fahry`.
 2. Taruh foto dan gambar proyek di `public/anggota/fahry/`. Foto paling pas berbentuk tegak 4:5. Usahakan di bawah 300 KB.
 3. Isi file data. Contoh tiap bagian ada di komentarnya. Kotak bergaris putus di halaman hilang sendiri setelah bagiannya terisi.
-4. Ubah file tampilan sesukamu. Desain yang ada hanya titik awal.
-5. Hapus baris `draft: true`, lalu jalankan `npm run dev` untuk melihat hasilnya dan `npm test` untuk memeriksa isinya.
-6. Buat PR ke `main`.
+4. Isi `github` dengan username-mu supaya repo-mu tampil. Kalau hanya sebagian yang boleh tampil, tulis namanya di `repos`. Fork dan repo yang namanya berisi NIM tidak ditampilkan.
+5. Ubah file tampilan sesukamu. Desain yang ada hanya titik awal. Pertahankan prop `p`, emit `lihat`, dan slot `repo`.
+6. Hapus baris `draft: true`, lalu jalankan `npm run dev` untuk melihat hasilnya dan `npm test` untuk memeriksa isinya.
+7. Buat PR ke `main`.
 
 Contoh yang sudah terisi: [app/anggota/yonathan.ts](app/anggota/yonathan.ts). Anggota baru membutuhkan dua file dengan nama yang sama, satu di tiap folder itu.
 
@@ -55,30 +62,35 @@ Repo ini public, jadi jangan menulis nomor telepon, alamat rumah, atau data lain
 | Lapisan | Teknologi | Versi | Kegunaan |
 |---|---|---|---|
 | Frontend | Nuxt, Vue | 4.7, 3.5 | Halaman dan pembuatan HTML statis |
+| API | GitHub REST API | | Repo publik tiap anggota, tanpa kunci |
 | 3D | Three.js | 0.187.0 | Dinding kertas dan papan jepit, dimuat setelah halaman terbaca |
 | Huruf | Mona Sans Variable | 5.x (Fontsource) | Lebar dan tebalnya berbeda di tiap halaman |
-| Testing | `node:test` | bawaan Node | Bentuk 3D dan isi data anggota |
+| Testing | `node:test` | bawaan Node | Bentuk 3D, data anggota, filter, pembacaan API, dan form |
 | CI | GitHub Actions | | Typecheck, build, tes |
 
 ## Arsitektur
 
 ```mermaid
 flowchart LR
-  F[app/anggota/nama.ts] --> B[npm run build]
+  F[app/anggota/nama.ts] --> C[usePortofolio]
+  C --> B[npm run build]
   G[public/anggota/nama/] --> B
   B --> H[HTML statis di .output/public]
   H --> P[Pengunjung]
   H -. dimuat belakangan .-> T[Objek 3D Three.js]
+  A[GitHub API] -. dari browser .-> H
 ```
 
 ## Alur utama
 
 ```mermaid
 flowchart LR
-  L[Beranda: nama anggota] --> H["/p/nama: foto, proyek, pengalaman"]
-  H --> L
-  H --> Y["/p/yonathan/proyek: satu halaman per proyek"]
-  H --> K[GitHub dan LinkedIn]
+  L[Beranda] --> S[Showcase] --> D[Detail proyek]
+  L --> H["/p/nama: halaman anggota"]
+  T[Tim] --> H
+  H --> D
+  D --> H
+  K[Kontak] --> G[Issue di GitHub]
 ```
 
 ## Model data
@@ -89,7 +101,10 @@ Satu file per anggota dengan bentuk `Anggota` di [shared/portfolio.ts](shared/po
 
 ![Beranda](docs/gambar/beranda.png)
 ![Halaman Yonathan](docs/gambar/yonathan.png)
-![Halaman proyek](docs/gambar/proyek.png)
+![Tim](docs/gambar/tim.png)
+![Showcase](docs/gambar/showcase.png)
+![Detail proyek](docs/gambar/proyek.png)
+![Kontak](docs/gambar/kontak.png)
 ![Lima halaman template](docs/gambar/template.png)
 
 Rancangan animasi per adegan ada di [docs/storyboard.html](docs/storyboard.html). Buka di browser.
@@ -115,12 +130,14 @@ VPS masih menjalankan versi lama yang memakai login. Jangan jalankan perintah pe
 |---|---|
 | `app/anggota` | Isi portofolio, satu file per anggota |
 | `public/anggota` | Foto dan gambar proyek, satu folder per anggota |
-| `app/pages` | Beranda, dan satu halaman per anggota di `p/` |
-| `app/components` | Kanvas 3D, foto, tombol musik, dan kotak isian |
+| `app/pages` | Beranda, Tim, Showcase, Detail, Kontak, dan kerangka halaman anggota |
+| `app/desain` | Tampilan halaman, satu file per anggota |
+| `app/composables` | Satu sumber data, filter, dan pengambilan GitHub API |
+| `app/components` | Menu, kartu, tab, modal, daftar repo, kanvas 3D, dan tombol musik |
 | `app/rupa` | Bentuk, adegan, mesin 3D, papan jepit, dan musik |
 | `shared` | Tipe data anggota, pilihan bentuk dan warna |
 | `scripts` | Pembuat storyboard |
-| `test` | Tes bentuk 3D dan isi data anggota |
+| `test` | Tes bentuk 3D, data anggota, filter, API, dan form |
 
 ## Pemeriksaan & CI
 
@@ -132,11 +149,13 @@ Branch `feat/`, `fix/`, atau `docs/`, lalu PR ke `main`. Belum ada deploy otomat
 
 ## Peta jalan
 
-- **Selesai**: beranda satu layar, portofolio Yonathan (tanpa foto), template untuk lima anggota lain.
+- **Selesai**: halaman wajib Tugas Besar, GitHub API, beranda satu layar, portofolio Yonathan (tanpa foto), template untuk lima anggota lain.
 - **Berikutnya**: foto Yonathan, isi portofolio anggota lain, pemasangan di VPS.
 
 ## Keterbatasan & catatan
 
+- GitHub API tanpa login dibatasi 60 permintaan per jam untuk satu jaringan.
+- Pesan dari form Kontak bisa dibaca umum dan membutuhkan akun GitHub.
 - Mengubah isi berarti mengubah file lalu membangun ulang situs.
 - Proyek tanpa gambar tampil sebagai kartu judul di lembaran 3D.
 - Gambar proyek Yonathan diambil dari aplikasi yang dijalankan lokal dengan data contoh.

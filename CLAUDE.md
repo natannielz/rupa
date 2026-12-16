@@ -1,6 +1,6 @@
 # Rupa
 
-Web portofolio kelompok untuk mata kuliah UI Lanjut. Front end saja: Nuxt 4 (Vue) yang dibangun jadi HTML statis, dan Three.js. Tidak ada login, server, database, atau API AI.
+Web portofolio kelompok untuk mata kuliah UI Lanjut. Front end saja: Nuxt 4 (Vue) yang dibangun jadi HTML statis, dan Three.js. Tidak ada login, server, database, atau API AI. Satu-satunya API adalah GitHub REST API yang dipanggil dari browser.
 
 ## Perintah
 - `npm run dev`: server lokal di port 3000. Tidak butuh `.env`.
@@ -8,8 +8,11 @@ Web portofolio kelompok untuk mata kuliah UI Lanjut. Front end saja: Nuxt 4 (Vue
 - `npm run storyboard`: buat ulang `docs/storyboard.html`. Jalankan setiap kali `app/rupa/shapes.ts` atau `app/rupa/scenes.ts` berubah.
 
 ## Aturan proyek
-- Tiap anggota punya dua file bernama sama: isi di `app/anggota/<nama>.ts` dan tampilan di `app/pages/p/<nama>.vue` (Yonathan memakai folder `app/pages/p/yonathan/`). Gambarnya di `public/anggota/<nama>/`. Cara mengisi ada di README.
-- Desain tiap anggota sengaja berbeda; jangan disatukan jadi satu komponen. Isi anggota lain diisi pemiliknya. `draft: true` berarti belum diisi.
+- Semua data lewat `app/composables/usePortofolio.ts`: anggota, proyek, filter, dan GitHub API. Logika murninya ada di `shared/portfolio.ts` dan dites di `test/data.test.ts`.
+- Tiap anggota punya dua file bernama sama: isi di `app/anggota/<nama>.ts` dan tampilan di `app/desain/<nama>.vue`, yang dimuat `app/pages/p/[slug].vue`. Kontraknya: prop `p`, emit `lihat`, slot `repo`. Gambarnya di `public/anggota/<nama>/`.
+- Desain tiap anggota sengaja berbeda; jangan disatukan. Isi anggota lain diisi pemiliknya. `draft: true` berarti belum diisi.
+- Repo Yonathan yang tampil dipilih di `repos`; jangan menampilkan semuanya.
+- Syarat Tugas Besar dan letak pengerjaannya ada di `docs/tugas-besar.md`; perbarui kalau strukturnya berubah.
 - Kalau tipe `Anggota` di `shared/portfolio.ts` berubah, sesuaikan juga file di `app/anggota` dan `test/anggota.test.ts`.
 - Bentuk ada di `app/rupa/shapes.ts` (fungsi murni), urutan adegan di `app/rupa/scenes.ts`, penggambaran di `app/rupa/stage.ts`. Beranda dan storyboard membaca sumber yang sama. Papan jepit 3D Yonathan ada di `app/rupa/papan.ts`.
 - `app/rupa/stage.ts` dan `app/rupa/papan.ts` hanya boleh diimpor secara dinamis supaya Three.js tidak ikut bundel awal.

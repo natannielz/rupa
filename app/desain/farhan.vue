@@ -1,0 +1,104 @@
+<script setup lang="ts">
+import type { AnggotaLengkap, ProyekLengkap } from '~/composables/usePortofolio'
+
+// Halaman Farhan: papan widget. Semua bagian terlihat sekaligus, dan jamnya benar-benar berjalan.
+// Isinya dari app/anggota/farhan.ts. Tampilan di file ini bebas kamu ubah.
+// Yang tetap: prop `p`, emit `lihat` untuk lihat cepat proyek, dan slot `repo` untuk repo GitHub.
+const { p } = defineProps<{ p: AnggotaLengkap }>()
+const emit = defineEmits<{ lihat: [proyek: ProyekLengkap] }>()
+
+// The clock starts in the browser, so the static HTML never shows a stale time.
+const jam = ref<Date>()
+let detak: ReturnType<typeof setInterval>
+onMounted(() => { jam.value = new Date(); detak = setInterval(() => { jam.value = new Date() }, 1000) })
+onBeforeUnmount(() => clearInterval(detak))
+const jarum = computed(() => {
+  const d = jam.value
+  return d ? [(d.getHours() % 12) * 30 + d.getMinutes() / 2, d.getMinutes() * 6, d.getSeconds() * 6] : [305, 60, 180]
+})
+</script>
+
+<template>
+  <div class="papan">
+    <section class="nama">
+      <h1>{{ p.name }}</h1>
+      <p v-if="p.role">{{ p.role }}</p>
+    </section>
+    <section class="foto"><FotoAnggota :data="p" /></section>
+    <section class="objek"><RupaObjek :shape="p.rupa" :ink="p.colors.ink" /></section>
+    <section class="jam">
+      <svg viewBox="-50 -50 100 100" role="img" aria-label="Jam saat ini">
+        <line v-for="n in 12" :key="n" y1="-45" :y2="n % 3 ? -41 : -36" :transform="`rotate(${n * 30})`" />
+        <line y2="-24" class="tebal" :transform="`rotate(${jarum[0]})`" />
+        <line y2="-36" class="tebal" :transform="`rotate(${jarum[1]})`" />
+        <line y1="8" y2="-40" class="detik" :transform="`rotate(${jarum[2]})`" />
+        <circle r="3.4" />
+      </svg>
+    </section>
+    <section class="bio">
+      <p v-if="p.bio">{{ p.bio }}</p>
+        <SlotIsi v-else>Tempat cerita singkat tentang Farhan</SlotIsi>
+    </section>
+    <section class="proyek">
+      <h2>Proyek</h2>
+      <div>
+        <KartuProyek v-for="k in p.projects" :key="k.alamat" :proyek="k" @lihat="emit('lihat', k)" />
+        <template v-if="!p.projects.length">
+          <SlotIsi>Proyek pertama</SlotIsi>
+          <SlotIsi>Proyek kedua</SlotIsi>
+        </template>
+      </div>
+    </section>
+    <section class="pengalaman">
+      <h2>Pengalaman</h2>
+      <div v-for="e in p.experience" :key="e.role + e.period"><h3>{{ e.role }}</h3><p>{{ [e.place, e.period].filter(Boolean).join(', ') }}</p><p v-if="e.description">{{ e.description }}</p></div>
+        <SlotIsi v-if="!p.experience.length">Organisasi, kepanitiaan, atau magang</SlotIsi>
+    </section>
+    <section class="kontak">
+      <h2>Kontak</h2>
+      <a v-for="l in p.links" :key="l.url" :href="l.url" target="_blank" rel="noopener">{{ l.label }}</a>
+        <SlotIsi v-if="!p.links.length">GitHub atau LinkedIn</SlotIsi>
+    </section>
+    <section class="repo">
+      <h2>Repo GitHub</h2>
+      <slot name="repo" />
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.papan {
+  padding: 14px; background: var(--ink); display: grid; gap: 14px;
+  grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(300px, 44svh);
+  grid-template-areas:
+    'nama nama nama nama nama foto foto foto objek objek objek objek'
+    'jam jam jam bio bio foto foto foto proyek proyek proyek proyek'
+    'kontak kontak kontak pengalaman pengalaman pengalaman pengalaman pengalaman proyek proyek proyek proyek'
+    'repo repo repo repo repo repo repo repo repo repo repo repo';
+}
+section { position: relative; min-width: 0; padding: 24px; border-radius: 26px; background: var(--kertas); overflow: hidden; display: grid; gap: 14px; align-content: start; }
+.nama { grid-area: nama; background: #ffd649; align-content: end; }
+/* Dot grid, like the paper a wireframe starts on. */
+.nama::before { content: ''; position: absolute; inset: 0; background: radial-gradient(var(--ink) 1.6px, transparent 2px) 0 0 / 22px 22px; mask: linear-gradient(#000, transparent 70%); }
+.foto { grid-area: foto; padding: 0; background: var(--bg); }
+.foto :deep(.foto) { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+.objek { grid-area: objek; background: var(--bg); }
+.jam { grid-area: jam; background: #e2347c; place-items: center; align-content: center; }
+.jam svg { width: min(100%, 230px); stroke: #fff; stroke-width: 2; stroke-linecap: round; fill: #fff; }
+.tebal { stroke-width: 5; }
+.detik { stroke: #ffd649; }
+.bio { grid-area: bio; white-space: pre-line; }
+.proyek { grid-area: proyek; }
+.proyek > div { display: grid; gap: 20px; }
+.pengalaman { grid-area: pengalaman; }
+.kontak { grid-area: kontak; background: #b9e2cd; }
+.repo { grid-area: repo; background: var(--bg); }
+h1 { position: relative; color: var(--ink); font-size: clamp(4rem, 10vw, 11rem); font-weight: 600; letter-spacing: -0.07em; line-height: 0.85; }
+h2 { font-size: 1.5rem; font-weight: 650; }
+h3 { font-size: 1.15rem; }
+@media (max-width: 900px) {
+  .papan { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-template-areas: 'nama nama' 'foto objek' 'foto jam' 'bio bio' 'proyek proyek' 'pengalaman pengalaman' 'kontak kontak' 'repo repo'; }
+  .nama { min-height: 240px; }
+  .objek, .jam { min-height: 170px; }
+}
+</style>

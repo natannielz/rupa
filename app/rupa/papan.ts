@@ -12,7 +12,6 @@ const { clamp, lerp, smoothstep } = MathUtils
 const W = 2.84
 const H = 3.75
 const TOP = 1.95
-const ROWS = 28
 const TEX = { w: 896, h: 1184 }
 const FONT = '"Mona Sans Variable", sans-serif'
 
@@ -36,6 +35,7 @@ const slab = (w: number, h: number, r: number, depth: number) =>
 
 async function draw(canvas: HTMLCanvasElement, s: Lembar) {
   const c = canvas.getContext('2d')!
+  c.scale(canvas.width / TEX.w, canvas.height / TEX.h)
   await document.fonts.load(`700 80px ${FONT}`).catch(() => {})
   const img = s.image ? await loadImage(s.image).catch(() => undefined) : undefined
   c.fillStyle = '#fff'
@@ -97,8 +97,11 @@ async function draw(canvas: HTMLCanvasElement, s: Lembar) {
 /** `read` is called every frame: `page` is the sheet on top, fractions are mid-flip; `yaw` turns the board. */
 export function createPapan(canvas: HTMLCanvasElement, sheets: Lembar[], read: () => { page: number, yaw: number }) {
   const still = matchMedia('(prefers-reduced-motion: reduce)')
+  // Phones get half-size textures, fewer bends, no shadows and 30 frames a second.
+  const light = matchMedia('(max-width: 760px), (pointer: coarse)').matches
+  const ROWS = light ? 14 : 28
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true })
-  renderer.shadowMap.enabled = true
+  renderer.shadowMap.enabled = !light
   renderer.shadowMap.type = PCFShadowMap
   const trash: { dispose(): void }[] = [renderer]
   const keep = <T extends { dispose(): void }>(x: T) => { trash.push(x); return x }
@@ -164,7 +167,7 @@ export function createPapan(canvas: HTMLCanvasElement, sheets: Lembar[], read: (
 
   const back = keep(new MeshStandardMaterial({ color: '#f4f6f9', roughness: 0.9, side: BackSide }))
   const pages = sheets.map((s, i) => {
-    const tex = Object.assign(document.createElement('canvas'), { width: TEX.w, height: TEX.h })
+    const tex = Object.assign(document.createElement('canvas'), { width: TEX.w / (light ? 2 : 1), height: TEX.h / (light ? 2 : 1) })
     const map = keep(new CanvasTexture(tex))
     map.colorSpace = SRGBColorSpace
     map.anisotropy = 8
@@ -211,7 +214,7 @@ export function createPapan(canvas: HTMLCanvasElement, sheets: Lembar[], read: (
   const resize = () => {
     const { clientWidth: w, clientHeight: h } = canvas
     if (!w || !h) return
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
+    renderer.setPixelRatio(Math.min(devicePixelRatio, light ? 1.5 : 2))
     renderer.setSize(w, h, false)
     camera.aspect = w / h
     camera.updateProjectionMatrix()
@@ -231,6 +234,7 @@ export function createPapan(canvas: HTMLCanvasElement, sheets: Lembar[], read: (
   function render(now: number) {
     frame = requestAnimationFrame(render)
     if (!visible) { last = 0; return }
+    if (light && last && now - last < 30) return
     const dt = last ? Math.min((now - last) / 1000, 0.1) : 0.016
     last = now
     clock += dt

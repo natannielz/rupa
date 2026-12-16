@@ -1,0 +1,71 @@
+<script setup lang="ts">
+import type { AnggotaLengkap, ProyekLengkap } from '~/composables/usePortofolio'
+
+// Halaman M Rayhan Garci: laut. Nama raksasa mengapung di atas tiga lapis gelombang yang terus bergerak.
+// Isinya dari app/anggota/rayhan.ts. Tampilan di file ini bebas kamu ubah.
+// Yang tetap: prop `p`, emit `lihat` untuk lihat cepat proyek, dan slot `repo` untuk repo GitHub.
+defineProps<{ p: AnggotaLengkap }>()
+const emit = defineEmits<{ lihat: [proyek: ProyekLengkap] }>()
+</script>
+
+<template>
+  <div>
+    <header>
+      <div class="objek"><RupaObjek :shape="p.rupa" :ink="p.colors.ink" /></div>
+      <h1>{{ p.name }}</h1>
+      <!-- Each wave is twice as wide as it needs to be, so sliding it by half loops without a seam. -->
+      <svg v-for="n in 3" :key="n" class="ombak" :class="`o${n}`" viewBox="0 0 2400 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 50Q150 0 300 50T600 50T900 50T1200 50T1500 50T1800 50T2100 50T2400 50V120H0Z" />
+      </svg>
+    </header>
+
+    <div class="kolom">
+      <section>
+        <FotoAnggota :data="p" />
+        <p v-if="p.role" class="peran">{{ p.role }}</p>
+        <p v-if="p.bio" class="bio">{{ p.bio }}</p>
+        <SlotIsi v-else>Tempat cerita singkat tentang Rayhan</SlotIsi>
+      </section>
+      <section>
+        <h2>Proyek</h2>
+        <KartuProyek v-for="k in p.projects" :key="k.alamat" :proyek="k" @lihat="emit('lihat', k)" />
+        <template v-if="!p.projects.length">
+          <SlotIsi>Proyek pertama</SlotIsi>
+          <SlotIsi>Proyek kedua</SlotIsi>
+        </template>
+      </section>
+      <section>
+        <h2>Pengalaman</h2>
+        <div v-for="e in p.experience" :key="e.role + e.period"><h3>{{ e.role }}</h3><p>{{ [e.place, e.period].filter(Boolean).join(', ') }}</p><p v-if="e.description">{{ e.description }}</p></div>
+        <SlotIsi v-if="!p.experience.length">Organisasi, kepanitiaan, atau magang</SlotIsi>
+        <h2>Kontak</h2>
+        <a v-for="l in p.links" :key="l.url" :href="l.url" target="_blank" rel="noopener">{{ l.label }}</a>
+        <SlotIsi v-if="!p.links.length">GitHub atau LinkedIn</SlotIsi>
+      </section>
+      <section class="lebar">
+        <h2>Repo GitHub</h2>
+        <slot name="repo" />
+      </section>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+header { position: relative; height: calc(94svh - var(--nav)); background: var(--bg); overflow: hidden; }
+.objek { position: absolute; inset: -4% 0 34%; }
+h1 { position: absolute; left: var(--tepi); bottom: 92px; color: var(--ink); font-size: min(17.5vw, 46svh); font-weight: 900; font-stretch: 75%; letter-spacing: -0.045em; line-height: 0.82; white-space: nowrap; }
+.ombak { position: absolute; left: 0; bottom: -1px; width: 200%; height: 150px; fill: var(--ink); opacity: 0.35; animation: hanyut 22s linear infinite; }
+.o2 { height: 110px; opacity: 0.8; animation-duration: 15s; animation-direction: reverse; }
+.o3 { height: 62px; fill: #06402c; opacity: 1; animation-duration: 10s; }
+@keyframes hanyut { to { transform: translateX(-50%); } }
+.kolom { display: grid; grid-template-columns: 4fr 5fr 3fr; gap: 64px clamp(24px, 4vw, 64px); padding: clamp(56px, 7vw, 110px) var(--tepi); background: #06402c; color: #fff; }
+section { display: grid; gap: 18px; align-content: start; min-width: 0; }
+.lebar { grid-column: 1 / -1; }
+h2 { color: var(--bg); font-size: 2.6rem; font-weight: 850; font-stretch: 75%; }
+h3 { font-size: 1.3rem; }
+.peran { font-size: 1.3rem; font-weight: 650; }
+.bio { white-space: pre-line; }
+.kolom :focus-visible { outline-color: var(--bg); }
+@media (max-width: 900px) { .kolom { grid-template-columns: minmax(0, 1fr); } header { height: 66svh; } h1 { bottom: 84px; } }
+@media (prefers-reduced-motion: reduce) { .ombak { animation: none; } }
+</style>

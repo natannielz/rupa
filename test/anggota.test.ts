@@ -3,7 +3,7 @@ import { existsSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import type { Anggota } from '../shared/portfolio.ts'
-import { RUPA, WARNA } from '../shared/portfolio.ts'
+import { KATEGORI, RUPA, WARNA } from '../shared/portfolio.ts'
 
 const root = join(import.meta.dirname, '..')
 const files = readdirSync(join(root, 'app/anggota')).filter(f => f.endsWith('.ts') && !f.startsWith('_'))
@@ -14,11 +14,12 @@ for (const file of files) {
     const a: Anggota = (await import(`../app/anggota/${file}`)).default
     assert.match(file, /^[a-z0-9]+(-[a-z0-9]+)*\.ts$/, 'nama file hanya huruf kecil, angka, dan tanda hubung')
     assert.ok(a.name.trim(), 'name belum diisi')
-    assert.ok(existsSync(join(root, 'app/pages/p', file.replace('.ts', '.vue'))) || existsSync(join(root, 'app/pages/p', file.replace('.ts', ''), 'index.vue')), 'halaman di app/pages/p belum ada')
+    assert.ok(existsSync(join(root, 'app/desain', file.replace('.ts', '.vue'))), 'desain di app/desain belum ada')
     if (!a.draft) for (const k of ['role', 'bio'] as const) assert.ok(a[k].trim(), `${k} belum diisi`)
     assert.ok(RUPA.includes(a.rupa), `rupa "${a.rupa}" tidak dikenal`)
     assert.ok(Object.hasOwn(WARNA, a.warna), `warna "${a.warna}" tidak dikenal`)
     for (const p of a.projects) assert.ok(p.title.trim() && p.description.trim(), 'ada proyek tanpa judul atau penjelasan')
+    for (const p of a.projects) assert.ok(KATEGORI.includes(p.kategori), `kategori "${p.kategori}" tidak dikenal`)
     for (const e of a.experience) assert.ok(e.role.trim() && e.period.trim(), 'ada pengalaman tanpa peran atau waktu')
     for (const src of [a.photo, ...a.projects.flatMap(p => [p.image, ...(p.more ?? []).map(g => g.src)])]) {
       if (src) assert.ok(src.startsWith('/anggota/') && existsSync(join(root, 'public', src)), `gambar ${src} tidak ada di folder public`)

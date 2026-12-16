@@ -1,4 +1,4 @@
-// Isi portofolio Fathir. Tampilannya ada di app/pages/p/fathir.vue dan bebas diubah.
+// Isi portofolio Fathir. Tampilannya ada di app/desain/fathir.vue dan bebas diubah.
 import type { Anggota } from '#shared/portfolio'
 
 const anggota: Anggota = {
@@ -13,12 +13,15 @@ const anggota: Anggota = {
   warna: 'jingga', // kobalt, kuning, mint, jambon, langit, atau jingga
 
   projects: [
-    // { title: 'Nama proyek', description: 'Penjelasan singkat.', image: '/anggota/fathir/proyek.webp', url: 'https://...' },
+    // { title: 'Nama proyek', kategori: 'Bisnis', description: 'Penjelasan singkat.', image: '/anggota/fathir/proyek.webp', url: 'https://...' },
   ],
 
   experience: [
     // { role: 'Peran', place: 'Tempat', period: '2025', description: 'Penjelasan singkat.' },
   ],
+
+  github: '', // username GitHub; repo-mu diambil langsung dari GitHub API
+  // repos: ['nama-repo'], // isi kalau hanya repo tertentu yang boleh tampil
 
   links: [
     // { label: 'GitHub', url: 'https://github.com/...' },

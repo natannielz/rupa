@@ -63,8 +63,6 @@ export function createStage(canvas: HTMLCanvasElement, read: () => StageState) {
   Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 1, far: 30 })
   scene.add(sun)
 
-  // Only the scattered scene is deep enough to need it: distant sheets fade into the page colour.
-
   const textCanvas = document.createElement('canvas')
   textCanvas.width = 2048
   textCanvas.height = 1024

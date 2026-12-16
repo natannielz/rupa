@@ -4,6 +4,7 @@
   --kertas: #fff;
   --biru: #2446e0;
   --tepi: clamp(20px, 5vw, 72px);
+  --nav: 68px;
   font-family: 'Mona Sans Variable', system-ui, sans-serif;
   font-size: 18px;
   line-height: 1.5;
@@ -27,5 +28,11 @@ h1, h2 { font-weight: 700; line-height: 0.98; letter-spacing: -0.03em; text-wrap
   font-weight: 600; text-decoration: none; cursor: pointer; transition: background 0.2s, color 0.2s;
 }
 .tombol:hover { background: var(--kertas); color: var(--tinta); }
+.tombol.kedua { background: transparent; color: inherit; border-color: currentColor; }
+.tombol.kedua:hover { background: var(--tinta); border-color: var(--tinta); color: var(--kertas); }
+.aksi { display: flex; flex-wrap: wrap; gap: 12px; }
+.pil { min-height: 44px; padding: 0 18px; border: 2px solid var(--tinta); border-radius: 22px; background: transparent; font-weight: 550; cursor: pointer; }
+.pil:hover { background: rgb(20 27 52 / 0.1); }
+.pil[aria-pressed='true'] { background: var(--tinta); color: var(--kertas); }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

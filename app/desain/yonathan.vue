@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { WARNA, type Warna } from '#shared/portfolio'
+import type { AnggotaLengkap, ProyekLengkap } from '~/composables/usePortofolio'
 import type { Lembar } from '~/rupa/papan'
 
-const p = useAnggota('yonathan')
+const { p } = defineProps<{ p: AnggotaLengkap }>()
+const emit = defineEmits<{ lihat: [proyek: ProyekLengkap] }>()
 // Opening, introduction, then one section and one sheet of paper per project.
 const LATAR: Warna[] = ['kuning', 'mint', 'langit', 'jambon', 'jingga']
 const warna = [WARNA.kobalt, WARNA.kobalt, ...p.projects.map((_, i) => WARNA[LATAR[i % LATAR.length]!])]
@@ -13,8 +15,6 @@ const lembar: Lembar[] = [
 
 const cerita = useTemplateRef('cerita')
 const bagian = useTemplateRef('bagian')
-const canvas = useTemplateRef('canvas')
-const datar = ref(false)
 /** Which section is being read; fractions are between two of them. */
 const posisi = ref(0)
 const halus = (x: number) => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k) }
@@ -32,58 +32,53 @@ const latar = computed(() => {
   return `color-mix(in srgb, ${(warna[i + 1] ?? warna[i]!).bg} ${((posisi.value - i) * 100).toFixed(1)}%, ${warna[i]!.bg})`
 })
 
-let dispose: (() => void) | undefined
-let gone = false
-onMounted(async () => {
+onMounted(() => {
   ukur()
   addEventListener('scroll', ukur, { passive: true })
   addEventListener('resize', ukur)
-  try {
-    const { createPapan } = await import('~/rupa/papan')
-    if (gone) return
-    dispose = createPapan(canvas.value!, lembar, () => ({
-      page: Math.max(0, posisi.value - 1),
-      yaw: -0.28 + Math.sin(posisi.value * 1.9) * 0.2,
-    }))
-  }
-  catch (e) {
-    console.warn('3D clipboard unavailable', e)
-    datar.value = true
-  }
 })
 onBeforeUnmount(() => {
-  gone = true
-  dispose?.()
   removeEventListener('scroll', ukur)
   removeEventListener('resize', ukur)
 })
 </script>
 
 <template>
-  <main>
-    <header class="atas"><NuxtLink to="/">Semua anggota</NuxtLink><TombolMusik /></header>
+  <div class="akar">
+    <div class="musik"><TombolMusik /></div>
 
     <div ref="cerita" class="cerita" :style="{ '--bg': latar }">
       <div class="papan">
-        <div v-if="datar" class="datar">
-          <FotoAnggota v-if="posisi < 1.5" :data="p" />
-          <img v-else :src="p.projects[Math.round(posisi) - 2]?.image" alt="">
-        </div>
-        <canvas v-else ref="canvas" aria-hidden="true" />
+        <ClientOnly>
+          <PapanJepit :lembar="lembar" :posisi="posisi">
+            <div class="datar">
+              <FotoAnggota v-if="posisi < 1.5" :data="p" />
+              <img v-else :src="p.projects[Math.round(posisi) - 2]?.image" alt="">
+            </div>
+          </PapanJepit>
+          <template #fallback><div class="datar"><FotoAnggota :data="p" /></div></template>
+        </ClientOnly>
+        <!-- Index tabs on the edge of the board, one per project. -->
+        <nav aria-label="Lompat ke proyek">
+          <a v-for="(k, i) in p.projects" :key="k.alamat" :href="`#${k.alamat}`" :style="{ '--tab': warna[i + 2]!.bg, '--garis': warna[i + 2]!.ink }" :aria-current="Math.round(posisi) === i + 2 ? 'true' : undefined">{{ k.title }}</a>
+        </nav>
       </div>
 
       <div ref="bagian" class="bagian">
         <section class="buka">
           <h1>{{ p.name }}</h1>
           <p>{{ p.role }}</p>
-          <div class="aksi"><a href="#proyek" class="tombol">Lihat proyek</a></div>
+          <div class="aksi"><a :href="`#${p.projects[0]?.alamat}`" class="tombol">Lihat proyek</a></div>
         </section>
         <section class="tentang"><p>{{ p.bio }}</p></section>
-        <section v-for="(k, i) in p.projects" :id="i ? undefined : 'proyek'" :key="k.title" class="proyek">
+        <section v-for="k in p.projects" :id="k.alamat" :key="k.alamat" class="proyek">
           <h2>{{ k.title }}</h2>
           <p>{{ k.description }}</p>
           <ul><li v-for="t in k.tech" :key="t">{{ t }}</li></ul>
-          <div class="aksi"><NuxtLink :to="`/p/yonathan/${alamatProyek(k)}`" class="tombol">Buka {{ k.title }}</NuxtLink></div>
+          <div class="aksi">
+            <NuxtLink :to="`/showcase/${k.alamat}`" class="tombol">Buka {{ k.title }}</NuxtLink>
+            <button type="button" class="tombol kedua" @click="emit('lihat', k)">Lihat cepat</button>
+          </div>
         </section>
       </div>
     </div>
@@ -99,23 +94,31 @@ onBeforeUnmount(() => {
       </ul>
     </section>
 
+    <section class="repo">
+      <h2>Kode saya di GitHub</h2>
+      <slot name="repo" />
+    </section>
+
     <footer>
       <h2>Mari kerja bareng.</h2>
       <ul><li v-for="l in p.links" :key="l.url"><a :href="l.url" target="_blank" rel="noopener" class="tombol">{{ l.label }}</a></li></ul>
     </footer>
-  </main>
+  </div>
 </template>
 
 <style scoped>
-main { background: var(--kertas); }
-.atas { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 14px var(--tepi); font-weight: 600; }
+.akar { background: var(--kertas); }
+.musik { position: fixed; right: 18px; bottom: 18px; z-index: 5; padding: 0 18px; background: var(--kertas); border: 2px solid var(--tinta); }
 
 .cerita { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); background: var(--bg); }
 .bagian { grid-area: 1 / 1; }
 .papan { grid-area: 1 / 2; position: sticky; top: 0; height: 100svh; }
-.papan canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.papan nav { position: absolute; right: 0; top: 43%; transform: translateY(-50%); display: grid; gap: 4px; justify-items: end; }
+.papan nav a { padding: 10px 8px; writing-mode: vertical-rl; font-size: 0.82rem; font-weight: 650; text-decoration: none; background: var(--tab); border: 2px solid var(--tinta); border-right: 0; border-radius: 10px 0 0 10px; transition: padding 0.3s; }
+.papan nav a:hover, .papan nav a[aria-current] { padding-right: 26px; }
+.papan nav a[aria-current] { background: var(--garis); color: #fff; }
 .datar { height: 100%; display: grid; place-items: center; padding: 80px var(--tepi); }
-.datar > * { max-height: 100%; max-width: 460px; object-fit: contain; }
+.datar > * { width: 100%; max-height: 100%; max-width: 460px; object-fit: contain; }
 
 .bagian section { min-height: 100svh; padding: 96px 0 64px var(--tepi); display: grid; align-content: center; justify-items: start; gap: 26px; }
 h1 { font-size: clamp(3.4rem, 8.2vw, 9rem); font-weight: 780; font-stretch: 112%; letter-spacing: -0.045em; line-height: 0.9; }
@@ -132,6 +135,9 @@ h1 { font-size: clamp(3.4rem, 8.2vw, 9rem); font-weight: 780; font-stretch: 112%
 .pengalaman h3 { font-size: clamp(1.3rem, 1.9vw, 1.9rem); font-weight: 650; line-height: 1.15; letter-spacing: -0.02em; }
 .pengalaman p { grid-column: 2; margin-top: 8px; }
 
+.repo { --ink: var(--biru); background: var(--latar); padding: clamp(72px, 9vw, 140px) var(--tepi); display: grid; gap: 40px; }
+.repo h2 { font-size: clamp(2.2rem, 4.4vw, 4.6rem); letter-spacing: -0.035em; max-width: 14ch; }
+
 footer { background: var(--biru); color: #fff; padding: clamp(80px, 11vw, 170px) var(--tepi); display: grid; gap: 36px; }
 footer ul { display: flex; flex-wrap: wrap; gap: 12px; }
 footer .tombol { background: #fff; color: var(--tinta); border-color: #fff; }
@@ -141,7 +147,8 @@ footer :focus-visible { outline-color: #fff; }
 /* Tall screens: the board keeps the top half and the words pass below it. */
 @media (max-width: 760px), (max-aspect-ratio: 95/100) {
   .cerita { grid-template-columns: minmax(0, 1fr); }
-  .papan { grid-area: auto; height: 56svh; z-index: 2; background: var(--bg); }
+  .papan { grid-area: auto; height: 54svh; z-index: 2; background: var(--bg); }
+  .papan nav { display: none; }
   .bagian { grid-area: auto; }
   .bagian section { min-height: 78svh; align-content: start; padding: 12px var(--tepi) 48px; gap: 16px; }
   h1 { font-size: clamp(3rem, 15vw, 8rem); }
@@ -152,6 +159,7 @@ footer :focus-visible { outline-color: #fff; }
 @media (min-aspect-ratio: 95/100) and (max-height: 520px) {
   .bagian section { padding-block: 56px 20px; gap: 12px; }
   h1, .proyek h2 { font-size: 2.6rem; }
+  .papan nav { display: none; }
   .tentang p, .proyek p { font-size: 1rem; }
 }
 </style>

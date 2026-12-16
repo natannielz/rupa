@@ -13,9 +13,14 @@ export const WARNA = {
 } as const
 export type Warna = keyof typeof WARNA
 
+export const KATEGORI = ['Bisnis', 'Sosial', 'Alat', 'Cerita', 'Lainnya'] as const
+export type Kategori = typeof KATEGORI[number]
+
 export interface Gambar { src: string, alt: string }
 export interface Project {
+  /** Also becomes the address /showcase/<title>, so it must be unique in the group. */
   title: string
+  kategori: Kategori
   /** One or two sentences. */
   description: string
   year?: string
@@ -26,7 +31,7 @@ export interface Project {
   url?: string
   /** Live site. */
   demo?: string
-  // Only used on Yonathan's project pages so far.
+  // Shown in the tabs of the detail page.
   detail?: string
   points?: string[]
   more?: Gambar[]
@@ -44,6 +49,40 @@ export interface Anggota {
   warna: Warna
   projects: Project[]
   experience: Experience[]
-  email?: string
+  /** GitHub username; their repositories are read live from the GitHub API. */
+  github?: string
+  /** Names of the repositories to show. Leave out to show all that are not forks. */
+  repos?: string[]
   links: { label: string, url: string }[]
 }
+
+export const alamatProyek = (p: Pick<Project, 'title'>) => p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+const cocok = (cari: string, ...teks: (string | undefined)[]) => {
+  const isi = teks.join(' ').toLowerCase()
+  return cari.toLowerCase().split(/\s+/).every(kata => isi.includes(kata))
+}
+/** Search and category together; an empty value means "all". */
+export const saringProyek = <T extends Project>(list: T[], cari: string, kategori: Kategori | '') =>
+  list.filter(p => (!kategori || p.kategori === kategori) && cocok(cari, p.title, p.description, p.kategori, ...(p.tech ?? [])))
+
+export interface Repo { name: string, description: string, language: string, stars: number, url: string, pushed: string }
+/** Keeps what the site shows from a GitHub API answer. */
+export function bacaRepo(data: unknown, pilihan?: string[]): Repo[] {
+  if (!Array.isArray(data)) throw new TypeError('GitHub answered with something that is not a list')
+  return data
+    // Course repositories often carry a student number in the name; those never reach the page.
+    .filter(r => !r.fork && !/\d{8}/.test(r.name) && (!pilihan || pilihan.includes(r.name)))
+    .map(r => ({ name: r.name, description: r.description ?? '', language: r.language ?? '', stars: r.stargazers_count, url: r.html_url, pushed: r.pushed_at }))
+}
+export const saringRepo = (list: Repo[], cari: string) => list.filter(r => cocok(cari, r.name, r.description, r.language))
+
+export interface Pesan { kepada: string, nama: string, isi: string }
+export function cekPesan(p: Pesan) {
+  const salah: Partial<Record<keyof Pesan, string>> = {}
+  if (!p.nama.trim()) salah.nama = 'Tulis namamu dulu.'
+  if (p.isi.trim().length < 10) salah.isi = 'Tulis pesan minimal 10 huruf.'
+  return salah
+}
+/** There is no server, so a message leaves as a prefilled GitHub issue that the visitor submits. */
+export const alamatPesan = (p: Pesan) => `https://github.com/natannielz/rupa/issues/new?${new URLSearchParams({ title: `Pesan untuk ${p.kepada} dari ${p.nama.trim()}`, body: p.isi.trim() })}`
