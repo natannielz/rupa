@@ -8,10 +8,11 @@ Web portofolio kelompok untuk mata kuliah UI Lanjut. Front end saja: Nuxt 4 (Vue
 - `npm run storyboard`: buat ulang `docs/storyboard.html`. Jalankan setiap kali `app/rupa/shapes.ts` atau `app/rupa/scenes.ts` berubah.
 
 ## Aturan proyek
-- Satu anggota satu file di `app/anggota/<nama>.ts`, gambarnya di `public/anggota/<nama>/`. Terdaftar otomatis lewat `app/utils/anggota.ts`; nama file menjadi alamat `/p/<nama>`. Cara mengisi ada di README.
-- Kalau tipe `Anggota` di `shared/portfolio.ts` berubah, sesuaikan juga `app/anggota/_template.ts` dan `test/anggota.test.ts`.
-- Bentuk ada di `app/rupa/shapes.ts` (fungsi murni), urutan adegan di `app/rupa/scenes.ts`, penggambaran di `app/rupa/stage.ts`. Beranda dan storyboard membaca sumber yang sama.
-- `app/rupa/stage.ts` hanya boleh diimpor secara dinamis supaya Three.js tidak ikut bundel awal.
+- Tiap anggota punya dua file bernama sama: isi di `app/anggota/<nama>.ts` dan tampilan di `app/pages/p/<nama>.vue` (Yonathan memakai folder `app/pages/p/yonathan/`). Gambarnya di `public/anggota/<nama>/`. Cara mengisi ada di README.
+- Desain tiap anggota sengaja berbeda; jangan disatukan jadi satu komponen. Isi anggota lain diisi pemiliknya. `draft: true` berarti belum diisi.
+- Kalau tipe `Anggota` di `shared/portfolio.ts` berubah, sesuaikan juga file di `app/anggota` dan `test/anggota.test.ts`.
+- Bentuk ada di `app/rupa/shapes.ts` (fungsi murni), urutan adegan di `app/rupa/scenes.ts`, penggambaran di `app/rupa/stage.ts`. Beranda dan storyboard membaca sumber yang sama. Papan jepit 3D Yonathan ada di `app/rupa/papan.ts`.
+- `app/rupa/stage.ts` dan `app/rupa/papan.ts` hanya boleh diimpor secara dinamis supaya Three.js tidak ikut bundel awal.
 - Isi portofolio anggota harus benar. Jangan mengarang pengalaman atau proyek, dan jangan menulis nomor telepon atau alamat rumah.
 
 ## Alur Git

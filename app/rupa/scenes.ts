@@ -10,7 +10,7 @@ export const LOOK: Record<Rupa, Pick<View, 'radius' | 'tilt' | 'spin' | 'print'>
   galeri: { radius: 4.2, tilt: 0.24, spin: 0.12, print: 'karya' },
 }
 
-// Landing page choreography, one entry per section. docs/storyboard.html is generated from this file.
+// Landing page choreography: the sheets scatter, then line up to write the next name. docs/storyboard.html is generated from this file.
 export interface Scene extends View {
   id: string
   bg: string
@@ -21,34 +21,19 @@ export interface Scene extends View {
   trigger: string
 }
 
-export const SCENES: Scene[] = [
+export const SCENES = [
   {
-    id: 'mekar', shape: 'bola', ...WARNA.kobalt, x: 0, rise: 0.17, y: 0.32, fill: 0.74, tallFill: 0.92, ...LOOK.bola,
-    title: 'Kenalan dengan kelompok kami.',
+    id: 'nama', shape: 'dinding', ...WARNA.kobalt, x: 0, y: 0.16, fill: 1, radius: 7.4, tilt: 0, spin: 0, print: 'nama',
+    title: 'Nama anggota',
     body: '',
-    motion: 'Tumpukan kertas tertutup, lalu mekar jadi bola di tengah layar. Kata-kata judul terbuka satu per satu bersamaan dengan lembarannya.'
-      + ' Setelah itu bola berputar pelan. Lembar di dekat kursor terangkat dan memperlihatkan sisi birunya.',
-    trigger: 'Halaman selesai dimuat, sekali saja',
+    motion: 'Tumpukan kertas terbuka jadi dinding dan menulis nama satu anggota. Latar dan tinta memakai warna anggota itu. Lembar di dekat kursor terangkat.',
+    trigger: 'Halaman selesai dimuat, lalu bergantian sendiri tiap beberapa detik',
   },
   {
-    id: 'tercecer', shape: 'tercecer', bg: '#F2F4F6', ink: '#CBD4DC', x: 0, y: 0, fill: 1.5, radius: 4.6, tilt: 0, spin: 0.03, print: 'karya',
-    title: 'Karya kami di mana-mana.',
-    body: 'Sebagian di GitHub, sebagian di folder tugas kuliah, sisanya masih di laptop masing-masing.',
-    motion: 'Bola pecah lembar demi lembar dan di tiap lembar muncul proyek para anggota. Huruf-huruf judul menumpang di lembaran, lepas, lalu menyusun kalimat di ruang kosong di tengah. Makin jauh digulir, pengunjung makin masuk ke antara lembaran dan hurufnya mulai ikut tercecer.',
-    trigger: 'Gulir, dengan jeda paling panjang',
-  },
-  {
-    id: 'kumpul', shape: 'galeri', ...WARNA.kuning, x: -0.56, y: 0.44, fill: 1.28, tallFill: 0.94, ...LOOK.galeri,
-    title: 'Di sini kami kumpulkan.',
-    body: 'Tiap anggota punya halamannya sendiri: siapa orangnya, apa yang sudah dikerjakan, dan pengalamannya.',
-    motion: 'Huruf yang lepas menumpang lagi di lembaran. Karya yang tercecer terbang ke barisnya masing-masing dan membentuk galeri melingkar yang besar, sampai melewati tepi kiri layar. Semua karya sekarang tegak dan terlihat utuh.',
-    trigger: 'Gulir',
-  },
-  {
-    id: 'nama', shape: 'dinding', ...WARNA.jambon, x: 0, y: 0.3, fill: 0.9, radius: 7.4, tilt: 0, spin: 0, print: 'nama',
-    title: 'Mau buka halaman siapa?',
+    id: 'tercecer', shape: 'tercecer', ...WARNA.kobalt, x: 0, y: 0, fill: 1.5, radius: 4.6, tilt: 0, spin: 0.03, print: 'karya',
+    title: 'Nama berganti',
     body: '',
-    motion: 'Lembaran berbaris jadi dinding dan menulis nama anggota. Saat tombol anggota lain disorot, tiap lembar berbalik dan namanya berganti.',
-    trigger: 'Gulir setelah daftar anggota, lalu sorotan pengunjung',
+    motion: 'Dinding pecah dan lembarannya beterbangan memenuhi layar sambil memuat proyek anggota berikutnya, lalu tersusun lagi menulis namanya.',
+    trigger: 'Giliran berikutnya, atau pengunjung menyorot nama lain',
   },
-]
+] satisfies Scene[]

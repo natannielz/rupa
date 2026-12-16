@@ -19,27 +19,34 @@ Rupa adalah web portofolio kelompok untuk mata kuliah UI Lanjut. Tiap anggota pu
 
 ## Fitur utama
 
-- **Beranda**: 280 lembar kertas 3D yang menyusun ulang diri mengikuti gulir, dari perkenalan, karya yang tercecer, sampai terkumpul. Lembarannya memuat proyek para anggota. Setelah itu ada daftar anggota dan dinding yang menulis nama anggota yang tombolnya disorot.
-- **Halaman anggota**: `/p/<nama>`, dibuka dengan bentuk 3D dan warna pilihan masing-masing (atau tanpa 3D).
-- **Anggota terdaftar otomatis**: cukup tambah satu file, tidak perlu mengubah kode lain.
-- **Aksesibilitas**: mode kurangi gerak dihormati, isi tetap terbaca tanpa WebGL, suara mati sejak awal.
+- **Beranda**: satu layar penuh tanpa gulir. 280 lembar kertas 3D menulis nama anggota bergantian, dengan warna masing-masing. Menyorot satu nama menahan animasi di nama itu, dan ada tombol jeda.
+- **Halaman anggota**: `/p/<nama>`, tiap orang punya desain sendiri.
+- **Halaman Yonathan**: papan jepit 3D yang lembarannya terbalik mengikuti gulir, satu bagian dan satu halaman untuk tiap proyek, dan musik yang dibuat langsung oleh browser.
+- **Anggota terdaftar otomatis**: file data di `app/anggota` langsung muncul di beranda.
+- **Aksesibilitas**: mode kurangi gerak dihormati, isi tetap terbaca tanpa WebGL, musik baru berbunyi setelah tombolnya ditekan.
 
 ## Status singkat
 
-Portofolio Yonathan sudah terisi, kecuali foto dan pengalaman dari LinkedIn. Anggota lain belum. Lihat [Peta jalan](#peta-jalan).
+Portofolio Yonathan sudah terisi, kecuali foto. Rayhan, Charles, Fahry, Farhan, dan Fathir sudah punya halaman template yang menunggu diisi. Lihat [Peta jalan](#peta-jalan).
 
-## Menambah atau mengisi portofolio
+## Mengisi portofoliomu
 
-1. Buat branch, misalnya `feat/portofolio-budi`.
-2. Salin `app/anggota/_template.ts` jadi `app/anggota/budi.ts`. Nama file memakai huruf kecil tanpa spasi dan menjadi alamat halaman: `/p/budi`.
-3. Taruh foto dan gambar proyek di `public/anggota/budi/`. Foto paling pas berbentuk tegak 4:5. Kecilkan dulu ukurannya, usahakan di bawah 300 KB.
-4. Isi filenya. Penjelasan tiap bagian ada di komentar template. Selama `photo` kosong, yang tampil inisial namamu.
-5. Jalankan `npm run dev` untuk melihat hasilnya dan `npm test` untuk memeriksa isinya. Tes menyebut bagian mana yang masih kurang.
+| Anggota | Isi | Tampilan | Gaya awal |
+|---|---|---|---|
+| M Rayhan Garci | `app/anggota/rayhan.ts` | `app/pages/p/rayhan.vue` | Nama raksasa, isi tiga kolom |
+| Charles Prayoga | `app/anggota/charles.ts` | `app/pages/p/charles.vue` | Pameran yang digeser ke samping |
+| Fahry | `app/anggota/fahry.ts` | `app/pages/p/fahry.vue` | Poster di tengah dengan foto bulat |
+| Farhan | `app/anggota/farhan.ts` | `app/pages/p/farhan.vue` | Papan mosaik |
+| Fathir | `app/anggota/fathir.ts` | `app/pages/p/fathir.vue` | Layar terbelah |
+
+1. Buat branch, misalnya `feat/portofolio-fahry`.
+2. Taruh foto dan gambar proyek di `public/anggota/fahry/`. Foto paling pas berbentuk tegak 4:5. Usahakan di bawah 300 KB.
+3. Isi file data. Contoh tiap bagian ada di komentarnya. Kotak bergaris putus di halaman hilang sendiri setelah bagiannya terisi.
+4. Ubah file tampilan sesukamu. Desain yang ada hanya titik awal.
+5. Hapus baris `draft: true`, lalu jalankan `npm run dev` untuk melihat hasilnya dan `npm test` untuk memeriksa isinya.
 6. Buat PR ke `main`.
 
-Contoh yang sudah terisi: [app/anggota/yonathan.ts](app/anggota/yonathan.ts).
-
-Mau tampilan halaman yang berbeda dari yang lain? Buat `app/pages/p/budi.vue`. Halaman itu dipakai menggantikan tampilan bawaan, sedangkan file di `app/anggota` tetap dibutuhkan untuk daftar di beranda.
+Contoh yang sudah terisi: [app/anggota/yonathan.ts](app/anggota/yonathan.ts). Anggota baru membutuhkan dua file dengan nama yang sama, satu di tiap folder itu.
 
 Repo ini public, jadi jangan menulis nomor telepon, alamat rumah, atau data lain yang tidak ingin dilihat umum.
 
@@ -48,8 +55,8 @@ Repo ini public, jadi jangan menulis nomor telepon, alamat rumah, atau data lain
 | Lapisan | Teknologi | Versi | Kegunaan |
 |---|---|---|---|
 | Frontend | Nuxt, Vue | 4.7, 3.5 | Halaman dan pembuatan HTML statis |
-| 3D | Three.js | 0.187.0 | Satu `InstancedMesh`, dimuat setelah halaman terbaca |
-| Huruf | Mona Sans Variable | 5.x (Fontsource) | Lebar hurufnya ikut berubah per adegan |
+| 3D | Three.js | 0.187.0 | Dinding kertas dan papan jepit, dimuat setelah halaman terbaca |
+| Huruf | Mona Sans Variable | 5.x (Fontsource) | Lebar dan tebalnya berbeda di tiap halaman |
 | Testing | `node:test` | bawaan Node | Bentuk 3D dan isi data anggota |
 | CI | GitHub Actions | | Typecheck, build, tes |
 
@@ -68,10 +75,10 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  L[Beranda: adegan 3D] --> D[Daftar anggota]
-  D --> H["/p/nama: foto, proyek, pengalaman"]
-  H --> K[GitHub, LinkedIn, atau proyeknya]
-  H --> D
+  L[Beranda: nama anggota] --> H["/p/nama: foto, proyek, pengalaman"]
+  H --> L
+  H --> Y["/p/yonathan/proyek: satu halaman per proyek"]
+  H --> K[GitHub dan LinkedIn]
 ```
 
 ## Model data
@@ -81,10 +88,9 @@ Satu file per anggota dengan bentuk `Anggota` di [shared/portfolio.ts](shared/po
 ## Tangkapan layar
 
 ![Beranda](docs/gambar/beranda.png)
-![Adegan karya](docs/gambar/karya.png)
-![Daftar anggota](docs/gambar/anggota.png)
-![Halaman anggota](docs/gambar/portofolio.png)
-![Foto dan penjelasan diri](docs/gambar/portofolio-isi.png)
+![Halaman Yonathan](docs/gambar/yonathan.png)
+![Halaman proyek](docs/gambar/proyek.png)
+![Lima halaman template](docs/gambar/template.png)
 
 Rancangan animasi per adegan ada di [docs/storyboard.html](docs/storyboard.html). Buka di browser.
 
@@ -107,11 +113,11 @@ VPS masih menjalankan versi lama yang memakai login. Jangan jalankan perintah pe
 
 | Folder | Isi |
 |---|---|
-| `app/anggota` | Satu file per anggota, dan `_template.ts` |
+| `app/anggota` | Isi portofolio, satu file per anggota |
 | `public/anggota` | Foto dan gambar proyek, satu folder per anggota |
-| `app/pages` | Beranda dan halaman anggota |
-| `app/components` | Kanvas 3D, pembuka halaman anggota, dan foto |
-| `app/rupa` | Bentuk, adegan, dan mesin 3D |
+| `app/pages` | Beranda, dan satu halaman per anggota di `p/` |
+| `app/components` | Kanvas 3D, foto, tombol musik, dan kotak isian |
+| `app/rupa` | Bentuk, adegan, mesin 3D, papan jepit, dan musik |
 | `shared` | Tipe data anggota, pilihan bentuk dan warna |
 | `scripts` | Pembuat storyboard |
 | `test` | Tes bentuk 3D dan isi data anggota |
@@ -126,12 +132,11 @@ Branch `feat/`, `fix/`, atau `docs/`, lalu PR ke `main`. Belum ada deploy otomat
 
 ## Peta jalan
 
-- **Selesai**: beranda kelompok, halaman anggota, template, portofolio Yonathan (tanpa foto).
-- **Berikutnya**: foto dan pengalaman Yonathan, portofolio anggota lain, detail tampilan, pemasangan di VPS.
+- **Selesai**: beranda satu layar, portofolio Yonathan (tanpa foto), template untuk lima anggota lain.
+- **Berikutnya**: foto Yonathan, isi portofolio anggota lain, pemasangan di VPS.
 
 ## Keterbatasan & catatan
 
 - Mengubah isi berarti mengubah file lalu membangun ulang situs.
-- Lembaran 3D di beranda menampilkan paling banyak 12 proyek pertama, diurutkan menurut nama file anggota.
 - Proyek tanpa gambar tampil sebagai kartu judul di lembaran 3D.
-- Suara kertas dibuat dengan ElevenLabs.
+- Gambar proyek Yonathan diambil dari aplikasi yang dijalankan lokal dengan data contoh.

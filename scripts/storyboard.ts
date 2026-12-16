@@ -70,7 +70,7 @@ dt{font-weight:700}dd{margin:0}i{display:inline-block;width:14px;height:14px;mar
 </style>
 <h1>Storyboard Rupa</h1>
 <p>Portofolio berasal dari kata membawa dan lembaran. Objek 3D di halaman ini adalah ${COUNT} lembar kertas (${COLS} × ${ROWS}) yang sama dari awal sampai akhir. Tidak ada yang muncul atau hilang; lembarannya hanya menyusun ulang diri. Sisi belakang membawa warna tinta tiap adegan. Sisi depan digambar polos di sini; di situsnya sisi itu memuat karya atau nama anggota, sesuai catatan geraknya.</p>
-<p>Aturan gerak: posisi mengikuti gulir dan bisa mundur. Tiap lembar berangkat sedikit berbeda waktunya supaya terasa seperti kertas, bukan satu benda kaku. Bila pengunjung meminta gerak dikurangi, lembaran langsung berada di posisi diam.</p>
+<p>Aturan gerak: nama berganti sendiri dan bisa dijeda. Menyorot satu nama menahan animasi di nama itu. Tiap lembar berangkat sedikit berbeda waktunya supaya terasa seperti kertas, bukan satu benda kaku. Bila pengunjung meminta gerak dikurangi, lembaran langsung berada di posisi diam.</p>
 ${rows}
 </html>
 `)
