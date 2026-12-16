@@ -7,7 +7,7 @@ Pembuat portofolio satu halaman yang dibuka oleh objek 3D dari lembaran kertas.
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?style=flat&logo=typescript&logoColor=white)
 
-[![Nuxt](https://img.shields.io/badge/Nuxt-4.4-00DC82?style=flat&logo=nuxt&logoColor=white)](https://nuxt.com)
+[![Nuxt](https://img.shields.io/badge/Nuxt-4.7-00DC82?style=flat&logo=nuxt&logoColor=white)](https://nuxt.com)
 [![Vue](https://img.shields.io/badge/Vue-3.5-4FC08D?style=flat&logo=vuedotjs&logoColor=white)](https://vuejs.org)
 [![Three.js](https://img.shields.io/badge/Three.js-0.187.0-000000?style=flat&logo=threedotjs&logoColor=white)](https://threejs.org)
 [![Node.js](https://img.shields.io/badge/Node.js-24+-5FA04E?style=flat&logo=nodedotjs&logoColor=white)](https://nodejs.org)
@@ -32,7 +32,7 @@ Berjalan lokal dari daftar sampai terbit. Belum di-deploy. Lihat [Peta jalan](#p
 
 | Lapisan | Teknologi | Versi | Kegunaan |
 |---|---|---|---|
-| Frontend | Nuxt, Vue | 4.4, 3.5 | Halaman, SSR, routing |
+| Frontend | Nuxt, Vue | 4.7, 3.5 | Halaman, SSR, routing |
 | 3D | Three.js | 0.187.0 | Satu `InstancedMesh`, dimuat setelah halaman terbaca |
 | Huruf | Mona Sans Variable | 5.x (Fontsource) | Lebar hurufnya ikut berubah per adegan |
 | Backend | Nitro (bagian dari Nuxt) | 2.14 | API dan unggah gambar |
