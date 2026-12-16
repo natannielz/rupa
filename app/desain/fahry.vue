@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { AnggotaLengkap, ProyekLengkap } from '~/composables/usePortofolio'
 
-// Halaman Fahry: poster konser. Sinar berputar di belakang bola kertas, dan foto ada tepat di tengahnya.
+// Halaman Fahry: poster konser. Singa kertas di tengah sinar yang berputar; foto ada di bawahnya bersama cerita.
 // Isinya dari app/anggota/fahry.ts. Tampilan di file ini bebas kamu ubah.
 // Yang tetap: prop `p`, emit `lihat` untuk lihat cepat proyek, dan slot `repo` untuk repo GitHub.
 defineProps<{ p: AnggotaLengkap }>()
@@ -12,15 +12,13 @@ const emit = defineEmits<{ lihat: [proyek: ProyekLengkap] }>()
   <div class="poster">
     <header>
       <div class="sinar" aria-hidden="true" />
-      <div class="bola">
-        <RupaObjek :shape="p.rupa" :ink="p.colors.ink" />
-        <div class="bulat"><FotoAnggota :data="p" /></div>
-      </div>
+      <MaskotKertas nama="fahry" rasio="375 / 369" class="singa" />
       <h1>{{ p.name }}</h1>
       <p v-if="p.role">{{ p.role }}</p>
     </header>
 
     <section class="sempit">
+      <div class="bulat"><FotoAnggota :data="p" /></div>
       <p v-if="p.bio" class="bio">{{ p.bio }}</p>
         <SlotIsi v-else>Tempat cerita singkat tentang Fahry</SlotIsi>
     </section>
@@ -57,8 +55,8 @@ const emit = defineEmits<{ lihat: [proyek: ProyekLengkap] }>()
 header { position: relative; min-height: calc(100svh - var(--nav)); padding: 0 var(--tepi) 28px; display: grid; grid-template-rows: 1fr auto auto; justify-items: center; gap: 10px; font-weight: 600; overflow: hidden; }
 .sinar { position: absolute; left: 50%; top: 38%; width: 240vmax; aspect-ratio: 1; margin: -120vmax 0 0 -120vmax; background: repeating-conic-gradient(#ffc21f 0 7.5deg, transparent 7.5deg 15deg); animation: putar 90s linear infinite; }
 @keyframes putar { to { transform: rotate(1turn); } }
-.bola { position: relative; width: 100%; min-height: 320px; display: grid; place-items: center; }
-.bulat { position: relative; width: min(28svh, 44vw); aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 8px solid var(--kertas); }
+.singa { position: relative; align-self: center; width: min(54svh, 80vw); filter: drop-shadow(0 22px 26px rgb(120 60 0 / 0.35)); }
+.bulat { position: relative; justify-self: center; width: min(260px, 60vw); aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 8px solid var(--ink); }
 .bulat :deep(.foto) { height: 100%; aspect-ratio: 1; }
 .bulat :deep(span) { font-size: 0.75rem; bottom: 12%; }
 h1, header p { position: relative; }

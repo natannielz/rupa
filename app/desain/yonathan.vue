@@ -70,7 +70,7 @@ onBeforeUnmount(() => {
           <p>{{ p.role }}</p>
           <div class="aksi"><a :href="`#${p.projects[0]?.alamat}`" class="tombol">Lihat proyek</a></div>
         </section>
-        <section class="tentang"><p>{{ p.bio }}</p></section>
+        <section class="tentang"><p><template v-for="(kata, i) in p.bio.split(/(\s+)/)" :key="i"><span v-if="kata.trim()">{{ kata }}</span><template v-else>{{ kata }}</template></template></p></section>
         <section v-for="k in p.projects" :id="k.alamat" :key="k.alamat" class="proyek">
           <h2>{{ k.title }}</h2>
           <p>{{ k.description }}</p>
@@ -124,6 +124,15 @@ onBeforeUnmount(() => {
 h1 { font-size: clamp(3.4rem, 8.2vw, 9rem); font-weight: 780; font-stretch: 112%; letter-spacing: -0.045em; line-height: 0.9; }
 .buka p { font-size: clamp(1.15rem, 1.6vw, 1.7rem); line-height: 1.35; max-width: 26ch; }
 .tentang p { font-size: clamp(1.3rem, 2vw, 2.1rem); line-height: 1.35; max-width: 30ch; white-space: pre-line; letter-spacing: -0.01em; }
+/* Words take ink as they reach the middle of the screen; without support they are simply there. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tentang span { display: inline-block; animation: tinta linear both; animation-timeline: view(); animation-range: cover 18% cover 42%; }
+    .pengalaman li { animation: tulis linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  }
+}
+@keyframes tinta { from { opacity: 0.2; } }
+@keyframes tulis { from { opacity: 0.2; translate: 0 40px; } }
 .proyek h2 { font-size: clamp(2.8rem, 5.6vw, 6.4rem); font-weight: 760; font-stretch: 108%; letter-spacing: -0.04em; line-height: 0.94; }
 .proyek p { font-size: clamp(1.1rem, 1.45vw, 1.5rem); max-width: 34ch; line-height: 1.4; }
 .proyek ul { display: flex; flex-wrap: wrap; gap: 8px; }

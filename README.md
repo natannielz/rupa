@@ -40,9 +40,9 @@ Portofolio Yonathan sudah terisi, kecuali foto. Rayhan, Charles, Fahry, Farhan, 
 | Anggota | Isi | Tampilan | Gaya awal |
 |---|---|---|---|
 | M Rayhan Garci | `app/anggota/rayhan.ts` | `app/desain/rayhan.vue` | Laut dengan gelombang bergerak |
-| Charles Prayoga | `app/anggota/charles.ts` | `app/desain/charles.vue` | Galeri seni yang digeser ke samping |
-| Fahry | `app/anggota/fahry.ts` | `app/desain/fahry.vue` | Poster dengan sinar berputar |
-| Farhan | `app/anggota/farhan.ts` | `app/desain/farhan.vue` | Papan widget dengan jam |
+| Charles Prayoga | `app/anggota/charles.ts` | `app/desain/charles.vue` | Galeri seni yang digeser ke samping, ditemani flamingo kertas yang berjalan |
+| Fahry | `app/anggota/fahry.ts` | `app/desain/fahry.vue` | Poster singa kertas dengan sinar berputar |
+| Farhan | `app/anggota/farhan.ts` | `app/desain/farhan.vue` | Papan widget dengan jam dan gajah kertas |
 | Fathir | `app/anggota/fathir.ts` | `app/desain/fathir.vue` | Layar terbelah dengan daftar isi |
 
 1. Buat branch, misalnya `feat/portofolio-fahry`.

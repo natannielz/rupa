@@ -35,7 +35,7 @@ const tanggal = (iso: string) => new Date(iso).toLocaleDateString('id-ID', { day
 
       <div class="kolom">
         <article>
-          <img v-if="p.image" :src="p.image" :alt="`Tampilan ${p.title}`">
+          <img v-if="p.image" :src="p.image" :alt="`Tampilan ${p.title}`" :style="{ viewTransitionName: `karya-${p.alamat}` }">
           <TabPilihan id="detail" v-model="tab" label="Isi detail" :tabs="tabs" />
           <section v-show="tab === 'cerita'" id="detail-panel-cerita" role="tabpanel" aria-labelledby="detail-tab-cerita"><p class="cerita">{{ p.detail ?? p.description }}</p></section>
           <section v-if="p.points?.length" v-show="tab === 'fitur'" id="detail-panel-fitur" role="tabpanel" aria-labelledby="detail-tab-fitur">

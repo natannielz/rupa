@@ -10,7 +10,9 @@ const emit = defineEmits<{ lihat: [proyek: ProyekLengkap] }>()
 const jalur = useTemplateRef('jalur')
 /** How far along the gallery the visitor is, 0-1. */
 const maju = ref(0)
-const ukur = () => { const j = jalur.value!; maju.value = j.scrollLeft / Math.max(1, j.scrollWidth - j.clientWidth) }
+/** The flamingo takes a step every 90 px. */
+const langkah = ref(0)
+const ukur = () => { const j = jalur.value!; maju.value = j.scrollLeft / Math.max(1, j.scrollWidth - j.clientWidth); langkah.value = Math.floor(j.scrollLeft / 90) }
 const jalan = (arah: number) => jalur.value?.scrollBy({ left: arah * jalur.value.clientWidth * 0.8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
 </script>
 
@@ -47,7 +49,7 @@ const jalan = (arah: number) => jalur.value?.scrollBy({ left: arah * jalur.value
     </div>
     <div class="kendali">
       <button type="button" class="pil" :disabled="maju < 0.01" @click="jalan(-1)">Mundur</button>
-      <span class="rel" aria-hidden="true"><i :style="{ transform: `scaleX(${maju})` }" /></span>
+      <span class="rel" aria-hidden="true"><i :style="{ transform: `scaleX(${maju})` }" /><MaskotKertas nama="charles" rasio="278 / 306" :frame="langkah" class="tamu" :style="{ left: `${maju * 100}%` }" /></span>
       <button type="button" class="pil" :disabled="maju > 0.99" @click="jalan(1)">Lanjut</button>
     </div>
   </div>
@@ -76,6 +78,8 @@ section:has(.bingkai) { overflow: visible; }
 .kendali { display: flex; align-items: center; gap: 20px; padding: 10px var(--tepi) 14px; }
 .kendali .pil { background: var(--kertas); }
 .kendali .pil:disabled { opacity: 0.45; cursor: default; }
-.rel { flex: 1; height: 6px; background: rgb(255 255 255 / 0.6); }
+.rel { position: relative; flex: 1; margin: 0 44px; height: 6px; background: rgb(255 255 255 / 0.6); }
+/* The sheet faces left; the visitor walks right. */
+.tamu { position: absolute; bottom: 4px; width: 100px; transform: translateX(-50%) scaleX(-1); pointer-events: none; filter: drop-shadow(0 6px 5px rgb(90 10 35 / 0.3)); }
 .rel i { display: block; height: 100%; background: var(--ink); transform-origin: left; }
 </style>

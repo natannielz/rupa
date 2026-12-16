@@ -25,7 +25,7 @@ const jarum = computed(() => {
       <p v-if="p.role">{{ p.role }}</p>
     </section>
     <section class="foto"><FotoAnggota :data="p" /></section>
-    <section class="objek"><RupaObjek :shape="p.rupa" :ink="p.colors.ink" /></section>
+    <section class="objek"><MaskotKertas nama="farhan" rasio="463 / 289" /></section>
     <section class="jam">
       <svg viewBox="-50 -50 100 100" role="img" aria-label="Jam saat ini">
         <line v-for="n in 12" :key="n" y1="-45" :y2="n % 3 ? -41 : -36" :transform="`rotate(${n * 30})`" />
@@ -82,7 +82,8 @@ section { position: relative; min-width: 0; padding: 24px; border-radius: 26px; 
 .nama::before { content: ''; position: absolute; inset: 0; background: radial-gradient(var(--ink) 1.6px, transparent 2px) 0 0 / 22px 22px; mask: linear-gradient(#000, transparent 70%); }
 .foto { grid-area: foto; padding: 0; background: var(--bg); }
 .foto :deep(.foto) { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
-.objek { grid-area: objek; background: var(--bg); }
+.objek { grid-area: objek; background: var(--bg); align-content: end; justify-items: center; padding-bottom: 12px; }
+.objek > * { width: min(100%, 60svh); filter: drop-shadow(0 12px 12px rgb(20 48 140 / 0.3)); }
 .jam { grid-area: jam; background: #e2347c; place-items: center; align-content: center; }
 .jam svg { width: min(100%, 230px); stroke: #fff; stroke-width: 2; stroke-linecap: round; fill: #fff; }
 .tebal { stroke-width: 5; }

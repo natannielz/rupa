@@ -9,7 +9,7 @@ const emit = defineEmits<{ lihat: [proyek: ProyekLengkap] }>()
 <template>
   <article>
     <div class="mat" :style="{ '--mat': proyek.pemilik.colors.bg, '--ink': proyek.pemilik.colors.ink }">
-      <img v-if="proyek.image" :src="proyek.image" :alt="`Tampilan ${proyek.title}`" loading="lazy">
+      <img v-if="proyek.image" :src="proyek.image" :alt="`Tampilan ${proyek.title}`" :style="{ viewTransitionName: `karya-${proyek.alamat}` }" loading="lazy">
       <strong v-else aria-hidden="true">{{ proyek.title }}</strong>
     </div>
     <h3><NuxtLink :to="`/showcase/${proyek.alamat}`">{{ proyek.title }}</NuxtLink></h3>
