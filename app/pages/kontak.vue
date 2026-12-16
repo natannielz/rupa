@@ -10,6 +10,7 @@ const diperiksa = ref(false)
 const salah = computed(() => diperiksa.value ? cekPesan(form) : {})
 const tanya = ref(false)
 const terbuka = ref(false)
+const penerima = computed(() => anggota.find(a => a.name === form.kepada))
 const terisi = computed(() => [form.nama, form.isi].filter(x => x.trim()).length)
 const alamat = computed(() => alamatPesan(form))
 function periksa() {
@@ -30,8 +31,8 @@ function ulang() {
     <NavSitus />
     <main id="isi">
       <header>
-        <h1 class="tulis-awal">Kirim surat ke kami</h1>
-        <svg viewBox="0 0 200 120" aria-hidden="true" :class="{ terbang: terbuka }" :style="{ '--isi': terisi }"><path d="M4 58 196 4 118 116 84 78Z" fill="#fff" /><path d="M196 4 84 78v34l20-24Z" fill="#E2347C" /><path d="M4 58 196 4 84 78Z" fill="#fff" stroke="#141b34" stroke-width="1.5" /></svg>
+        <h1><HurufNama teks="Kirim surat ke kami" /></h1>
+        <svg viewBox="0 0 200 120" aria-hidden="true" :class="{ terbang: terbuka }" :style="{ '--isi': terisi }"><mask id="jejak" maskUnits="userSpaceOnUse" x="-190" y="-40" width="300" height="220"><path class="jejak" pathLength="1" stroke-dasharray="1" d="M-150 92C-105 30-70 128-20 100S40 72 60 84" fill="none" stroke="#fff" stroke-width="12" /></mask><path class="jalur" mask="url(#jejak)" d="M-150 92C-105 30-70 128-20 100S40 72 60 84" fill="none" stroke="#141b34" stroke-width="2.5" stroke-dasharray="7 7" /><path d="M4 58 196 4 118 116 84 78Z" fill="#fff" /><path d="M196 4 84 78v34l20-24Z" fill="#E2347C" /><path d="M4 58 196 4 84 78Z" fill="#fff" stroke="#141b34" stroke-width="1.5" /></svg>
       </header>
 
       <div class="kolom">
@@ -44,6 +45,7 @@ function ulang() {
           </div>
         </section>
         <form v-else class="kertas" novalidate @submit.prevent="periksa">
+          <div :key="form.kepada" class="prangko" aria-hidden="true"><div :style="{ '--bg': penerima?.colors.bg ?? '#B9E2CD' }"><MaskotKertas v-if="penerima" :nama="penerima.slug" :frame="0" /><span v-else>Rupa</span></div></div>
           <label for="kepada">Untuk</label>
           <select id="kepada" v-model="form.kepada">
             <option>Tim Rupa</option>
@@ -110,13 +112,27 @@ blockquote { margin: 0; padding: 18px; background: #FFD649; white-space: pre-wra
 @media (max-width: 820px) { .kolom { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .terbang { animation: none; } }
 /* The plane lifts its nose as the letter fills up, and the words of a mistake shake once. */
-svg { transform: translate(calc(var(--isi) * -16px), calc(var(--isi) * -8px)) rotate(calc(-4deg - var(--isi) * 7deg)); transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+svg { transform: translate(calc(var(--isi) * -20px), calc(var(--isi) * 6px)) rotate(calc(-4deg - var(--isi) * 4deg)); transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
 @media (prefers-reduced-motion: no-preference) {
-  svg:not(.terbang) { animation: melayang 4s ease-in-out infinite alternate; }
+  svg:not(.terbang) { animation: melayang 2s ease-in-out 6 alternate; }
   .salah:not(:empty) { animation: geleng 0.35s; }
   .langsung li { transition: padding 0.3s; }
   .langsung li:hover { padding-left: 12px; }
 }
 @keyframes melayang { to { translate: 0 -12px; } }
 @keyframes geleng { 25% { translate: -6px 0; } 75% { translate: 6px 0; } }
+.jejak { stroke-dashoffset: calc(1 - var(--isi) / 2); transition: stroke-dashoffset 0.9s cubic-bezier(0.3, 0.6, 0.2, 1); }
+@media (max-width: 820px) { .jalur { display: none; } }
+form.kertas { position: relative; }
+/* The stamp shows whoever the letter is for. */
+.prangko { position: absolute; right: 26px; top: -34px; width: 104px; height: 88px; padding: 9px; display: grid; place-items: center; background: var(--kertas); rotate: 6deg; filter: drop-shadow(0 4px 6px rgb(20 27 52 / 0.3)); --gigi: radial-gradient(circle, #0000 3px, #000 3.4px) -5px -5px / 10px 10px; mask: var(--gigi), linear-gradient(#000 0 0) center / calc(100% - 10px) calc(100% - 10px) no-repeat; pointer-events: none; }
+.prangko > div { width: 100%; height: 100%; display: grid; place-items: center; background: var(--bg); font-weight: 800; font-size: 1.2rem; letter-spacing: -0.04em; }
+.prangko > div > * { width: min(90%, 62px * (var(--rasio))); }
+@media (max-width: 480px) { .prangko { width: 84px; height: 70px; top: -42px; right: 14px; } .prangko > div > * { width: min(90%, 44px * (var(--rasio))); } }
+@media (prefers-reduced-motion: no-preference) {
+  h1 :deep(.huruf) { animation: tulisan 0.4s ease-out calc(var(--i) * 40ms) backwards; }
+  .prangko { animation: tempel 0.4s cubic-bezier(0.2, 1.4, 0.4, 1); }
+}
+@keyframes tulisan { from { translate: -0.25em 0.2em; rotate: -18deg; opacity: 0; } }
+@keyframes tempel { from { scale: 1.9; rotate: -14deg; opacity: 0; } }
 </style>

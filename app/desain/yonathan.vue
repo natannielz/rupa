@@ -17,9 +17,13 @@ const cerita = useTemplateRef('cerita')
 const bagian = useTemplateRef('bagian')
 /** Which section is being read; fractions are between two of them. */
 const posisi = ref(0)
+const pengalaman = useTemplateRef('pengalaman')
+/** The owl flaps while it flies in and folds its wings once it has landed. */
+const kepak = ref(0)
 const halus = (x: number) => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k) }
 
 function ukur() {
+  kepak.value = pengalaman.value!.getBoundingClientRect().top < innerHeight * 0.42 || matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : Math.floor(scrollY / 45) % 4
   const els = [...bagian.value!.children] as HTMLElement[]
   const y = -els[0]!.getBoundingClientRect().top + (els[0]!.offsetTop - cerita.value!.offsetTop)
   const tops = els.map(e => e.offsetTop - els[0]!.offsetTop)
@@ -66,15 +70,16 @@ onBeforeUnmount(() => {
 
       <div ref="bagian" class="bagian">
         <section class="buka">
-          <h1>{{ p.name }}</h1>
+          <h1><HurufNama :teks="p.name" /></h1>
           <p>{{ p.role }}</p>
           <div class="aksi"><a :href="`#${p.projects[0]?.alamat}`" class="tombol">Lihat proyek</a></div>
         </section>
         <section class="tentang"><p><template v-for="(kata, i) in p.bio.split(/(\s+)/)" :key="i"><span v-if="kata.trim()">{{ kata }}</span><template v-else>{{ kata }}</template></template></p></section>
-        <section v-for="k in p.projects" :id="k.alamat" :key="k.alamat" class="proyek">
+        <section v-for="(k, n) in p.projects" :id="k.alamat" :key="k.alamat" class="proyek" :style="{ '--garis': warna[n + 2]!.ink }">
           <h2 class="tulis">{{ k.title }}</h2>
+          <svg class="coret" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 12C60 2 120 18 180 9S270 6 296 12" /></svg>
           <p>{{ k.description }}</p>
-          <ul><li v-for="t in k.tech" :key="t">{{ t }}</li></ul>
+          <ul><li v-for="(t, j) in k.tech" :key="t" :style="{ '--i': j }">{{ t }}</li></ul>
           <div class="aksi">
             <NuxtLink :to="`/showcase/${k.alamat}`" class="tombol">Buka {{ k.title }}</NuxtLink>
             <button type="button" class="tombol kedua" @click="emit('lihat', k)">Lihat cepat</button>
@@ -83,10 +88,10 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <section class="pengalaman">
+    <section ref="pengalaman" class="pengalaman">
       <h2 class="tulis">Pengalaman</h2>
       <div>
-        <MaskotKertas nama="yonathan" class="hantu" />
+        <div class="hantu"><MaskotKertas nama="yonathan" :frame="kepak" /></div>
         <ul>
           <li v-for="e in p.experience" :key="e.role + e.period">
             <span>{{ e.period }}</span>
@@ -98,7 +103,14 @@ onBeforeUnmount(() => {
     </section>
 
     <section v-if="p.sertifikat?.length" class="pengalaman sertifikat">
-      <h2 class="tulis">Sertifikat</h2>
+      <div>
+        <h2 class="tulis">Sertifikat</h2>
+        <svg class="cap" viewBox="-60 -60 120 150" aria-hidden="true">
+          <path d="M-26 30-40 86-18 74-4 88 4 36ZM26 30 40 86 18 74 4 88-4 36Z" fill="#E2347C" />
+          <g><rect v-for="n in 6" :key="n" x="-38" y="-38" width="76" height="76" :transform="`rotate(${n * 15})`" fill="var(--biru)" /></g>
+          <circle r="33" fill="#FFD649" /><path d="M-15 1-4 12 17-12" fill="none" stroke="var(--tinta)" stroke-width="7" />
+        </svg>
+      </div>
       <ul>
         <li v-for="s in p.sertifikat" :key="s.nama">
           <span>{{ s.tahun }}</span>
@@ -202,4 +214,24 @@ footer :focus-visible { outline-color: #fff; }
   .pengalaman li::before { animation: garis linear both; animation-timeline: --baris; animation-range: entry 0% cover 30%; }
 } }
 @keyframes garis { from { transform: scaleX(0); } }
+.hantu > * { width: 100%; }
+.coret { width: min(100%, 440px); height: 22px; margin: -18px 0 -6px; overflow: visible; fill: none; stroke: var(--garis); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1; }
+.cap { display: block; width: clamp(120px, 15vw, 220px); margin-top: 32px; overflow: visible; }
+@media (prefers-reduced-motion: no-preference) {
+  h1 :deep(.huruf) { animation: ketik 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) calc(0.2s + var(--i) * 45ms) backwards; }
+  @supports (animation-timeline: view()) {
+    /* Marker line under the title, then the labels are stuck on one by one. */
+    .coret { animation: coret linear both; animation-timeline: view(); animation-range: cover 18% cover 42%; }
+    .proyek li { animation: tempel linear both; animation-timeline: view(); animation-range: cover calc(8% + var(--i) * 4%) cover calc(22% + var(--i) * 4%); }
+    .hantu { animation: hinggap linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
+    .cap { animation: cap linear both; animation-timeline: view(); animation-range: entry 30% cover 42%; }
+    .cap g { transform-origin: center; transform-box: fill-box; animation: gerigi linear both; animation-timeline: scroll(root); }
+  }
+}
+@keyframes ketik { from { translate: 0 -0.5em; rotate: -12deg; opacity: 0; } }
+@keyframes coret { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes tempel { from { scale: 0.4; rotate: -14deg; opacity: 0; } 70% { scale: 1.08; rotate: 3deg; opacity: 1; } }
+@keyframes hinggap { from { translate: -46vw -24vh; rotate: -16deg; } 55% { translate: -12vw -19vh; rotate: 10deg; } to { translate: 0 0; rotate: 0deg; } }
+@keyframes cap { from { scale: 2.2; rotate: 40deg; opacity: 0; } 75% { scale: 0.94; opacity: 1; } }
+@keyframes gerigi { to { rotate: 720deg; } }
 </style>

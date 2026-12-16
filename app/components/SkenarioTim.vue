@@ -50,4 +50,9 @@ li::before { content: counter(langkah); font-weight: 750; }
 }
 @keyframes masuk { from { translate: -60px 0; rotate: -8deg; } }
 @keyframes langkah { from { translate: 36px 0; opacity: 0; } }
+/* A dotted path links the steps and is walked in order. */
+li { position: relative; }
+li:not(:last-child)::after { content: ''; position: absolute; left: 5px; top: 48px; bottom: -14px; border-left: 3px dotted #fff; }
+@media (prefers-reduced-motion: no-preference) { li::after { animation: jejak 0.4s 0.45s ease-out backwards; } li:nth-child(2)::after { animation-delay: 0.75s; } }
+@keyframes jejak { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
 </style>

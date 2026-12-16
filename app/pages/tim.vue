@@ -10,7 +10,7 @@ useSeoMeta({ title: 'Tim Rupa', description: `Kenalan dengan ${anggota.map(a => 
     <NavSitus />
     <main id="isi">
       <header>
-        <h1 class="tulis-awal">Enam orang di balik Rupa</h1>
+        <h1><HurufNama teks="Enam orang di balik Rupa" /></h1>
         <p>Rupa kami buat untuk mata kuliah UI Lanjut. Datanya satu sumber, tetapi tiap orang merancang halamannya sendiri, jadi keenamnya tidak ada yang sama.</p>
       </header>
       <!-- Six spines on a shelf; the one you point at opens. -->
@@ -67,4 +67,12 @@ svg, img { transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
 @media (prefers-reduced-motion: no-preference) { li { animation: berdiri 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--urut) * 80ms) backwards; } }
 /* The spines slide up onto the shelf one after another. */
 @keyframes berdiri { from { clip-path: inset(100% 0 0); translate: 0 60px; } to { clip-path: inset(0); } }
+/* Books lean away from the one being pulled out. */
+.rak li { transform-origin: bottom; transition: flex 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), rotate 0.5s cubic-bezier(0.3, 1.4, 0.5, 1); }
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .rak li:hover + li { rotate: 1.6deg; }
+  .rak li:has(+ li:hover) { rotate: -1.6deg; }
+}
+@media (prefers-reduced-motion: no-preference) { h1 :deep(.huruf) { animation: susun 0.6s cubic-bezier(0.2, 1.3, 0.4, 1) calc(var(--i) * 22ms) backwards; } }
+@keyframes susun { from { translate: 0 0.7em; rotate: 14deg; opacity: 0; } }
 </style>

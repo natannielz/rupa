@@ -54,21 +54,22 @@ Di HP, papan jepit memakai tekstur setengah ukuran, tanpa bayangan, dan 30 gamba
 
 ## Animasi per halaman
 
-Semua gerak mati di mode kurangi gerak.
+Semua gerak mati di mode kurangi gerak. Gerak yang berjalan terus di halaman anggota (kelas `hidup`) punya tombol jeda.
 
 | Halaman | Gerak | Pemicu |
 |---|---|---|
-| Home | Dinding kertas berhamburan, hewan melangkah, pesawat kertas terbang masuk | Gulir |
-| Tim | Punggung buku naik satu per satu; panel skenario masuk | Halaman dibuka; tab dipilih |
-| Showcase | Gambar tertarik keluar dari bingkai; kotak kosong tergambar | Gulir; pencarian tanpa hasil |
-| Detail | Daftar fitur dicentang satu per satu | Tab Fitur dibuka |
-| Contact | Pesawat mendongak, pesan salah bergoyang | Isian terisi; isian salah |
-| Yonathan | Garis pengalaman tergambar, judul proyek tertulis | Gulir |
-| Charles | Bingkai berayun di pakunya | Geser ke samping |
-| Fahry | Nama dicap, singa turun ke balik nama, foto menggelinding | Halaman dibuka; gulir |
-| Farhan | Widget menempel satu per satu | Halaman dibuka; gulir |
-| Fathir | Rubah melompat ke pose baru, foto miring | Bagian berganti; gulir |
-| Rayhan | Paus menyelam, kolom naik dari kedalaman berbeda | Gulir |
+| Home | Dinding kertas berhamburan dan jatuh ke bagian berikutnya, hewan melangkah, pesawat kertas terbang masuk | Gulir |
+| Tim | Punggung buku naik satu per satu dan condong ke samping; langkah skenario tersambung garis | Halaman dibuka; buku disorot; tab dipilih |
+| Showcase | Huruf judul terbalik seperti kartu; gambar tertarik keluar dari bingkai dan miring; kotak kosong tergambar | Halaman dibuka; gulir; kursor; pencarian tanpa hasil |
+| Detail | Lembar fakta berayun, daftar fitur dicentang, gambar proyek berikutnya muncul dari bawah | Halaman dibuka; tab Fitur dibuka; gulir |
+| Contact | Pesawat mendongak dengan jejak putus-putus, perangko berganti hewan, pesan salah bergoyang | Isian terisi; penerima dipilih; isian salah |
+| 404 | Lembaran angka tertiup lalu tersusun lagi | Berjalan sendiri, dua kali |
+| Yonathan | Pensil 3D mencentang daftar tiap lembar, alat tulis melayang dan tersapu, judul digarisbawahi spidol, burung hantu terbang lalu hinggap, pita sertifikat dicap | Lembar terbalik; gulir |
+| Charles | Lampu galeri menyala di tiap bingkai, bingkai berayun di pakunya, huruf nama menebal, bulu flamingo jatuh | Geser ke samping; halaman dibuka; berjalan sendiri |
+| Fahry | Huruf nama dicap satu per satu, konfeti, singa mengangguk lalu turun, foto menggelinding | Halaman dibuka; berjalan sendiri; gulir |
+| Farhan | Widget menempel, gajah melangkah tiap detik jam, titik membesar di bawah kursor | Halaman dibuka; detik jam; kursor; gulir |
+| Fathir | Rubah melompat ke pose baru, tepi zigzag berjalan, kartu terbuka seperti lipatan, daun kertas gugur | Bagian berganti; gulir; berjalan sendiri |
+| Rayhan | Nama mengikuti ombak, paus menyembur lalu menyelam, ikan dan gelembung di bawah permukaan | Berjalan sendiri; gulir |
 
 ## Use case tiap anggota
 

@@ -27,9 +27,9 @@ Tempat setiap syarat Tugas Besar dikerjakan ada di [docs/tugas-besar.md](docs/tu
 - **Detail**: satu halaman untuk tiap proyek, dengan tab dan data terbaru dari GitHub.
 - **Kontak**: form dengan pemeriksaan isian dan konfirmasi. Pesan dikirim sebagai issue di GitHub.
 - **Halaman anggota**: `/p/<nama>`, tiap orang punya desain sendiri di dalam kerangka yang sama.
-- **Halaman Yonathan**: papan jepit 3D yang lembarannya terbalik mengikuti gulir, versi ringan untuk HP, burung hantu kertas, dan musik dengan tombol putar dan jeda.
+- **Halaman Yonathan**: papan jepit 3D yang lembarannya terbalik mengikuti gulir, versi ringan untuk HP, pensil yang mencentang daftar fitur, klip dan pin yang tersapu saat kertas dibalik, burung hantu kertas, dan musik dengan tombol putar dan jeda.
 - **Anggota terdaftar otomatis**: file data di `app/anggota` langsung muncul di beranda.
-- **Animasi mengikuti gulir**: judul tertulis dari kiri, gambar proyek tertarik keluar dari bingkainya, dan tiap halaman anggota punya gerak sendiri. Dibuat dengan CSS; browser yang belum mendukung menampilkan halaman tanpa gerak itu.
+- **Animasi mengikuti gulir**: gambar proyek tertarik keluar dari bingkainya dan miring mengikuti kursor, dan tiap halaman anggota punya gerak sendiri. Gerak yang berjalan terus di halaman anggota bisa dijeda. Dibuat dengan CSS; browser yang belum mendukung menampilkan halaman tanpa gerak itu.
 - **Aksesibilitas**: mode kurangi gerak dihormati, isi tetap terbaca tanpa WebGL, musik baru berbunyi setelah tombolnya ditekan.
 
 ## Status singkat

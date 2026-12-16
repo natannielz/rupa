@@ -10,7 +10,15 @@ useSeoMeta({ title: () => hilang.value ? 'Halaman tidak ditemukan' : 'Halaman ga
 // The same paper wall as the landing, writing the error code.
 const { bg, ink } = WARNA.jambon
 const dinding = { ...SCENES[0], ink, bg: null } as unknown as View
-const read = () => ({ from: dinding, to: dinding, t: 0, text: String(props.error.statusCode ?? 500) })
+const lepas = { ...SCENES[1], ink, bg: null } as unknown as View
+let calm = false
+onMounted(() => { calm = matchMedia('(prefers-reduced-motion: reduce)').matches })
+// Twice, a gust loosens the sheets and the code puts itself back together.
+const read = () => {
+  const s = performance.now() / 1000 % 7 - 5
+  const t = calm || s < 0 || performance.now() > 21000 ? 0 : Math.sin(s / 2 * Math.PI) * 0.22
+  return { from: dinding, to: lepas, t, text: String(props.error.statusCode ?? 500) }
+}
 </script>
 
 <template>

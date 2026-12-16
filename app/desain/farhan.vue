@@ -10,7 +10,21 @@ const emit = defineEmits<{ lihat: [proyek: ProyekLengkap] }>()
 // The clock starts in the browser, so the static HTML never shows a stale time.
 const jam = ref<Date>()
 let detak: ReturnType<typeof setInterval>
-onMounted(() => { jam.value = new Date(); detak = setInterval(() => { jam.value = new Date() }, 1000) })
+/** The elephant takes one step a second: four to the left, then four back. */
+const langkah = ref(0)
+const jarak = computed(() => { const n = langkah.value % 8; return (n < 4 ? -n : n - 8) * 3 })
+const diam = useState('diam', () => false)
+onMounted(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)')
+  jam.value = new Date()
+  detak = setInterval(() => { jam.value = new Date(); if (!diam.value && !calm.matches) langkah.value++ }, 1000)
+})
+function sorot(e: PointerEvent) {
+  const el = e.currentTarget as HTMLElement
+  const r = el.getBoundingClientRect()
+  el.style.setProperty('--mx', `${e.clientX - r.left}px`)
+  el.style.setProperty('--my', `${e.clientY - r.top}px`)
+}
 onBeforeUnmount(() => clearInterval(detak))
 const jarum = computed(() => {
   const d = jam.value
@@ -20,18 +34,19 @@ const jarum = computed(() => {
 
 <template>
   <div class="papan">
-    <section class="nama">
-      <h1>{{ p.name }}</h1>
+    <section class="nama" @pointermove="sorot">
+      <h1><HurufNama :teks="p.name" /></h1>
       <p v-if="p.role">{{ p.role }}</p>
     </section>
     <section class="foto"><FotoAnggota :data="p" /></section>
-    <section class="objek"><MaskotKertas nama="farhan" /></section>
+    <section class="objek"><div class="gajah" :style="{ translate: `${jarak}% 0` }"><MaskotKertas nama="farhan" :frame="langkah" :style="{ transform: langkah % 8 < 4 ? undefined : 'scaleX(-1)' }" /></div></section>
     <section class="jam">
       <svg viewBox="-50 -50 100 100" role="img" aria-label="Jam saat ini">
         <line v-for="n in 12" :key="n" y1="-45" :y2="n % 3 ? -41 : -36" :transform="`rotate(${n * 30})`" />
         <line y2="-24" class="tebal" :transform="`rotate(${jarum[0]})`" />
         <line y2="-36" class="tebal" :transform="`rotate(${jarum[1]})`" />
         <line y1="8" y2="-40" class="detik" :transform="`rotate(${jarum[2]})`" />
+        <circle class="putaran" pathLength="60" :stroke-dasharray="`${jam?.getSeconds() ?? 0} 60`" />
         <circle r="3.4" />
       </svg>
     </section>
@@ -115,4 +130,18 @@ h3 { font-size: 1.15rem; }
   }
 }
 @keyframes pasang { from { scale: 0.86; opacity: 0; } }
+/* Dots grow under the pointer. */
+.nama::after { content: ''; position: absolute; inset: 0; background: radial-gradient(var(--ink) 5px, transparent 5.5px) 0 0 / 22px 22px; mask: radial-gradient(circle 150px at var(--mx, 78%) var(--my, 22%), #000 20%, transparent); pointer-events: none; }
+.nama p { position: relative; }
+.gajah > * { transition: transform 0.35s; }
+.jam circle.putaran { r: 47px; fill: none; stroke: #ffd649; stroke-width: 3; transform: rotate(-90deg); }
+section { transition: translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-radius 0.3s; }
+section:hover { border-radius: 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  .gajah { transition: translate 1s linear; }
+  h1 :deep(.huruf) { animation: jatuh 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.3s + var(--i) * 70ms) backwards; }
+  .nama::after { animation: sorot 2.4s cubic-bezier(0.3, 0, 0.2, 1) 0.6s backwards; }
+}
+@keyframes jatuh { from { translate: 0 -1.4em; opacity: 0; } }
+@keyframes sorot { from { mask-position: -70% 60%; opacity: 0; } }
 </style>

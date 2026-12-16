@@ -29,7 +29,7 @@ const tanggal = (iso: string) => new Date(iso).toLocaleDateString('id-ID', { day
     <main id="isi">
       <header>
         <NuxtLink to="/showcase">Semua proyek</NuxtLink>
-        <h1 class="tulis-awal">{{ p.title }}</h1>
+        <h1><HurufNama :teks="p.title" /></h1>
         <p>{{ p.description }}</p>
       </header>
 
@@ -66,7 +66,7 @@ const tanggal = (iso: string) => new Date(iso).toLocaleDateString('id-ID', { day
       </div>
     </main>
 
-    <NuxtLink :to="`/showcase/${lanjut.alamat}`" class="lanjut"><span>Proyek berikutnya</span><strong>{{ lanjut.title }}</strong></NuxtLink>
+    <NuxtLink :to="`/showcase/${lanjut.alamat}`" class="lanjut"><span>Proyek berikutnya</span><strong>{{ lanjut.title }}</strong><img v-if="lanjut.image" :src="lanjut.image" alt="" loading="lazy"></NuxtLink>
   </div>
 </template>
 
@@ -108,4 +108,18 @@ dd button { padding: 0; border: 0; background: none; font-weight: 650; text-deco
 }
 @keyframes baris { from { opacity: 0; translate: 0 14px; } }
 @keyframes centang { from { scale: 0; } }
+.lanjut { position: relative; overflow: clip; }
+.lanjut > :not(img) { position: relative; z-index: 1; }
+.lanjut img { position: absolute; right: var(--tepi); top: 22%; width: min(38vw, 560px); rotate: -5deg; transition: translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), rotate 0.5s; }
+@media (max-width: 820px) { .lanjut { padding-bottom: 46vw; } .lanjut img { width: 62vw; top: auto; bottom: -8vw; } }
+@media (prefers-reduced-motion: no-preference) {
+  .lanjut:hover img { translate: 0 -26px; rotate: -2deg; }
+  h1 :deep(.huruf) { animation: terbit 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) calc(var(--i) * 35ms) backwards; }
+  /* The fact sheet is pinned at the top and settles. */
+  aside { transform-origin: 50% 0; animation: gantung 1.1s cubic-bezier(0.3, 0.6, 0.4, 1) 0.2s backwards; }
+  @supports (animation-timeline: view()) { .lanjut img { animation: muncul linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; } }
+}
+@keyframes terbit { from { translate: 0 0.9em; opacity: 0; } }
+@keyframes gantung { from { rotate: 9deg; opacity: 0; } 35% { rotate: -4deg; opacity: 1; } 65% { rotate: 1.8deg; } }
+@keyframes muncul { from { transform: translateY(70%) rotate(10deg); } }
 </style>

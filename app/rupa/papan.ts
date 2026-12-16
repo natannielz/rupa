@@ -1,7 +1,7 @@
 import {
-  AmbientLight, BackSide, BufferGeometry, CanvasTexture, ConeGeometry, CylinderGeometry, DirectionalLight, DoubleSide, ExtrudeGeometry, FrontSide, Group,
-  MathUtils, Mesh, MeshStandardMaterial, PCFShadowMap, PMREMGenerator, PerspectiveCamera, PlaneGeometry, SRGBColorSpace, Scene, ShadowMaterial, Shape,
-  TorusGeometry, WebGLRenderer, type Material,
+  AmbientLight, BackSide, BufferGeometry, CanvasTexture, CatmullRomCurve3, Color, ConeGeometry, CylinderGeometry, DirectionalLight, DoubleSide, Euler, ExtrudeGeometry, FrontSide, Group,
+  MathUtils, Mesh, MeshStandardMaterial, PCFShadowMap, PMREMGenerator, PerspectiveCamera, PlaneGeometry, Quaternion, SRGBColorSpace, Scene, ShadowMaterial, Shape,
+  TorusGeometry, TubeGeometry, Vector3, WebGLRenderer, type Material,
 } from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 
@@ -33,6 +33,27 @@ const rounded = (w: number, h: number, r: number) => {
 const slab = (w: number, h: number, r: number, depth: number) =>
   new ExtrudeGeometry(rounded(w, h, r), { depth, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 3, curveSegments: 10 })
 
+/** The check mark as offsets from the start of its row, and the point reached after `t` (0-1) of the stroke. */
+const CENTANG = [[11, -14], [20, -4], [44, -36]] as const
+function ujung(t: number): [number, number] {
+  const [a, b] = t < 0.25 ? [CENTANG[0], CENTANG[1]] : [CENTANG[1], CENTANG[2]]
+  const k = t < 0.25 ? t / 0.25 : (t - 0.25) / 0.75
+  return [lerp(a[0], b[0], k), lerp(a[1], b[1], k)]
+}
+interface Baris { x: number, y: number }
+function centang(canvas: HTMLCanvasElement, { x, y }: Baris, ink: string, t: number) {
+  const c = canvas.getContext('2d')!
+  const [ex, ey] = ujung(t)
+  c.strokeStyle = ink
+  c.lineWidth = 7
+  c.beginPath()
+  c.moveTo(x + CENTANG[0][0], y + CENTANG[0][1])
+  if (t > 0.25) c.lineTo(x + CENTANG[1][0], y + CENTANG[1][1])
+  c.lineTo(x + ex, y + ey)
+  c.stroke()
+}
+
+/** Draws a sheet and returns where its check marks go; the pencil adds those later. */
 async function draw(canvas: HTMLCanvasElement, s: Lembar) {
   const c = canvas.getContext('2d')!
   c.scale(canvas.width / TEX.w, canvas.height / TEX.h)
@@ -78,24 +99,20 @@ async function draw(canvas: HTMLCanvasElement, s: Lembar) {
   c.fillText(line, box.x, y)
   c.font = `500 36px ${FONT}`
   c.fillText(s.note, box.x, y + 62, box.w)
-  // The rest of a project sheet is a ticked checklist.
-  s.points?.slice(0, 3).forEach((point, i) => {
+  // The rest of a project sheet is a checklist.
+  return (s.points ?? []).slice(0, 3).map((point, i): Baris => {
     const row = y + 148 + i * 66
     c.strokeStyle = s.ink
     c.lineWidth = 7
     c.strokeRect(box.x + 4, row - 30, 34, 34)
-    c.beginPath()
-    c.moveTo(box.x + 11, row - 14)
-    c.lineTo(box.x + 20, row - 4)
-    c.lineTo(box.x + 44, row - 36)
-    c.stroke()
     c.font = `500 32px ${FONT}`
     c.fillText(point, box.x + 64, row, box.w - 64)
+    return { x: box.x, y: row }
   })
 }
 
-/** `read` is called every frame: `page` is the sheet on top, fractions are mid-flip; `yaw` turns the board. */
-export function createPapan(canvas: HTMLCanvasElement, sheets: Lembar[], read: () => { page: number, yaw: number }) {
+/** `read` is called every frame: `page` is the sheet on top, fractions are mid-flip; `yaw` turns the board, `diam` stops what moves on its own. */
+export function createPapan(canvas: HTMLCanvasElement, sheets: Lembar[], read: () => { page: number, yaw: number, diam: boolean }) {
   const still = matchMedia('(prefers-reduced-motion: reduce)')
   // Phones get half-size textures, fewer bends, no shadows and 30 frames a second.
   const light = matchMedia('(max-width: 760px), (pointer: coarse)').matches
@@ -149,7 +166,8 @@ export function createPapan(canvas: HTMLCanvasElement, sheets: Lembar[], read: (
   add(slab(1.5, 0.5, 0.08, 0.05), steel, 0, 2.12, 0.1)
   add(slab(1.7, 0.2, 0.08, 0.07), steel, 0, 1.86, 0.15)
   add(new CylinderGeometry(0.09, 0.09, 1.56, 24).rotateZ(Math.PI / 2), steel, 0, 2.2, 0.22)
-  add(new TorusGeometry(0.24, 0.045, 14, 40), steel, 0, 2.5, 0.12)
+  // Hinged at its lower edge, so it swings when a sheet goes over.
+  const ring = add(new TorusGeometry(0.24, 0.045, 14, 40).translate(0, 0.2, 0), steel, 0, 2.3, 0.12)
   // A pencil hanging beside the board.
   const pencil = new Group()
   const stick = (g: BufferGeometry, m: Material, y: number) => {
@@ -165,19 +183,57 @@ export function createPapan(canvas: HTMLCanvasElement, sheets: Lembar[], read: (
   stick(new ConeGeometry(0.03, 0.1, 6).rotateX(Math.PI), lead, -1.41)
   group.add(pencil)
 
+  // Loose stationery around the board. The pins take the colour of the sheet on top.
+  const pin = keep(new MeshStandardMaterial({ color: sheets[0]!.ink, roughness: 0.35 }))
+  const note = keep(new MeshStandardMaterial({ color: '#f7bcd2', roughness: 0.8, side: DoubleSide }))
+  const wire = keep(new TubeGeometry(new CatmullRomCurve3(
+    ([[12, 18], [12, -22], [0, -34], [-12, -22], [-12, 24], [-3, 34], [6, 24], [6, -16], [0, -22], [-6, -16], [-6, 12]] as const).map(([x, y]) => new Vector3(x / 70, y / 70, 0)),
+  ), 90, 0.024, 8))
+  const sticky = new PlaneGeometry(0.62, 0.62, 1, 8)
+  const curl = sticky.attributes.position!
+  for (let i = 0; i < curl.count; i++) curl.setZ(i, (0.31 - curl.getY(i)) ** 2 * 0.45)
+  sticky.computeVertexNormals()
+  const benda = ([
+    [[[wire, steel]], -2.15, 1.75, 0.3],
+    [[[new CylinderGeometry(0.13, 0.16, 0.08, 24).translate(0, 0.2, 0), pin], [new CylinderGeometry(0.07, 0.09, 0.2, 20).translate(0, 0.08, 0), pin], [new CylinderGeometry(0.17, 0.17, 0.04, 24).translate(0, -0.04, 0), pin], [new ConeGeometry(0.02, 0.3, 8).rotateX(Math.PI).translate(0, -0.2, 0), steel]], -2.2, -0.55, 0.5],
+    [[[sticky, note]], -2.05, -2.15, 0.2],
+    [[[wire, board]], 2.1, -2.2, 0.4],
+    [[[slab(0.5, 0.28, 0.06, 0.16), pink]], 2.05, 2.15, 0.2],
+  ] as [[BufferGeometry, Material][], number, number, number][]).map(([parts, x, y, z], i) => {
+    const g = new Group()
+    for (const [geometry, material] of parts) {
+      const mesh = new Mesh(keep(geometry), material)
+      mesh.castShadow = true
+      g.add(mesh)
+    }
+    g.rotation.set(0.4 + i, i * 1.7, i * 0.9)
+    group.add(g)
+    return { g, home: new Vector3(x, y, z) }
+  })
+
   const back = keep(new MeshStandardMaterial({ color: '#f4f6f9', roughness: 0.9, side: BackSide }))
   const pages = sheets.map((s, i) => {
     const tex = Object.assign(document.createElement('canvas'), { width: TEX.w / (light ? 2 : 1), height: TEX.h / (light ? 2 : 1) })
     const map = keep(new CanvasTexture(tex))
     map.colorSpace = SRGBColorSpace
     map.anisotropy = 8
-    draw(tex, s).then(() => { map.needsUpdate = true })
     const geometry = keep(new PlaneGeometry(W, H, 1, ROWS))
     const front = new Mesh(geometry, keep(new MeshStandardMaterial({ map, color: '#cfcfcf', roughness: 0.85, side: FrontSide, shadowSide: DoubleSide })))
     front.castShadow = front.receiveShadow = true
     group.add(front, new Mesh(geometry, back))
-    return { geometry, rest: (sheets.length - i) * 0.008, shown: -1 }
+    const p = { geometry, rest: (sheets.length - i) * 0.008, shown: -1, tex, map, ink: s.ink, rows: [] as Baris[], /** Rows ticked so far, with a fraction for the one in progress. */ tulis: 0 }
+    draw(tex, s).then((rows) => { p.rows = rows; map.needsUpdate = true })
+    return p
   })
+  /** A stroke takes the first part of each row's turn, moving to the next row the rest. */
+  const GORES = 0.65
+  const warna = new Color()
+  const idle = new Vector3()
+  const tip = new Vector3()
+  const spin = new Quaternion()
+  const miring = new Quaternion().setFromEuler(new Euler(0.5, 0, -0.55))
+  /** From the middle of the pencil to its point, while writing. */
+  const keUjung = new Vector3(0, -1.46, 0).applyQuaternion(miring)
   /** Bend one sheet: the part at the clip turns first, the loose end trails behind. */
   function bend(i: number, f: number) {
     const p = pages[i]!
@@ -228,9 +284,15 @@ export function createPapan(canvas: HTMLCanvasElement, sheets: Lembar[], read: (
   let frame = 0
   let last = 0
   let clock = 0
+  /** Like `clock`, but stands still while the visitor has paused the page. */
+  let jalan = 0
   let visible = true
   let turn = { x: 0, y: 0 }
   let page = 0
+  let kerja = 0
+  let sapuan = 0
+  let ayun = 0
+  let laju = 0
   function render(now: number) {
     frame = requestAnimationFrame(render)
     if (!visible) { last = 0; return }
@@ -240,17 +302,66 @@ export function createPapan(canvas: HTMLCanvasElement, sheets: Lembar[], read: (
     clock += dt
     const calm = still.matches
     const want = read()
+    const tadi = page
     page = calm ? Math.round(want.page) : lerp(page, want.page, 1 - Math.exp(-9 * dt))
     pages.forEach((_, i) => bend(i, i === pages.length - 1 ? 0 : clamp(Math.abs(page - want.page) < 0.001 ? want.page - i : page - i, 0, 1)))
     const ease = calm ? 1 : 1 - Math.exp(-4 * dt)
     turn = { x: lerp(turn.x, calm ? 0 : pointer.y * 0.14, ease), y: lerp(turn.y, want.yaw + (calm ? 0 : pointer.x * 0.3), ease) }
     const enter = calm ? 1 : 1 - (1 - clamp(clock / 1.5, 0, 1)) ** 4
-    const sway = calm ? 0 : Math.sin(clock * 0.8)
+    if (!want.diam) jalan += dt
+    const sway = calm ? 0 : Math.sin(jalan * 0.8)
     group.scale.setScalar(fit)
     group.position.y = -0.1 * fit - (1 - enter) * 9 + sway * 0.05
     group.rotation.set(0.04 + turn.x + (1 - enter) * 0.9, turn.y + (1 - enter) * 2.4, -0.045 + sway * 0.012)
-    pencil.position.set(1.92, -0.25 + sway * 0.04, 0.12)
-    pencil.rotation.set(0, clock * (calm ? 0 : 0.5), 0.1)
+
+    // Once a sheet lies flat the pencil comes over and ticks its list, once per sheet.
+    const atas = pages[Math.round(page)]!
+    const sisa = atas.tulis < atas.rows.length
+    if (calm && sisa) {
+      atas.rows.forEach(r => centang(atas.tex, r, atas.ink, 1))
+      atas.tulis = atas.rows.length
+      atas.map.needsUpdate = true
+    }
+    const menulis = !calm && sisa && enter > 0.99 && Math.abs(page - Math.round(page)) < 0.03
+    kerja = calm ? 0 : lerp(kerja, menulis ? 1 : 0, 1 - Math.exp(-7 * dt))
+    if (menulis && kerja > 0.93) {
+      const n = Math.floor(atas.tulis)
+      atas.tulis = Math.min(n + 1, atas.tulis + dt * 2.1)
+      centang(atas.tex, atas.rows[n]!, atas.ink, clamp((atas.tulis - n) / GORES, 0, 1))
+      atas.map.needsUpdate = true
+    }
+    if (atas.rows.length) {
+      const n = Math.min(Math.floor(atas.tulis), atas.rows.length - 1)
+      const t = atas.tulis - n
+      const a = atas.rows[n]!
+      const b = atas.rows[n + 1] ?? a
+      const [ux, uy] = ujung(clamp(t / GORES, 0, 1))
+      const [vx, vy] = t > GORES ? ujung(0) : [ux, uy]
+      const k = smoothstep(t, GORES, 1)
+      const px = lerp(a.x + ux, b.x + vx, k)
+      const py = lerp(a.y + uy, b.y + vy, k)
+      tip.set((px / TEX.w - 0.5) * W, TOP - (py / TEX.h) * H, atas.rest + 0.02 + Math.sin(k * Math.PI) * 0.12)
+    }
+    idle.set(1.92, -0.25 + sway * 0.04, 0.12)
+    pencil.position.lerpVectors(idle, tip.sub(keUjung), kerja)
+    pencil.position.z += Math.sin(kerja * Math.PI) * 0.5
+    pencil.quaternion.setFromEuler(new Euler(0, calm ? 0 : jalan * 0.5, 0.1)).slerp(miring, kerja)
+
+    // A turning sheet pushes air: the ring swings and the loose things are blown outwards.
+    const angin = calm ? 0 : (page - tadi) / dt
+    laju += (angin * 9 - ayun * 70 - laju * 5) * dt
+    ayun = clamp(ayun + laju * dt, -0.9, 0.9)
+    ring.rotation.x = ayun
+    sapuan = lerp(sapuan, Math.min(1, Math.abs(angin) / 2), 1 - Math.exp(-5 * dt))
+    pin.color.lerp(warna.set(atas.ink), ease)
+    benda.forEach(({ g, home }, i) => {
+      const apung = calm ? 0 : Math.sin(jalan * (0.6 + i * 0.11) + i * 2)
+      g.position.copy(home).multiplyScalar(1 + sapuan * 0.16)
+      g.position.y += apung * 0.12
+      const putar = calm ? 0 : dt * ((want.diam ? 0 : 0.35) + sapuan * 5)
+      g.rotation.x += putar * 0.7
+      g.rotation.y += putar
+    })
     renderer.render(scene, camera)
   }
   const watcher = new IntersectionObserver(([e]) => { visible = e!.isIntersecting })

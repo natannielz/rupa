@@ -4,10 +4,16 @@ import type { ProyekLengkap } from '~/composables/usePortofolio'
 // Shared by the showcase and every member design; the design colours it through --mat.
 defineProps<{ proyek: ProyekLengkap }>()
 const emit = defineEmits<{ lihat: [proyek: ProyekLengkap] }>()
+function miring(e: PointerEvent) {
+  const el = e.currentTarget as HTMLElement
+  const r = el.getBoundingClientRect()
+  el.style.setProperty('--mx', `${(e.clientX - r.left) / r.width * 2 - 1}`)
+  el.style.setProperty('--my', `${(e.clientY - r.top) / r.height * 2 - 1}`)
+}
 </script>
 
 <template>
-  <article>
+  <article @pointermove="miring">
     <div class="mat" :style="{ '--mat': proyek.pemilik.colors.bg, '--ink': proyek.pemilik.colors.ink }">
       <img v-if="proyek.image" :src="proyek.image" :alt="`Tampilan ${proyek.title}`" :style="{ viewTransitionName: `karya-${proyek.alamat}` }" loading="lazy">
       <strong v-else aria-hidden="true">{{ proyek.title }}</strong>
@@ -37,4 +43,7 @@ button { position: relative; min-height: 44px; padding: 0; border: 0; background
   .mat img { animation: tarik linear both; animation-timeline: --kartu; animation-range: entry 0% cover 30%; }
 } }
 @keyframes tarik { from { translate: 0 55%; rotate: 3deg; } }
+@media (prefers-reduced-motion: no-preference) {
+  article:hover .mat img { transform: perspective(900px) translateY(-3%) rotateX(calc(var(--my, 0) * -9deg)) rotateY(calc(var(--mx, 0) * 12deg)); transition-duration: 0.18s; }
+}
 </style>

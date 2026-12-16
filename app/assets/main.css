@@ -43,4 +43,8 @@ h1, h2 { font-weight: 700; line-height: 0.98; letter-spacing: -0.03em; text-wrap
     .tulis { animation: tulis-judul linear both; animation-timeline: view(); animation-range: entry 20% cover 30%; }
   }
 }
+/* Small pieces that keep moving on their own carry .hidup, so the pause button can stop all of them. */
+.diam .hidup, .diam .hidup * { animation-play-state: paused !important; }
+.taburan { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .taburan { display: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

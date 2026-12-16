@@ -27,12 +27,13 @@ onBeforeUnmount(() => removeEventListener('scroll', baca))
 <template>
   <div class="belah">
     <header>
+      <div class="taburan hidup" aria-hidden="true"><svg v-for="n in 12" :key="n" class="daun" viewBox="0 0 40 40" :style="serpih(n)"><path d="M2 38 8 14 26 4 38 2 36 16 26 32Z" /></svg></div>
       <div class="rubah"><MaskotKertas :key="aktif" nama="fathir" :frame="BAGIAN.findIndex(([id]) => id === aktif)" /></div>
       <nav aria-label="Bagian halaman">
         <a v-for="[id, label] in BAGIAN" :key="id" :href="`#${id}`" :aria-current="aktif === id ? 'true' : undefined" @click="dituju = aktif = id">{{ label }}</a>
       </nav>
       <div class="nama">
-        <h1>{{ p.name }}</h1>
+        <h1><HurufNama :teks="p.name" /></h1>
         <p v-if="p.role">{{ p.role }}</p>
       </div>
     </header>
@@ -106,4 +107,21 @@ header :focus-visible { outline-color: var(--bg); }
 }
 @keyframes lompat { 45% { translate: 0 -16%; rotate: -5deg; } }
 @keyframes miring { to { rotate: 6deg; } }
+/* Kept to the right, clear of the menu. */
+.daun { position: absolute; left: calc(38% + var(--x) * 0.6); top: -10%; width: calc(34px * var(--besar)); fill: var(--bg); opacity: 0.55; }
+.daun:nth-child(3n) { fill: #ffd649; }
+@media (prefers-reduced-motion: no-preference) {
+  h1 :deep(.huruf) { animation: iris 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.1s + var(--i) * 80ms) backwards; }
+  h1 :deep(.huruf:nth-child(even)) { --dari: -1; }
+  .daun { animation: gugur var(--lama) linear var(--tunda) infinite; }
+  @supports (animation-timeline: view()) {
+    /* The shears keep cutting: the zigzag runs down the edge with the scroll. */
+    header { animation: gunting linear both; animation-timeline: scroll(root); }
+    .isi :deep(article), .isi section > div { animation: lipat linear both; animation-timeline: view(); animation-range: entry 0% cover 25%; transform-origin: left; }
+  }
+}
+@keyframes iris { from { clip-path: inset(0 0 100%); translate: 0 calc(var(--dari, 1) * 0.5em); } to { clip-path: inset(-20%); } }
+@keyframes gugur { from { transform: rotate(var(--putar)); } 50% { transform: translate(-70px, 55svh) rotate(calc(var(--putar) + 200deg)) rotateY(180deg); } to { transform: translate(20px, 116svh) rotate(calc(var(--putar) + 340deg)) rotateY(360deg); } }
+@keyframes gunting { from { mask-position: 100% 0, 0 0; } to { mask-position: 100% 880px, 0 0; } }
+@keyframes lipat { from { transform: perspective(900px) rotateY(-24deg); } }
 </style>

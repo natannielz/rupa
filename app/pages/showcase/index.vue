@@ -15,7 +15,7 @@ const dilihat = ref<ProyekLengkap>()
     <NavSitus />
     <main id="isi">
       <header>
-        <h1 class="tulis-awal">Showcase</h1>
+        <h1><HurufNama teks="Showcase" /></h1>
         <label class="cari">
           <span>{{ tab === 'proyek' ? 'Cari proyek' : 'Cari repo' }}</span>
           <input v-model="cari" type="search" placeholder="Misalnya Laravel" autocomplete="off">
@@ -77,4 +77,8 @@ input { height: 54px; padding: 0 18px; border: 2px solid var(--tinta); backgroun
 /* The crossed-out box draws itself when a search finds nothing. */
 @media (prefers-reduced-motion: no-preference) { .kosong path { stroke-dasharray: 1; animation: gambar 0.9s ease-out backwards; } .kosong path + path { animation-delay: 0.35s; } }
 @keyframes gambar { from { stroke-dashoffset: 1; } }
+.kartu-enter-from { transform: scale(0.9) rotate(-3deg); }
+@media (prefers-reduced-motion: no-preference) { h1 :deep(.huruf) { animation: balik 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) calc(var(--i) * 60ms) backwards; transform-origin: 50% 100%; } }
+/* Letters flip up like index cards. */
+@keyframes balik { from { transform: perspective(600px) rotateX(-100deg); opacity: 0; } }
 </style>

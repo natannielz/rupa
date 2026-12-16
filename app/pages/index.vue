@@ -97,10 +97,11 @@ function read(): StageState {
 
   <div>
     <section id="kenalan" ref="kenalan" class="kenalan" tabindex="-1">
+      <div class="taburan" aria-hidden="true"><i v-for="n in 14" :key="n" class="lembar" :style="{ ...serpih(n), '--i': n, '--bg': ANGGOTA[n % ANGGOTA.length]!.colors.bg, '--ink': ANGGOTA[n % ANGGOTA.length]!.colors.ink }" /></div>
       <h2 class="tulis">Enam orang, enam cara bercerita</h2>
       <p>Datanya satu sumber, tetapi tiap orang merancang halamannya sendiri.</p>
       <ul>
-        <li v-for="(a, i) in ANGGOTA" :key="a.slug" :style="{ '--bg': a.colors.bg }">
+        <li v-for="(a, i) in ANGGOTA" :key="a.slug" :style="{ '--bg': a.colors.bg, '--i': i }">
           <NuxtLink :to="`/p/${a.slug}`">
             <span class="panggung"><MaskotKertas :nama="a.slug" :frame="langkah + i" class="hewan" /></span>
             <strong>{{ a.name }}</strong>
@@ -171,7 +172,7 @@ section h2 { font-size: clamp(2.5rem, 5.6vw, 6rem); font-weight: 780; letter-spa
 /* The animals stand on one line, like a parade. */
 .kenalan ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px clamp(12px, 1.6vw, 28px); margin-top: clamp(28px, 4vw, 56px); }
 .kenalan li a { display: grid; gap: 6px; text-decoration: none; line-height: 1.35; }
-.panggung { display: grid; align-items: end; height: clamp(130px, 13vw, 210px); margin-bottom: 10px; border-bottom: 2px solid var(--tinta); background: linear-gradient(var(--bg) 0 0) bottom / 100% 34% no-repeat; transition: background-size 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.panggung { display: grid; grid-template-rows: 100%; align-items: end; height: clamp(130px, 13vw, 210px); margin-bottom: 10px; border-bottom: 2px solid var(--tinta); background: linear-gradient(var(--bg) 0 0) bottom / 100% 34% no-repeat; transition: background-size 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .kenalan a:is(:hover, :focus-visible) .panggung { background-size: 100% 100%; }
 .hewan { width: min(94%, 170px * (var(--rasio))); margin: 0 auto -2px; }
 .kenalan strong { font-size: 1.2rem; line-height: 1.15; letter-spacing: -0.015em; }
@@ -185,6 +186,8 @@ section h2 { font-size: clamp(2.5rem, 5.6vw, 6rem); font-weight: 780; letter-spa
 .ajakan svg { position: absolute; right: var(--tepi); top: 18%; width: clamp(110px, 26vw, 400px); }
 @media (max-width: 900px) {
   .kenalan ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hewan { width: min(94%, 130px * (var(--rasio))); }
+  .lembar { width: calc(28px * var(--besar)); }
   .ajakan { padding-top: 150px; }
   .ajakan svg { top: 44px; }
 }
@@ -196,4 +199,19 @@ section h2 { font-size: clamp(2.5rem, 5.6vw, 6rem); font-weight: 780; letter-spa
 }
 @keyframes turun { 50% { translate: 0 6px; } }
 @keyframes lewat { from { translate: -70vw 120px; rotate: 14deg; } 60% { translate: -12vw -20px; rotate: -12deg; } to { translate: 0 0; rotate: -4deg; } }
+/* Sheets that came loose from the wall keep falling into the next section. */
+.kenalan { position: relative; view-timeline: --kenalan; }
+.kenalan > :not(.taburan) { position: relative; }
+.lembar { position: absolute; left: var(--x); top: 0; width: calc(46px * var(--besar)); aspect-ratio: 5 / 7; background: var(--bg); opacity: 0; }
+.lembar:nth-child(3n) { background: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .kenalan a:hover .hewan { animation: lompat 0.5s cubic-bezier(0.3, 0.7, 0.3, 1); }
+  @supports (animation-timeline: view()) {
+    .lembar { animation: jatuh linear both; animation-timeline: --kenalan; animation-range: entry 0% cover calc(48% + var(--i) * 2%); }
+    .kenalan li { animation: datang linear both; animation-timeline: --kenalan; animation-range: entry calc(20% + var(--i) * 6%) entry calc(60% + var(--i) * 7%); }
+  }
+}
+@keyframes lompat { 40% { translate: 0 -22px; rotate: -4deg; } 75% { translate: 0 3px; } }
+@keyframes jatuh { from { opacity: 1; transform: translateY(-80px) rotate(var(--putar)); } 85% { opacity: 1; } to { opacity: 0; transform: translate(60px, 90svh) rotate(calc(var(--putar) + 260deg)) rotateY(400deg); } }
+@keyframes datang { from { translate: 12vw 0; opacity: 0; } }
 </style>

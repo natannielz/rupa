@@ -18,10 +18,11 @@ const jalan = (arah: number) => jalur.value?.scrollBy({ left: arah * jalur.value
 
 <template>
   <div class="galeri">
+    <div class="taburan hidup" aria-hidden="true"><svg v-for="n in 8" :key="n" class="bulu" viewBox="0 0 20 60" :style="serpih(n)"><path d="M10 60C9 44 2 36 2 20 2 8 8 0 12 0c5 6 7 16 5 26-2 12-6 18-7 34Z" /></svg></div>
     <div ref="jalur" class="jalur" tabindex="0" role="region" :aria-label="`Galeri ${p.name}, geser ke samping`" @scroll.passive="ukur">
       <section class="buka">
         <div class="objek"><RupaObjek :shape="p.rupa" :ink="p.colors.ink" :art="karya(p)" /></div>
-        <h1>{{ p.name }}</h1>
+        <h1><HurufNama :teks="p.name" /></h1>
         <p v-if="p.role">{{ p.role }}</p>
       </section>
       <section class="potret"><div class="bingkai"><FotoAnggota :data="p" /></div></section>
@@ -88,4 +89,23 @@ section:has(.bingkai) { overflow: visible; }
   .bingkai { transform-origin: 50% -49px; animation: ayun linear both; animation-timeline: view(inline); animation-range: entry 0% cover 50%; }
 } }
 @keyframes ayun { from { transform: rotate(7deg); } 55% { transform: rotate(-3deg); } 80% { transform: rotate(1deg); } to { transform: none; } }
+/* A lamp for every frame: it comes on as the frame reaches the middle of the wall. */
+section:has(.bingkai) { position: relative; }
+section:has(.bingkai)::before { content: ''; position: absolute; inset: 0 -12% 2%; background: linear-gradient(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.12)); clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); opacity: 0.35; pointer-events: none; }
+.bulu { position: absolute; left: var(--x); top: -12%; width: calc(34px * var(--besar)); height: auto; fill: var(--ink); opacity: 0.55; }
+.galeri { position: relative; }
+.jalur, .kendali { position: relative; }
+@media (prefers-reduced-motion: no-preference) {
+  /* The thin name swells letter by letter, like a brush pressed harder. */
+  h1 :deep(.huruf) { animation: tekan 1.1s ease-in-out calc(0.3s + var(--i) * 70ms); }
+  .bulu { animation: melayang var(--lama) linear var(--tunda) infinite; }
+  @supports (animation-timeline: view()) {
+    section:has(.bingkai)::before { animation: lampu linear both; animation-timeline: view(inline); }
+    .sedang h2 { animation: geser linear both; animation-timeline: view(inline); animation-range: entry 0% cover 45%; }
+  }
+}
+@keyframes tekan { 45% { font-weight: 800; translate: 0 -0.04em; } }
+@keyframes melayang { from { translate: 0 0; rotate: var(--putar); } 25% { translate: 50px 26svh; } 50% { translate: -20px 54svh; rotate: calc(var(--putar) + 80deg); } 75% { translate: 46px 82svh; } to { translate: 0 112svh; rotate: calc(var(--putar) + 30deg); } }
+@keyframes lampu { from, to { opacity: 0; } 45%, 60% { opacity: 1; } }
+@keyframes geser { from { translate: 90px 0; } }
 </style>

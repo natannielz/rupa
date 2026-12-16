@@ -5,6 +5,7 @@ import type { Lembar } from '~/rupa/papan'
 const props = defineProps<{ lembar: Lembar[], posisi: number }>()
 const canvas = useTemplateRef('canvas')
 const gagal = ref(false)
+const diam = useState('diam', () => false)
 let dispose: (() => void) | undefined
 let gone = false
 onMounted(async () => {
@@ -13,6 +14,7 @@ onMounted(async () => {
     if (gone) return
     dispose = createPapan(canvas.value!, props.lembar, () => ({
       page: Math.max(0, props.posisi - 1),
+      diam: diam.value,
       yaw: -0.28 + Math.sin(props.posisi * 1.9) * 0.2,
     }))
   }

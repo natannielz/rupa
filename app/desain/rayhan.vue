@@ -11,15 +11,19 @@ const emit = defineEmits<{ lihat: [proyek: ProyekLengkap] }>()
 <template>
   <div>
     <header>
-      <h1>{{ p.name }}</h1>
+      <h1 class="hidup"><HurufNama :teks="p.name" /></h1>
       <!-- Each wave is twice as wide as it needs to be, so sliding it by half loops without a seam. -->
-      <svg v-for="n in 3" :key="n" class="ombak" :class="`o${n}`" viewBox="0 0 2400 120" preserveAspectRatio="none" aria-hidden="true">
+      <svg v-for="n in 3" :key="n" class="ombak hidup" :class="`o${n}`" viewBox="0 0 2400 120" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 50Q150 0 300 50T600 50T900 50T1200 50T1500 50T1800 50T2100 50T2400 50V120H0Z" />
       </svg>
-      <div class="paus"><MaskotKertas nama="rayhan" /></div>
+      <div class="paus"><svg class="semprot hidup" viewBox="0 0 100 60" aria-hidden="true"><circle v-for="n in 9" :key="n" cx="50" cy="56" :r="2 + n % 3" :style="{ '--urut': n * 4 % 9, '--kx': `${(n - 5) * 9}px` }" /></svg><MaskotKertas nama="rayhan" /></div>
     </header>
 
     <div class="kolom">
+      <div class="taburan hidup" aria-hidden="true">
+        <svg v-for="n in 4" :key="`i${n}`" class="ikan" viewBox="0 0 60 30" :style="serpih(n * 3)"><path d="M60 15 38 2 14 13 2 3v24l12-10 24 11Z" /></svg>
+        <i v-for="n in 16" :key="n" class="gelembung" :style="serpih(n)" />
+      </div>
       <section>
         <FotoAnggota :data="p" />
         <p v-if="p.role" class="peran">{{ p.role }}</p>
@@ -82,4 +86,21 @@ h3 { font-size: 1.3rem; }
 } }
 @keyframes selam { to { translate: -14vw 24svh; rotate: -14deg; } }
 @keyframes naik { from { translate: 0 var(--dalam, 60px); opacity: 0.3; } }
+.kolom { position: relative; }
+.kolom section { position: relative; }
+.gelembung { position: absolute; left: var(--x); bottom: -40px; width: calc(22px * var(--besar)); aspect-ratio: 1; border: 2px solid var(--bg); border-radius: 50%; opacity: 0.45; }
+.ikan { position: absolute; left: -90px; top: var(--x); width: calc(56px * var(--besar)); fill: var(--ink); }
+.semprot { position: absolute; left: 12%; bottom: 76%; width: 34%; fill: var(--ink); overflow: visible; }
+.semprot circle { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  /* The letters ride the swell. */
+  h1 :deep(.huruf) { animation: alun 4.5s ease-in-out calc(var(--i) * -0.35s) infinite alternate; }
+  .gelembung { animation: apung var(--lama) linear var(--tunda) infinite; }
+  .ikan { animation: renang calc(var(--lama) * 2.4) linear calc(var(--tunda) * 2) infinite; }
+  .semprot circle { animation: semprot 5s ease-out calc(1s + var(--urut) * 60ms) infinite; }
+}
+@keyframes alun { from { translate: 0 -0.035em; rotate: -1deg; } to { translate: 0 0.035em; rotate: 1deg; } }
+@keyframes apung { from { transform: none; } 50% { transform: translate(18px, -380px); } to { transform: translate(-10px, -900px) scale(1.3); } }
+@keyframes renang { 50% { translate: 55vw -30px; } to { translate: 110vw 20px; } }
+@keyframes semprot { 0% { opacity: 1; transform: none; } 14% { transform: translate(calc(var(--kx) * 0.6), -46px); } 28% { opacity: 0.8; } 32%, 100% { opacity: 0; transform: translate(var(--kx), 6px); } }
 </style>
