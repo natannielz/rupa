@@ -13,7 +13,7 @@ function frame(a: ShapeName, b: ShapeName, t: number, s: Scene, bg: string, ink:
   const view = new Matrix4().makeRotationFromEuler(new Euler(s.tilt, s.yaw ?? (s.spin > 0 ? 0.5 : 0), 0))
   const dist = 14
   const wide = s.shape === 'dinding'
-  const scale = (wide ? (W / 2) * s.fill / s.radius : (s.shape === 'layar' ? W / 4 : H / 2) * s.fill / s.radius) * dist
+  const scale = (wide ? (W / 2) * s.fill / s.radius : H / 2 * s.fill / s.radius) * dist
   const cx = W / 2 + s.x * (W / 2)
   const cy = wide ? H * 0.36 : (H / 2) * (1 - (s.rise ?? 0))
   const pose = { pos: new Vector3(), quat: new Quaternion() }
@@ -47,7 +47,7 @@ const rows = SCENES.map((s, i) => {
   <h2>Adegan ${i + 1}. ${esc(s.title)}</h2>
   <div class="frames">
     <figure>${frame(from, s.shape, 0.5, mid, prev ? mix(prev.bg, s.bg) : s.bg, prev ? mix(prev.ink, s.ink) : s.ink)}<figcaption>Perpindahan dari ${from} ke ${s.shape}</figcaption></figure>
-    <figure>${frame(from, s.shape, 1, s, s.bg, s.ink, s.shape === 'dinding' ? 'NAMAMU' : '')}<figcaption>Posisi diam</figcaption></figure>
+    <figure>${frame(from, s.shape, 1, s, s.bg, s.ink, s.shape === 'dinding' ? 'ANGGOTA' : '')}<figcaption>Posisi diam</figcaption></figure>
   </div>
   <dl>
     ${s.body && `<dt>Teks</dt><dd>${esc(s.body)}</dd>`}
@@ -69,7 +69,7 @@ dt{font-weight:700}dd{margin:0}i{display:inline-block;width:14px;height:14px;mar
 @media(max-width:700px){.frames{grid-template-columns:1fr}}
 </style>
 <h1>Storyboard Rupa</h1>
-<p>Portofolio berasal dari kata membawa dan lembaran. Objek 3D di halaman ini adalah ${COUNT} lembar kertas (${COLS} × ${ROWS}) yang sama dari awal sampai akhir. Tidak ada yang muncul atau hilang; lembarannya hanya menyusun ulang diri. Sisi belakang membawa warna tinta tiap adegan. Sisi depan digambar polos di sini; di situsnya sisi itu memuat foto karya, potongan halaman portofolio, atau nama pengunjung, sesuai catatan geraknya.</p>
+<p>Portofolio berasal dari kata membawa dan lembaran. Objek 3D di halaman ini adalah ${COUNT} lembar kertas (${COLS} × ${ROWS}) yang sama dari awal sampai akhir. Tidak ada yang muncul atau hilang; lembarannya hanya menyusun ulang diri. Sisi belakang membawa warna tinta tiap adegan. Sisi depan digambar polos di sini; di situsnya sisi itu memuat karya atau nama anggota, sesuai catatan geraknya.</p>
 <p>Aturan gerak: posisi mengikuti gulir dan bisa mundur. Tiap lembar berangkat sedikit berbeda waktunya supaya terasa seperti kertas, bukan satu benda kaku. Bila pengunjung meminta gerak dikurangi, lembaran langsung berada di posisi diam.</p>
 ${rows}
 </html>

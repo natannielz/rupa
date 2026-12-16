@@ -8,13 +8,11 @@
   },
   "scripts": {
     "dev": "nuxt dev",
-    "build": "nuxt build",
-    "start": "node --env-file=.env .output/server/index.mjs",
+    "build": "nuxt generate",
     "postinstall": "nuxt prepare",
     "typecheck": "nuxt typecheck",
     "test": "node --test \"test/*.test.ts\"",
-    "storyboard": "node scripts/storyboard.ts",
-    "tangkap": "node scripts/tangkap.ts"
+    "storyboard": "node scripts/storyboard.ts"
   },
   "dependencies": {
     "@fontsource-variable/mona-sans": "^5.3.1",

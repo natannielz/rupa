@@ -27,17 +27,5 @@ h1, h2 { font-weight: 700; line-height: 0.98; letter-spacing: -0.03em; text-wrap
   font-weight: 600; text-decoration: none; cursor: pointer; transition: background 0.2s, color 0.2s;
 }
 .tombol:hover { background: var(--kertas); color: var(--tinta); }
-.tombol:disabled { opacity: 0.5; cursor: default; }
-.tombol-garis { background: transparent; color: var(--tinta); }
-.tombol-garis:hover, .tombol-garis[aria-pressed='true'] { background: var(--tinta); color: var(--kertas); }
-
-.isian { display: grid; gap: 6px; font-weight: 600; }
-.isian input, .isian textarea, .isian select {
-  width: 100%; min-height: 48px; padding: 10px 14px; border: 2px solid var(--tinta); border-radius: 0;
-  background: var(--kertas); font-weight: 400;
-}
-.isian textarea { min-height: 110px; resize: vertical; }
-.isian small { font-weight: 400; }
-.galat { color: #a3102f; font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

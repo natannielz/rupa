@@ -8,7 +8,7 @@ const missing = computed(() => props.error.statusCode === 404)
 <template>
   <main>
     <h1>{{ missing ? 'Halaman ini tidak ada.' : 'Halaman ini gagal dibuka.' }}</h1>
-    <p>{{ missing ? 'Alamatnya mungkin salah ketik, atau pemiliknya belum menerbitkan portofolionya.' : 'Muat ulang halaman, atau coba lagi beberapa menit lagi.' }}</p>
+    <p>{{ missing ? 'Alamatnya mungkin salah ketik, atau anggota itu belum punya portofolio di sini.' : 'Muat ulang halaman, atau coba lagi beberapa menit lagi.' }}</p>
     <button class="tombol" @click="clearError({ redirect: '/' })">Ke beranda</button>
   </main>
 </template>

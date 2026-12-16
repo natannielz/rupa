@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { Quaternion, Vector3 } from 'three'
 import { CLEARING, COUNT, blend, poses, type ShapeName } from '../app/rupa/shapes.ts'
 
-const names: ShapeName[] = ['tumpuk', 'bola', 'tercecer', 'pilin', 'gelombang', 'cincin', 'galeri', 'layar', 'dinding']
+const names: ShapeName[] = ['tumpuk', 'bola', 'tercecer', 'pilin', 'gelombang', 'cincin', 'galeri', 'dinding']
 
 test('every shape gives a finite pose with a unit rotation for each sheet', () => {
   for (const n of names) {

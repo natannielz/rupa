@@ -3,7 +3,7 @@ import {
   MathUtils, Matrix4, MeshLambertMaterial, PCFShadowMap, PerspectiveCamera, PlaneGeometry, Quaternion, Raycaster, Scene, ShaderMaterial, Vector2, Vector3,
   SRGBColorSpace, WebGLRenderer, DoubleSide,
 } from 'three'
-import { COLS, COUNT, DRUM, ROWS, SHEET_H, SHEET_W, blend, isWall, poses, rand, type Pose, type ShapeName } from './shapes'
+import { COLS, COUNT, DRUM, ROWS, SHEET_H, SHEET_W, blend, poses, rand, type Pose, type ShapeName } from './shapes'
 
 export interface View {
   shape: ShapeName
@@ -21,8 +21,8 @@ export interface View {
   spin: number
   /** Resting angle for shapes that face the visitor. */
   yaw?: number
-  /** What the fronts carry: the works, one web page, or the visitor's name. Blank paper when left out. */
-  print?: 'karya' | 'halaman' | 'nama'
+  /** What the fronts carry: the works or a member's name. Blank paper when left out. */
+  print?: 'karya' | 'nama'
 }
 /** A headline whose letters come off the sheets and go back to them. Positions are CSS pixels, measured from the real heading. */
 export interface Letters {
@@ -43,7 +43,6 @@ export interface StageState {
   hold?: number
   text?: string
   art?: string[]
-  page?: { image: string, title: string }
   letters?: Letters
 }
 
@@ -96,9 +95,8 @@ export function createStage(canvas: HTMLCanvasElement, read: () => StageState) {
     return { ctx: c.getContext('2d')!, t }
   }
   const atlas = canvasTexture(ATLAS.cols * ATLAS.w, ATLAS.rows * ATLAS.h)
-  const page = canvasTexture(2048, 1024)
   const uniforms = {
-    uArt: { value: atlas.t }, uArtCount: { value: 0 }, uArtShow: { value: 0 }, uPage: { value: page.t }, uSwap: { value: 0 },
+    uArt: { value: atlas.t }, uArtCount: { value: 0 }, uArtShow: { value: 0 },
     uInk: { value: new Color() }, uText: { value: texture }, uReveal: { value: 0 }, uBend: { value: 0.3 },
   }
 
@@ -113,19 +111,17 @@ export function createStage(canvas: HTMLCanvasElement, read: () => StageState) {
   const material = new MeshLambertMaterial({ side: DoubleSide })
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms)
-    shader.vertexShader = `attribute vec2 aCell; attribute float aWork; uniform float uBend; uniform float uArtCount; varying vec2 vPage; varying vec2 vArt; varying float vCol;\n${shader.vertexShader}`
+    shader.vertexShader = `attribute vec2 aCell; attribute float aWork; uniform float uBend; uniform float uArtCount; varying vec2 vPage; varying vec2 vArt;\n${shader.vertexShader}`
       .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nobjectNormal = normalize(vec3(-2.0 * uBend * position.x, 0.0, 1.0));')
       .replace('#include <begin_vertex>', `#include <begin_vertex>\ntransformed.z += uBend * position.x * position.x;\nvPage = (aCell + uv) / vec2(${COLS}.0, ${ROWS}.0);
-        vCol = aCell.x / ${COLS}.0;
         float tile = mod(aWork, max(uArtCount, 1.0));
         vArt = vec2((mod(tile, ${ATLAS.cols}.0) + uv.x) / ${ATLAS.cols}.0, 1.0 - (floor(tile / ${ATLAS.cols}.0) + 1.0 - uv.y) / ${ATLAS.rows}.0);`)
-    shader.fragmentShader = `uniform vec3 uInk; uniform sampler2D uText; uniform sampler2D uArt; uniform sampler2D uPage; uniform float uArtCount; uniform float uArtShow; uniform float uSwap; uniform float uReveal; varying vec2 vPage; varying vec2 vArt; varying float vCol;\n${shader.fragmentShader}`
+    shader.fragmentShader = `uniform vec3 uInk; uniform sampler2D uText; uniform sampler2D uArt; uniform float uArtCount; uniform float uArtShow; uniform float uReveal; varying vec2 vPage; varying vec2 vArt;\n${shader.fragmentShader}`
       .replace('#include <color_fragment>', `#include <color_fragment>
         if (gl_FrontFacing) {
           vec3 front = mix(diffuseColor.rgb, texture2D(uArt, vArt).rgb, uArtShow * step(0.5, uArtCount));
           vec3 named = mix(diffuseColor.rgb, uInk, texture2D(uText, vPage).r);
-          vec3 wall = mix(texture2D(uPage, vPage).rgb, named, step(0.5, clamp(uSwap * 1.6 - vCol * 0.6, 0.0, 1.0)));
-          diffuseColor.rgb = mix(front, wall, uReveal);
+          diffuseColor.rgb = mix(front, named, uReveal);
         } else diffuseColor.rgb = uInk;`)
   }
   const mesh = new InstancedMesh(geometry, material, COUNT)
@@ -201,7 +197,6 @@ export function createStage(canvas: HTMLCanvasElement, read: () => StageState) {
     const tall = halfW < halfH * 0.95
     let room = tall ? Math.min(halfW, halfH * 0.5) : Math.min(halfH, halfW * 0.55)
     if (v.shape === 'dinding') room = tall ? halfW : Math.min(halfW, halfH * 1.2)
-    else if (v.shape === 'layar') room = tall ? halfW : Math.min(halfH * 1.3, halfW * 0.52)
     else if (v.shape === 'tercecer') room = Math.max(halfW, halfH) / 1.5
     else if (v.x === 0 && v.y === 0) room = Math.min(halfW, halfH)
     const wall = v.shape === 'dinding'
@@ -232,26 +227,6 @@ export function createStage(canvas: HTMLCanvasElement, read: () => StageState) {
       atlas.t.needsUpdate = true
       uniforms.uArtCount.value = imgs.length
     })
-  }
-
-  let shownPage = ''
-  function drawPage({ image, title }: { image: string, title: string }) {
-    if (shownPage === image) return
-    shownPage = image
-    Promise.all([loadImage(image), document.fonts.load('600 30px "Mona Sans Variable"')]).then(([img]) => {
-      const c = page.ctx
-      c.fillStyle = '#fff'
-      c.fillRect(0, 0, 2048, 1024)
-      c.drawImage(img, 0, 72, 2048, (img.height / img.width) * 2048)
-      c.fillStyle = '#141b34'
-      c.fillRect(0, 0, 2048, 72)
-      c.fillStyle = '#fff'
-      for (const x of [40, 76, 112]) { c.beginPath(); c.arc(x, 36, 10, 0, 7); c.fill() }
-      c.font = '600 30px "Mona Sans Variable", sans-serif'
-      c.textAlign = 'center'
-      c.fillText(title, 1024, 47)
-      page.t.needsUpdate = true
-    }).catch(() => {})
   }
 
   let shownGlyphs = ''
@@ -346,9 +321,8 @@ export function createStage(canvas: HTMLCanvasElement, read: () => StageState) {
     last = now
     clock += dt
     const calm = still.matches
-    const { from, to, t, hold = 0, text, art, page: web, letters } = read()
+    const { from, to, t, hold = 0, text, art, letters } = read()
     if (art) drawArt(art)
-    if (web) drawPage(web)
     const k = smoothstep(t, 0, 1)
     const ease = calm ? 1 : 1 - Math.exp(-6 * dt)
 
@@ -362,12 +336,11 @@ export function createStage(canvas: HTMLCanvasElement, read: () => StageState) {
     cam.tilt = lerp(cam.tilt, lerp(from.tilt, to.tilt, k), follow)
 
     // The wall only reads from the front, so the spin settles on a full turn as it forms.
-    const wall = (isWall(from.shape) ? 1 - k : 0) + (isWall(to.shape) ? k : 0)
+    const wall = (from.shape === 'dinding' ? 1 - k : 0) + (to.shape === 'dinding' ? k : 0)
     const loose = (from.shape === 'tercecer' ? 1 - k : 0) + (to.shape === 'tercecer' ? k : 0)
     // Scrolling on moves the visitor deeper into the scattered sheets.
     const dolly = from.shape === 'tercecer' ? hold * 1.9 * (1 - k) : 0
     const printed = (what: View['print']) => (from.print === what ? 1 - k : 0) + (to.print === what ? k : 0)
-    const swap = printed('nama')
     if (!calm) angle += lerp(from.spin, to.spin, k) * dt
     const yaw = lerp(from.yaw ?? 0, to.yaw ?? 0, k)
     const full = Math.round((angle - yaw) / (Math.PI * 2)) * Math.PI * 2 + yaw
@@ -380,7 +353,6 @@ export function createStage(canvas: HTMLCanvasElement, read: () => StageState) {
 
     uniforms.uInk.value.set(from.ink).lerp(tmp.set(to.ink), k)
     uniforms.uArtShow.value = printed('karya')
-    uniforms.uSwap.value = swap
     uniforms.uReveal.value = smoothstep(wall, 0.45, 0.95)
     uniforms.uBend.value = 0.3 * (1 - wall)
     if (from.bg && to.bg) {
@@ -434,9 +406,6 @@ export function createStage(canvas: HTMLCanvasElement, read: () => StageState) {
         const flip = clamp((clock - flipAt) * 1.7 - ((i % COLS) / COLS) * 0.8, 0, 1)
         if (flip > 0 && flip < 1) target.quat.multiply(turn.setFromAxisAngle(Y, smoothstep(flip, 0, 1) * Math.PI * 2))
       }
-      // Between two pictures each sheet turns over once; the shader swaps its print while its back is showing.
-      const turnover = from.print === 'halaman' || to.print === 'halaman' ? clamp(swap * 1.6 - ((i % COLS) / COLS) * 0.6, 0, 1) : 0
-      if (turnover > 0 && turnover < 1) target.quat.multiply(turn.setFromAxisAngle(Y, turnover * Math.PI * 2))
       const c = current[i]!
       const step = calm ? 1 : 1 - Math.exp(-(5 + rand(i, 11) * 6) * dt)
       c.pos.lerp(target.pos, step)
@@ -461,7 +430,6 @@ export function createStage(canvas: HTMLCanvasElement, read: () => StageState) {
     watcher.disconnect()
     texture.dispose()
     atlas.t.dispose()
-    page.t.dispose()
     glyphMap.t.dispose()
     letterGeometry.dispose()
     letterMaterial.dispose()

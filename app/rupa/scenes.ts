@@ -24,7 +24,7 @@ export interface Scene extends View {
 export const SCENES: Scene[] = [
   {
     id: 'mekar', shape: 'bola', ...WARNA.kobalt, x: 0, rise: 0.17, y: 0.32, fill: 0.74, tallFill: 0.92, ...LOOK.bola,
-    title: 'Bikin website portofoliomu sendiri.',
+    title: 'Kenalan dengan kelompok kami.',
     body: '',
     motion: 'Tumpukan kertas tertutup, lalu mekar jadi bola di tengah layar. Kata-kata judul terbuka satu per satu bersamaan dengan lembarannya.'
       + ' Setelah itu bola berputar pelan. Lembar di dekat kursor terangkat dan memperlihatkan sisi birunya.',
@@ -32,37 +32,23 @@ export const SCENES: Scene[] = [
   },
   {
     id: 'tercecer', shape: 'tercecer', bg: '#F2F4F6', ink: '#CBD4DC', x: 0, y: 0, fill: 1.5, radius: 4.6, tilt: 0, spin: 0.03, print: 'karya',
-    title: 'Karyamu tercecer di mana-mana.',
-    body: 'Sebagian di folder unduhan, sebagian di chat klien, sisanya di drive. Begitu ada yang minta lihat, kamu harus mencarinya satu per satu.',
-    motion: 'Bola pecah lembar demi lembar dan di tiap lembar muncul foto karya. Huruf-huruf judul menumpang di lembaran, lepas, lalu menyusun kalimat di ruang kosong di tengah. Makin jauh digulir, pengunjung makin masuk ke antara lembaran dan hurufnya mulai ikut tercecer.',
+    title: 'Karya kami di mana-mana.',
+    body: 'Sebagian di GitHub, sebagian di folder tugas kuliah, sisanya masih di laptop masing-masing.',
+    motion: 'Bola pecah lembar demi lembar dan di tiap lembar muncul proyek para anggota. Huruf-huruf judul menumpang di lembaran, lepas, lalu menyusun kalimat di ruang kosong di tengah. Makin jauh digulir, pengunjung makin masuk ke antara lembaran dan hurufnya mulai ikut tercecer.',
     trigger: 'Gulir, dengan jeda paling panjang',
   },
   {
     id: 'kumpul', shape: 'galeri', ...WARNA.kuning, x: -0.56, y: 0.44, fill: 1.28, tallFill: 0.94, ...LOOK.galeri,
-    title: 'Kumpulkan di satu tempat.',
-    body: 'Unggah gambarnya, beri judul, dan tulis cerita tiap proyek. Urutannya bisa kamu atur kapan saja.',
-    motion: 'Huruf yang lepas menumpang lagi di lembaran. Karya yang tercecer terbang ke barisnya masing-masing dan membentuk galeri melingkar yang besar, sampai melewati tepi kiri layar. Semua foto sekarang tegak dan terlihat utuh.',
-    trigger: 'Gulir',
-  },
-  {
-    id: 'pilih', shape: 'cincin', ...WARNA.mint, x: 0, rise: -0.1, y: 0.42, fill: 0.64, tallFill: 0.86, ...LOOK.cincin,
-    title: 'Pilih gaya pembukanya.',
-    body: 'Ini cuma pembukanya, dan boleh juga tanpa 3D. Isi dan karyanya tetap milikmu.',
-    motion: 'Galeri melipat jadi cincin. Tombol Bola, Pilin, Gelombang, Cincin, dan Galeri mengubah bentuknya langsung di tempat.',
-    trigger: 'Gulir, lalu klik pengunjung',
-  },
-  {
-    id: 'bagikan', shape: 'layar', bg: '#A9CDF2', ink: '#2446E0', x: 0, rise: 0.19, y: 0.42, fill: 1.2, tallFill: 0.95, radius: 7.4, tilt: 0.04, spin: 0, yaw: -0.42, print: 'halaman',
-    title: 'Portofoliomu siap dibagikan.',
-    body: 'Halamanmu terbit di alamatnya sendiri. Kirim tautannya untuk melamar kerja, menawarkan jasa, atau memajang tugas akhir.',
-    motion: 'Lembaran berbaris jadi layar melengkung. Tiap lembar membawa satu potongan, dan setelah rapi terlihat satu portofolio jadi. Layarnya datang menyamping, lalu menghadap pengunjung selama digulir.',
+    title: 'Di sini kami kumpulkan.',
+    body: 'Tiap anggota punya halamannya sendiri: siapa orangnya, apa yang sudah dikerjakan, dan pengalamannya.',
+    motion: 'Huruf yang lepas menumpang lagi di lembaran. Karya yang tercecer terbang ke barisnya masing-masing dan membentuk galeri melingkar yang besar, sampai melewati tepi kiri layar. Semua karya sekarang tegak dan terlihat utuh.',
     trigger: 'Gulir',
   },
   {
     id: 'nama', shape: 'dinding', ...WARNA.jambon, x: 0, y: 0.3, fill: 0.9, radius: 7.4, tilt: 0, spin: 0, print: 'nama',
-    title: 'Sekarang giliranmu.',
-    body: 'Ketik namamu, lalu lihat lembarannya menulis.',
-    motion: 'Tiap lembar berbalik sekali. Portofolio contoh hilang dan nama pengunjung muncul, ditulis ulang setiap kali mereka mengetik.',
-    trigger: 'Gulir setelah contoh portofolio, lalu ketikan pengunjung',
+    title: 'Mau buka halaman siapa?',
+    body: '',
+    motion: 'Lembaran berbaris jadi dinding dan menulis nama anggota. Saat tombol anggota lain disorot, tiap lembar berbalik dan namanya berganti.',
+    trigger: 'Gulir setelah daftar anggota, lalu sorotan pengunjung',
   },
 ]

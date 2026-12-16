@@ -1,21 +1,21 @@
 <script setup lang="ts">
-import { WARNA, type PortfolioData } from '#shared/portfolio'
+import { WARNA, type Anggota } from '#shared/portfolio'
 
-// Top of a portfolio. The public page and the previews share it; sizes follow the container, not the window.
-const props = defineProps<{ data: PortfolioData, scatter?: number, tag?: string }>()
+// Top of a portfolio; sizes follow the container, not the window.
+const props = defineProps<{ data: Anggota, scatter?: number, tag?: string }>()
 const warna = computed(() => WARNA[props.data.warna])
 // A long word shrinks the name instead of breaking in the middle.
-const huruf = computed(() => Math.max(...(props.data.name || 'Namamu').split(/\s+/).map(k => k.length)))
+const huruf = computed(() => Math.max(...props.data.name.split(/\s+/).map(k => k.length)))
 // Without 3D the name fills the space; longer names get smaller letters so every line fits.
-const besar = computed(() => Math.min(17, 150 / huruf.value, 60 / Math.sqrt((props.data.name || 'Namamu').length)))
-const art = computed(() => props.data.projects.map(p => p.image).filter(Boolean))
+const besar = computed(() => Math.min(17, 150 / huruf.value, 60 / Math.sqrt(props.data.name.length)))
+const art = computed(() => karya(props.data))
 </script>
 
 <template>
   <header class="kepala" :class="{ polos: data.polos }" :style="{ background: warna.bg }">
     <RupaObjek v-if="!data.polos" :shape="data.rupa" :ink="warna.ink" :scatter="scatter" :art="art" />
     <div class="judul">
-      <component :is="tag ?? 'p'" class="nama" :style="{ '--huruf': huruf, '--besar': besar }">{{ data.name || 'Namamu' }}</component>
+      <component :is="tag ?? 'p'" class="nama" :style="{ '--huruf': huruf, '--besar': besar }">{{ data.name }}</component>
       <p v-if="data.role" class="peran">{{ data.role }}</p>
     </div>
   </header>

@@ -10,7 +10,7 @@ export const SHEET_W = 0.5
 export const SHEET_H = 0.7
 
 export interface Pose { pos: Vector3, quat: Quaternion }
-export type ShapeName = 'tumpuk' | 'bola' | 'tercecer' | 'pilin' | 'gelombang' | 'cincin' | 'galeri' | 'layar' | 'dinding'
+export type ShapeName = 'tumpuk' | 'bola' | 'tercecer' | 'pilin' | 'gelombang' | 'cincin' | 'galeri' | 'dinding'
 
 /** Half-size of the empty middle of `tercecer`, and how far away the eye is, in shape units. */
 export const CLEARING = { w: 3.7, h: 1.9, eye: 10.4 }
@@ -98,16 +98,7 @@ const shapes: Record<ShapeName, (i: number) => Pose> = {
     const n = new Vector3(Math.sin(a), 0, Math.cos(a))
     return { pos: n.clone().multiplyScalar(3.56).setY((3 - r) * (SHEET_H + 0.07)), quat: facing(n) }
   },
-  // A gently curved screen; the fronts line up into one web page.
-  layar: (i) => {
-    const flat = shapes.dinding(i)
-    const a = flat.pos.x / 12
-    return {
-      pos: new Vector3(Math.sin(a) * 12, flat.pos.y, (1 - Math.cos(a)) * 12),
-      quat: new Quaternion().setFromAxisAngle(UP, -a),
-    }
-  },
-  // Flat wall: the fronts line up into one picture (the visitor's name).
+  // Flat wall: the fronts line up into one picture (a member's name).
   dinding: (i) => {
     const c = i % COLS
     const r = Math.floor(i / COLS)
@@ -117,9 +108,6 @@ const shapes: Record<ShapeName, (i: number) => Pose> = {
     }
   },
 }
-
-/** Shapes whose fronts form one picture and must face the visitor. */
-export const isWall = (s: ShapeName) => s === 'layar' || s === 'dinding'
 
 const cache = new Map<ShapeName, Pose[]>()
 export function poses(name: ShapeName): Pose[] {
