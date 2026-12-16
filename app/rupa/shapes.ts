@@ -12,6 +12,9 @@ export const SHEET_H = 0.7
 export interface Pose { pos: Vector3, quat: Quaternion }
 export type ShapeName = 'tumpuk' | 'bola' | 'tercecer' | 'pilin' | 'gelombang' | 'cincin' | 'galeri' | 'layar' | 'dinding'
 
+/** Half-size of the empty middle of `tercecer`, and how far away the eye is, in shape units. */
+export const CLEARING = { w: 3.7, h: 1.9, eye: 10.4 }
+
 const GOLDEN = Math.PI * (3 - Math.sqrt(5))
 const UP = new Vector3(0, 1, 0)
 const m = new Matrix4()
@@ -42,10 +45,19 @@ const shapes: Record<ShapeName, (i: number) => Pose> = {
     const tilt = new Quaternion().setFromEuler(new Euler(0.95, 0, 0))
     return { pos: n.clone().multiplyScalar(2.15), quat: facing(n).multiply(tilt) }
   },
-  tercecer: i => ({
-    pos: new Vector3((rand(i, 4) - 0.5) * 17, (rand(i, 5) - 0.5) * 9, (rand(i, 6) - 0.5) * 9 - 2),
-    quat: new Quaternion().setFromEuler(new Euler(rand(i, 7) * 6.28, rand(i, 8) * 6.28, rand(i, 9) * 6.28)),
-  }),
+  // Drifting around an empty middle, where the words go. A few sheets pass in front of the edge of that clearing.
+  tercecer: (i) => {
+    const front = i % 19 === 0
+    const a = i * GOLDEN
+    const out = front ? 0.86 + rand(i, 4) * 0.2 : 1.08 + 1.5 * rand(i, 4) ** 1.3
+    const z = front ? 0.5 + rand(i, 6) : rand(i, 6) * (out > 1.4 ? 9 : 6) - 7
+    // Further sheets move outwards by the same factor perspective pulls them in.
+    const spread = out * (1 - z / CLEARING.eye)
+    return {
+      pos: new Vector3(Math.cos(a) * CLEARING.w * spread, Math.sin(a) * CLEARING.h * spread, z),
+      quat: new Quaternion().setFromEuler(new Euler((rand(i, 7) - 0.5) * 1.5, (rand(i, 8) - 0.5) * 1.7 + (i % 5 ? 0 : Math.PI), (rand(i, 9) - 0.5) * 1.2)),
+    }
+  },
   // Double helix staircase.
   pilin: (i) => {
     const t = Math.floor(i / 2) / (COUNT / 2)

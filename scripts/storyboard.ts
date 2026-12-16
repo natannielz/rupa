@@ -15,7 +15,7 @@ function frame(a: ShapeName, b: ShapeName, t: number, s: Scene, bg: string, ink:
   const wide = s.shape === 'dinding'
   const scale = (wide ? (W / 2) * s.fill / s.radius : (s.shape === 'layar' ? W / 4 : H / 2) * s.fill / s.radius) * dist
   const cx = W / 2 + s.x * (W / 2)
-  const cy = wide ? H * 0.36 : H / 2
+  const cy = wide ? H * 0.36 : (H / 2) * (1 - (s.rise ?? 0))
   const pose = { pos: new Vector3(), quat: new Quaternion() }
   const quads: { z: number, svg: string }[] = []
   for (let i = 0; i < COUNT; i++) {
@@ -42,7 +42,7 @@ const mix = (a: string, b: string) => `#${new Color(a).lerp(new Color(b), 0.5).g
 const rows = SCENES.map((s, i) => {
   const prev = SCENES[i - 1]
   const from = prev?.shape ?? 'tumpuk'
-  const mid = { ...s, x: prev ? (prev.x + s.x) / 2 : s.x, radius: prev ? (prev.radius + s.radius) / 2 : s.radius, shape: 'bola' as const }
+  const mid = { ...s, x: prev ? (prev.x + s.x) / 2 : s.x, rise: ((prev?.rise ?? s.rise ?? 0) + (s.rise ?? 0)) / 2, radius: prev ? (prev.radius + s.radius) / 2 : s.radius, shape: 'bola' as const }
   return `<section>
   <h2>Adegan ${i + 1}. ${esc(s.title)}</h2>
   <div class="frames">

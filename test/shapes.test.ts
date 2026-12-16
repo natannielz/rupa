@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { Quaternion, Vector3 } from 'three'
-import { COUNT, blend, poses, type ShapeName } from '../app/rupa/shapes.ts'
+import { CLEARING, COUNT, blend, poses, type ShapeName } from '../app/rupa/shapes.ts'
 
 const names: ShapeName[] = ['tumpuk', 'bola', 'tercecer', 'pilin', 'gelombang', 'cincin', 'galeri', 'layar', 'dinding']
 
@@ -21,4 +21,13 @@ test('blend starts exactly at one shape and ends exactly at the other', () => {
     assert.ok(blend('bola', 'pilin', 0, i, out).pos.distanceTo(poses('bola')[i]!.pos) < 1e-6)
     assert.ok(blend('bola', 'pilin', 1, i, out).pos.distanceTo(poses('pilin')[i]!.pos) < 1e-6)
   }
+})
+
+test('scattered sheets leave the middle of the screen free for the words', () => {
+  const seen = poses('tercecer').map(({ pos }) => {
+    const p = CLEARING.eye / (CLEARING.eye - pos.z)
+    return Math.hypot((pos.x * p) / CLEARING.w, (pos.y * p) / CLEARING.h)
+  })
+  assert.ok(Math.min(...seen) > 0.8)
+  assert.ok(seen.filter(r => r < 1).length < COUNT * 0.06)
 })

@@ -19,12 +19,12 @@ Rupa dipakai orang yang punya karya tapi belum punya tempat memajangnya. Mereka 
 
 ## Fitur utama
 
-- **Landing page**: 280 lembar kertas yang menyusun ulang diri lewat enam adegan mengikuti gulir: karya tercecer, dikumpulkan, dipilih gayanya, lalu siap dibagikan. Ada tiga portofolio contoh yang bisa dibuka. Pengunjung bisa mengganti bentuknya dan melihat namanya ditulis oleh lembaran itu.
+- **Landing page**: 280 lembar kertas yang menyusun ulang diri lewat enam adegan mengikuti gulir: karya tercecer, dikumpulkan, dipilih gayanya, lalu siap dibagikan. Ada tiga portofolio contoh yang bisa dibuka. Kata-katanya terbuka seiring gulir, dan di adegan karya tercecer huruf judulnya menumpang di lembaran, menyusun kalimat, lalu lepas lagi. Pengunjung bisa mengganti bentuknya dan melihat namanya ditulis oleh lembaran itu.
 - **Dasbor**: halaman pertama setelah masuk. Menampilkan status draf atau terbit, tautan halaman, dan empat langkah dengan tanda mana yang sudah selesai.
 - **Isi lewat suara**: pengguna bercerita, Gemini menyusunnya jadi peran, bio, dan kartu proyek yang bisa diubah sebelum dipakai. Browser yang tidak bisa mendengar memakai kotak ketik.
 - **Studio**: formulir per langkah (profil, proyek, tampilan, terbitkan) dengan pratinjau kepala halaman.
 - **Halaman publik**: `/p/<alamat>`, hanya terlihat setelah diterbitkan. Contohnya di `/p/contoh`, `/p/contoh-fotografer`, dan `/p/contoh-ilustrator`.
-- **Aksesibilitas**: mode kurangi gerak dihormati, isi tetap terbaca tanpa WebGL, suara mati sejak awal.
+- **Aksesibilitas**: mode kurangi gerak dihormati (kata hanya memudar, huruf tidak terbang), isi tetap terbaca tanpa WebGL, suara mati sejak awal.
 
 ## Status singkat
 
@@ -87,6 +87,7 @@ Isi kolom `data` dijelaskan oleh `PortfolioData` di [shared/portfolio.ts](shared
 ## Tangkapan layar
 
 ![Landing page](docs/gambar/landing.png)
+![Adegan karya tercecer](docs/gambar/tercecer.png)
 ![Dasbor](docs/gambar/dasbor.png)
 ![Studio](docs/gambar/studio.png)
 ![Isi lewat suara](docs/gambar/cerita.png)
