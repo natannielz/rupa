@@ -1,0 +1,43 @@
+:root {
+  --tinta: #141b34;
+  --latar: #e3e9ee;
+  --kertas: #fff;
+  --biru: #2446e0;
+  --tepi: clamp(20px, 5vw, 72px);
+  font-family: 'Mona Sans Variable', system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--tinta);
+  background: var(--latar);
+  -webkit-font-smoothing: antialiased;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, figure, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+img, canvas { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: 0.2em; }
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+
+h1, h2 { font-weight: 700; line-height: 0.98; letter-spacing: -0.03em; text-wrap: balance; }
+
+.tombol {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px;
+  border: 2px solid var(--tinta); border-radius: 0; background: var(--tinta); color: var(--kertas);
+  font-weight: 600; text-decoration: none; cursor: pointer; transition: background 0.2s, color 0.2s;
+}
+.tombol:hover { background: var(--kertas); color: var(--tinta); }
+.tombol:disabled { opacity: 0.5; cursor: default; }
+.tombol-garis { background: transparent; color: var(--tinta); }
+.tombol-garis:hover, .tombol-garis[aria-pressed='true'] { background: var(--kertas); color: var(--tinta); }
+
+.isian { display: grid; gap: 6px; font-weight: 600; }
+.isian input, .isian textarea, .isian select {
+  width: 100%; min-height: 48px; padding: 10px 14px; border: 2px solid var(--tinta); border-radius: 0;
+  background: var(--kertas); font-weight: 400;
+}
+.isian textarea { min-height: 110px; resize: vertical; }
+.isian small { font-weight: 400; }
+.galat { color: #a3102f; font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
