@@ -24,14 +24,8 @@ onBeforeUnmount(() => removeEventListener('scroll', onScroll))
 </script>
 
 <template>
-  <main :style="{ '--bg': warna.bg, '--ink': warna.ink }">
-    <header>
-      <RupaObjek side :shape="p.rupa" :ink="warna.ink" :scatter="scatter" />
-      <div class="judul">
-        <h1>{{ p.name }}</h1>
-        <p v-if="p.role">{{ p.role }}</p>
-      </div>
-    </header>
+  <main :style="{ '--bg': warna.bg }">
+    <PortofolioKepala tag="h1" class="kepala" :data="p" :scatter="scatter" />
 
     <p v-if="p.bio" class="bio">{{ p.bio }}</p>
 
@@ -57,10 +51,7 @@ onBeforeUnmount(() => removeEventListener('scroll', onScroll))
 
 <style scoped>
 main { background: #fff; }
-header { position: relative; height: 100svh; background: var(--bg); overflow: hidden; }
-.judul { position: relative; height: 100%; padding: var(--tepi); display: flex; flex-direction: column; justify-content: center; gap: 20px; }
-h1 { font-size: clamp(3rem, 8.6vw, 9rem); font-stretch: 100%; max-width: 8ch; overflow-wrap: anywhere; }
-.judul p { font-size: 1.3rem; max-width: 26ch; }
+.kepala { height: 100svh; }
 .bio { padding: clamp(72px, 12vw, 160px) var(--tepi); max-width: calc(44ch + 2 * var(--tepi)); font-size: clamp(1.4rem, 2.5vw, 2.1rem); line-height: 1.35; white-space: pre-line; }
 
 article { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 48px); align-items: end; padding: 0 var(--tepi) clamp(64px, 9vw, 130px) 0; }
@@ -78,7 +69,6 @@ footer ul { display: flex; flex-wrap: wrap; gap: 8px 28px; font-weight: 600; }
 .asal { padding: 24px var(--tepi); font-size: 0.9rem; }
 
 @media (max-width: 760px), (max-aspect-ratio: 95/100) {
-  .judul { justify-content: flex-end; }
   article { grid-template-columns: 1fr; padding-right: 0; }
   article div { padding: 0 var(--tepi); }
   article.tanpa div { padding-left: 0; }

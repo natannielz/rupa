@@ -3,7 +3,7 @@ const route = useRoute()
 const draft = useDraft()
 
 const { data: me } = await useFetch('/api/saya', { key: 'masuk-saya' })
-if (me.value) await navigateTo('/studio', { replace: true })
+if (me.value) await navigateTo('/dasbor', { replace: true })
 
 const baru = ref(!!draft.value.name || 'baru' in route.query)
 const email = ref('')
@@ -23,7 +23,7 @@ async function kirim() {
         ? { email: email.value, password: password.value, name: draft.value.name, rupa: draft.value.rupa }
         : { email: email.value, password: password.value },
     })
-    await navigateTo('/studio')
+    await navigateTo('/dasbor')
   }
   catch (e: any) {
     galat.value = e?.data?.statusMessage || 'Ada yang tidak beres. Coba lagi sebentar lagi.'

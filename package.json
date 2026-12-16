@@ -13,7 +13,8 @@
     "postinstall": "nuxt prepare",
     "typecheck": "nuxt typecheck",
     "test": "node --test \"test/*.test.ts\"",
-    "storyboard": "node scripts/storyboard.ts"
+    "storyboard": "node scripts/storyboard.ts",
+    "tangkap": "node scripts/tangkap.ts"
   },
   "dependencies": {
     "@fontsource-variable/mona-sans": "^5.3.1",

@@ -1,30 +1,19 @@
 import { WARNA, type Rupa } from '#shared/portfolio'
-import type { ShapeName } from './shapes'
+import type { View } from './stage'
 
 /** Framing for the shapes a portfolio can open with. */
-export const LOOK: Record<Rupa, { radius: number, tilt: number, spin: number }> = {
-  bola: { radius: 2.7, tilt: 0.28, spin: 0.16 },
-  pilin: { radius: 3.8, tilt: 0.16, spin: 0.3 },
-  gelombang: { radius: 4.4, tilt: 0.6, spin: 0.14 },
-  cincin: { radius: 2.6, tilt: 0.95, spin: 0.2 },
+export const LOOK: Record<Rupa, Pick<View, 'radius' | 'tilt' | 'spin' | 'print'>> = {
+  bola: { radius: 2.7, tilt: 0.28, spin: 0.16, print: undefined },
+  pilin: { radius: 3.8, tilt: 0.16, spin: 0.3, print: undefined },
+  gelombang: { radius: 4.4, tilt: 0.6, spin: 0.14, print: undefined },
+  cincin: { radius: 2.6, tilt: 0.95, spin: 0.2, print: undefined },
+  galeri: { radius: 4.2, tilt: 0.24, spin: 0.12, print: 'karya' },
 }
 
 // Landing page choreography, one entry per section. docs/storyboard.html is generated from this file.
-export interface Scene {
+export interface Scene extends View {
   id: string
-  shape: ShapeName
   bg: string
-  ink: string
-  /** Where the object sits, as a fraction of the half viewport: x on wide screens, y on tall ones. */
-  x: number
-  y: number
-  /** Share of the viewport's shorter usable side the object fills. */
-  fill: number
-  /** Radius the camera has to fit, in scene units. */
-  radius: number
-  tilt: number
-  /** Idle rotation, radians per second. */
-  spin: number
   title: string
   body: string
   /** Storyboard notes. */
@@ -34,38 +23,45 @@ export interface Scene {
 
 export const SCENES: Scene[] = [
   {
-    id: 'mekar', shape: 'bola', ...WARNA.kobalt, x: 0.46, y: 0.4, fill: 0.86, ...LOOK.bola,
-    title: 'Karyamu punya rupa.',
-    body: 'Buat portofolio satu halaman yang dibuka oleh objek 3D pilihanmu. Tanpa kode.',
+    id: 'mekar', shape: 'bola', ...WARNA.kobalt, x: 0.46, y: 0.42, fill: 0.86, ...LOOK.bola,
+    title: 'Bikin website portofoliomu sendiri.',
+    body: 'Rupa adalah alat pembuat portofolio online. Unggah karyamu, pilih gaya 3D-nya, lalu bagikan satu tautan. Tanpa kode.',
     motion: 'Tumpukan kertas tertutup, lalu mekar jadi bola. Setelah itu berputar pelan. Lembar di dekat kursor terangkat dan memperlihatkan sisi birunya.',
     trigger: 'Halaman selesai dimuat, sekali saja',
   },
   {
-    id: 'tercecer', shape: 'tercecer', bg: '#C6CFD6', ink: '#AEBBC6', x: 0, y: 0, fill: 1.5, radius: 4.6, tilt: 0, spin: 0.03,
-    title: 'Sekarang masih tercecer.',
-    body: 'Satu di folder unduhan, satu di chat klien, sisanya di drive yang lupa kamu beri nama.',
-    motion: 'Bola pecah lembar demi lembar, menyebar sampai melewati tepi layar. Warna tinta luntur jadi abu-abu, putaran hampir berhenti.',
+    id: 'tercecer', shape: 'tercecer', bg: '#C6CFD6', ink: '#AEBBC6', x: 0, y: 0, fill: 1.5, radius: 4.6, tilt: 0, spin: 0.03, print: 'karya',
+    title: 'Karyamu tercecer di mana-mana.',
+    body: 'Sebagian di folder unduhan, sebagian di chat klien, sisanya di drive. Begitu ada yang minta lihat, kamu harus mencarinya satu per satu.',
+    motion: 'Bola pecah lembar demi lembar dan di tiap lembar muncul foto karya. Semuanya menyebar sampai melewati tepi layar.',
     trigger: 'Gulir',
   },
   {
-    id: 'tersusun', shape: 'pilin', ...WARNA.kuning, x: -0.46, y: 0.42, fill: 0.95, ...LOOK.pilin,
-    title: 'Susun jadi satu cerita.',
-    body: 'Unggah gambar, beri judul, tulis prosesnya. Kamu yang menentukan urutannya.',
-    motion: 'Lembar yang tercecer tersedot ke tangga pilin ganda. Warna kembali sekaligus: latar kuning, tinta merah muda. Putaran paling cepat di sini.',
+    id: 'kumpul', shape: 'galeri', ...WARNA.kuning, x: -0.48, y: 0.44, fill: 0.94, ...LOOK.galeri,
+    title: 'Kumpulkan di satu tempat.',
+    body: 'Unggah gambarnya, beri judul, dan tulis cerita tiap proyek. Urutannya bisa kamu atur kapan saja.',
+    motion: 'Karya yang tercecer terbang ke barisnya masing-masing dan membentuk galeri melingkar. Semua foto sekarang tegak dan terlihat utuh.',
     trigger: 'Gulir',
   },
   {
-    id: 'pilih', shape: 'cincin', ...WARNA.mint, x: 0.46, y: 0.4, fill: 0.86, ...LOOK.cincin,
-    title: 'Pilih rupanya.',
-    body: 'Bentuk ini akan membuka halamanmu. Coba satu per satu.',
-    motion: 'Pilin menutup jadi cincin. Tombol Bola, Pilin, Gelombang, dan Cincin mengubah bentuknya langsung di tempat.',
+    id: 'pilih', shape: 'cincin', ...WARNA.mint, x: 0.46, y: 0.42, fill: 0.86, ...LOOK.cincin,
+    title: 'Pilih gaya pembukanya.',
+    body: 'Objek 3D ini menyambut orang di bagian paling atas portofoliomu. Klik untuk mencoba.',
+    motion: 'Galeri melipat jadi cincin. Tombol Bola, Pilin, Gelombang, Cincin, dan Galeri mengubah bentuknya langsung di tempat.',
     trigger: 'Gulir, lalu klik pengunjung',
   },
   {
-    id: 'nama', shape: 'dinding', ...WARNA.jambon, x: 0, y: 0.3, fill: 0.9, radius: 7.4, tilt: 0, spin: 0,
-    title: 'Lalu beri namamu.',
-    body: 'Ketik di bawah dan lihat lembarannya menulis.',
-    motion: 'Semua lembar berbaris jadi dinding datar. Tiap lembar membawa satu potongan gambar, dan baru terbaca setelah semuanya rapi: nama pengunjung, ditulis ulang setiap kali mereka mengetik.',
-    trigger: 'Gulir, lalu ketikan pengunjung',
+    id: 'bagikan', shape: 'layar', bg: '#A9CDF2', ink: '#2446E0', x: 0.46, y: 0.42, fill: 0.95, radius: 7.4, tilt: 0.04, spin: 0, yaw: -0.3, print: 'halaman',
+    title: 'Portofoliomu siap dibagikan.',
+    body: 'Halamanmu terbit di alamatnya sendiri. Kirim tautannya untuk melamar kerja, menawarkan jasa, atau memajang tugas akhir.',
+    motion: 'Lembaran berbaris jadi layar melengkung. Tiap lembar membawa satu potongan, dan setelah rapi terlihat satu portofolio jadi.',
+    trigger: 'Gulir',
+  },
+  {
+    id: 'nama', shape: 'dinding', ...WARNA.jambon, x: 0, y: 0.3, fill: 0.9, radius: 7.4, tilt: 0, spin: 0, print: 'nama',
+    title: 'Sekarang giliranmu.',
+    body: 'Ketik namamu, lalu lihat lembarannya menulis.',
+    motion: 'Tiap lembar berbalik sekali. Portofolio contoh hilang dan nama pengunjung muncul, ditulis ulang setiap kali mereka mengetik.',
+    trigger: 'Gulir setelah contoh portofolio, lalu ketikan pengunjung',
   },
 ]

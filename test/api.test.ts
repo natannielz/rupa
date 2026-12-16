@@ -2,7 +2,8 @@ import assert from 'node:assert/strict'
 import { spawn, type ChildProcess } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
 import { existsSync, mkdtempSync, rmSync } from 'node:fs'
-import { createServer } from 'node:net'
+import { createServer as createHttpServer } from 'node:http'
+import { createServer, type AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, before, test } from 'node:test'
@@ -14,6 +15,23 @@ if (!built) console.log('# api tests skipped: run `npm run build` first (.output
 let base = ''
 let server: ChildProcess | undefined
 let dir = ''
+
+// Stands in for the Gemini API; the story decides how it answers.
+const asked: { headers: Record<string, unknown>, body: any }[] = []
+const gemini = createHttpServer(async (req, res) => {
+  let raw = ''
+  for await (const c of req) raw += c
+  const body = JSON.parse(raw)
+  asked.push({ headers: req.headers, body })
+  const story: string = body.input
+  const send = (status: number, data: unknown) => res.writeHead(status, { 'content-type': 'application/json' }).end(JSON.stringify(data))
+  if (story.includes('KUNCI')) return send(400, [{ error: { code: 400, status: 'INVALID_ARGUMENT', details: [{ reason: 'API_KEY_INVALID' }] } }])
+  if (story.includes('KUOTA')) return send(429, { error: { code: 429 } })
+  if (story.includes('PUTUS')) return send(200, { status: 'incomplete', steps: [{ type: 'model_output', content: [{ type: 'text', text: '{"role":"Des' }] }] })
+  const draft = { role: 'Desainer', bio: 'x'.repeat(900), projects: [{ title: 'Aplikasi kasir', description: 'Untuk UMKM.', image: '/gambar/1-a.png' }, { title: '', description: '' }] }
+  send(200, { status: 'completed', steps: [{ type: 'thought' }, { type: 'model_output', content: [{ type: 'text', text: JSON.stringify(draft) }] }] })
+})
+const apiKey = 'kunci-palsu-untuk-tes'
 
 const freePort = async () => {
   for (let p = 4100; p < 4200; p++) {
@@ -28,10 +46,11 @@ const freePort = async () => {
 before(async () => {
   if (!built) return
   dir = mkdtempSync(join(tmpdir(), 'rupa-test-'))
+  await new Promise<void>(r => gemini.listen(0, '127.0.0.1', r))
   const port = await freePort()
   base = `http://127.0.0.1:${port}`
   server = spawn(process.execPath, [entry], {
-    env: { ...process.env, PORT: String(port), HOST: '127.0.0.1', NUXT_DATA_DIR: dir, NUXT_SESSION_PASSWORD: randomBytes(32).toString('hex') },
+    env: { ...process.env, PORT: String(port), HOST: '127.0.0.1', NUXT_DATA_DIR: dir, NUXT_SESSION_PASSWORD: randomBytes(32).toString('hex'), GEMINI_API_KEY: apiKey, GEMINI_BASE_URL: `http://127.0.0.1:${(gemini.address() as AddressInfo).port}` },
     stdio: 'ignore',
   })
   for (let i = 0; i < 100; i++) {
@@ -42,6 +61,7 @@ before(async () => {
 })
 
 after(async () => {
+  gemini.close()
   // Windows keeps the database locked until the process is really gone.
   if (server && server.exitCode === null) await new Promise(r => server!.once('exit', r).kill())
   if (dir) rmSync(dir, { recursive: true, force: true, maxRetries: 5 })
@@ -153,6 +173,34 @@ t('uploads: svg and oversized are refused, png is served back', async () => {
   assert.equal(res.headers.get('x-content-type-options'), 'nosniff')
   assert.deepEqual(Buffer.from(await res.arrayBuffer()), png)
   assert.equal((await fetch(`${base}/gambar/..%2Frupa.db`)).status, 404)
+})
+
+t('a story becomes an editable draft, and the key stays on the server', async () => {
+  const susun = (cerita: string, cookie = a) => call('/api/susun', { method: 'POST', cookie, body: { cerita } })
+  const story = 'Aku desainer, kemarin bikin aplikasi kasir buat UMKM'
+  assert.equal((await susun(story, '')).status, 401)
+  assert.equal((await susun('pendek')).status, 400)
+  assert.equal((await susun('x'.repeat(6001))).status, 400)
+  assert.equal(asked.length, 0)
+
+  const before = (await call('/api/saya', { cookie: a })).body
+  const ok = await susun(story)
+  assert.equal(ok.status, 200)
+  assert.deepEqual(ok.body, { role: 'Desainer', bio: 'x'.repeat(600), projects: [{ title: 'Aplikasi kasir', description: 'Untuk UMKM.' }] })
+  assert.equal(asked[0]!.headers['x-goog-api-key'], apiKey)
+  assert.equal(asked[0]!.body.input, story)
+  assert.deepEqual((await call('/api/saya', { cookie: a })).body, before)
+
+  const denied = await susun(`${story} KUNCI`)
+  assert.equal(denied.status, 502)
+  assert.ok(!JSON.stringify(denied.body).includes(apiKey))
+  assert.match(denied.body.statusMessage, /API key/)
+  assert.equal((await susun(`${story} KUOTA`)).status, 503)
+  assert.equal((await susun(`${story} PUTUS`)).status, 502)
+  assert.equal((await susun(story)).status, 200)
+  assert.equal((await susun(story)).status, 429)
+  assert.equal(asked.length, 5)
+  assert.ok(!(await (await fetch(`${base}/cerita`, { headers: { cookie: a } })).text()).includes(apiKey))
 })
 
 t('cross-origin POST is refused', async () => {

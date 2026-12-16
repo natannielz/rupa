@@ -4,11 +4,13 @@ import { Euler, Matrix4, Quaternion, Vector3 } from 'three'
 export const COLS = 28
 export const ROWS = 10
 export const COUNT = COLS * ROWS
+/** Sheets per ring of the gallery drum. */
+export const DRUM = 40
 export const SHEET_W = 0.5
 export const SHEET_H = 0.7
 
 export interface Pose { pos: Vector3, quat: Quaternion }
-export type ShapeName = 'tumpuk' | 'bola' | 'tercecer' | 'pilin' | 'gelombang' | 'cincin' | 'dinding'
+export type ShapeName = 'tumpuk' | 'bola' | 'tercecer' | 'pilin' | 'gelombang' | 'cincin' | 'galeri' | 'layar' | 'dinding'
 
 const GOLDEN = Math.PI * (3 - Math.sqrt(5))
 const UP = new Vector3(0, 1, 0)
@@ -77,6 +79,22 @@ const shapes: Record<ShapeName, (i: number) => Pose> = {
     const side = n.clone().multiplyScalar(Math.cos(twist)).add(new Vector3(0, Math.sin(twist), 0))
     return { pos: n.clone().multiplyScalar(2.1).addScaledVector(side, 0.18), quat: facing(tangent, side) }
   },
+  // A drum of upright sheets, every front fully visible: the shape that shows the actual work.
+  galeri: (i) => {
+    const r = Math.floor(i / DRUM)
+    const a = ((i % DRUM) + (r % 2) / 2) * ((Math.PI * 2) / DRUM)
+    const n = new Vector3(Math.sin(a), 0, Math.cos(a))
+    return { pos: n.clone().multiplyScalar(3.56).setY((3 - r) * (SHEET_H + 0.07)), quat: facing(n) }
+  },
+  // A gently curved screen; the fronts line up into one web page.
+  layar: (i) => {
+    const flat = shapes.dinding(i)
+    const a = flat.pos.x / 12
+    return {
+      pos: new Vector3(Math.sin(a) * 12, flat.pos.y, (1 - Math.cos(a)) * 12),
+      quat: new Quaternion().setFromAxisAngle(UP, -a),
+    }
+  },
   // Flat wall: the fronts line up into one picture (the visitor's name).
   dinding: (i) => {
     const c = i % COLS
@@ -87,6 +105,9 @@ const shapes: Record<ShapeName, (i: number) => Pose> = {
     }
   },
 }
+
+/** Shapes whose fronts form one picture and must face the visitor. */
+export const isWall = (s: ShapeName) => s === 'layar' || s === 'dinding'
 
 const cache = new Map<ShapeName, Pose[]>()
 export function poses(name: ShapeName): Pose[] {

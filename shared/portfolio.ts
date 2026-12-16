@@ -1,9 +1,9 @@
 // Shape of a portfolio and the validation every write goes through (browser and server).
-export const RUPA = ['bola', 'pilin', 'gelombang', 'cincin'] as const
+export const RUPA = ['bola', 'pilin', 'gelombang', 'cincin', 'galeri'] as const
 export type Rupa = typeof RUPA[number]
 
 export const RUPA_LABEL: Record<Rupa, string> = {
-  bola: 'Bola', pilin: 'Pilin', gelombang: 'Gelombang', cincin: 'Cincin',
+  bola: 'Bola', pilin: 'Pilin', gelombang: 'Gelombang', cincin: 'Cincin', galeri: 'Galeri',
 }
 
 // bg = page colour, ink = back side of the sheets.
@@ -23,17 +23,21 @@ export interface PortfolioData {
   email: string
   rupa: Rupa
   warna: Warna
+  /** The owner has confirmed the look; before that it is only the default. */
+  styled: boolean
   projects: Project[]
   links: { label: string, url: string }[]
 }
 
 export const LIMITS = { name: 40, role: 80, bio: 600, title: 80, description: 1200, label: 30, url: 300, projects: 12, links: 6 }
+/** Accepted length of the story someone tells on /cerita. */
+export const STORY = { min: 20, max: 6000 }
 export const SLUG = /^[a-z0-9](?:[a-z0-9-]{1,28})[a-z0-9]$/
-export const RESERVED_SLUGS = ['contoh']
+export const RESERVED_SLUGS = ['contoh', 'contoh-fotografer', 'contoh-ilustrator']
 export const IMAGE_PATH = /^\/(?:gambar|contoh)\/[\w-]+\.(?:webp|jpg|png)$/
 
 export const emptyPortfolio = (): PortfolioData => ({
-  name: '', role: '', bio: '', email: '', rupa: 'bola', warna: 'kobalt', projects: [], links: [],
+  name: '', role: '', bio: '', email: '', rupa: 'bola', warna: 'kobalt', styled: false, projects: [], links: [],
 })
 
 export const slugify = (s: string) =>
@@ -64,6 +68,7 @@ export function parsePortfolio(input: unknown): PortfolioData {
     email: /^[^\s@?&]+@[^\s@?&]+\.[^\s@?&]+$/.test(email) ? email : '',
     rupa: RUPA.find(r => r === d.rupa) ?? 'bola',
     warna: typeof d.warna === 'string' && Object.hasOwn(WARNA, d.warna) ? d.warna as Warna : 'kobalt',
+    styled: d.styled === true,
     projects: list(d.projects, LIMITS.projects).map(p => ({
       title: text(p.title, LIMITS.title),
       description: text(p.description, LIMITS.description),
@@ -75,3 +80,14 @@ export function parsePortfolio(input: unknown): PortfolioData {
       .filter(l => l.url),
   }
 }
+
+export const LANGKAH = ['profil', 'proyek', 'tampilan', 'terbit'] as const
+export type Langkah = typeof LANGKAH[number]
+
+/** Which of the four steps are done; the dashboard and the studio both read this. */
+export const stepsDone = (d: PortfolioData, published: boolean): Record<Langkah, boolean> => ({
+  profil: !!(d.name && d.role && d.bio),
+  proyek: d.projects.some(p => p.title && p.image),
+  tampilan: d.styled,
+  terbit: published,
+})

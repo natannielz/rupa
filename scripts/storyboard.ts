@@ -10,10 +10,10 @@ const LIGHT = new Vector3(-0.4, 0.8, 0.6).normalize()
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 
 function frame(a: ShapeName, b: ShapeName, t: number, s: Scene, bg: string, ink: string, caption = '') {
-  const view = new Matrix4().makeRotationFromEuler(new Euler(s.tilt, 0.5 * (s.spin > 0 ? 1 : 0), 0))
+  const view = new Matrix4().makeRotationFromEuler(new Euler(s.tilt, s.yaw ?? (s.spin > 0 ? 0.5 : 0), 0))
   const dist = 14
   const wide = s.shape === 'dinding'
-  const scale = (wide ? (W / 2) * s.fill / s.radius : (H / 2) * s.fill / s.radius) * dist
+  const scale = (wide ? (W / 2) * s.fill / s.radius : (s.shape === 'layar' ? W / 4 : H / 2) * s.fill / s.radius) * dist
   const cx = W / 2 + s.x * (W / 2)
   const cy = wide ? H * 0.36 : H / 2
   const pose = { pos: new Vector3(), quat: new Quaternion() }
@@ -69,7 +69,7 @@ dt{font-weight:700}dd{margin:0}i{display:inline-block;width:14px;height:14px;mar
 @media(max-width:700px){.frames{grid-template-columns:1fr}}
 </style>
 <h1>Storyboard Rupa</h1>
-<p>Portofolio berasal dari kata membawa dan lembaran. Objek 3D di halaman ini adalah ${COUNT} lembar kertas (${COLS} × ${ROWS}) yang sama dari awal sampai akhir. Tidak ada yang muncul atau hilang; lembarannya hanya menyusun ulang diri. Sisi depan selalu putih, sisi belakang membawa warna tinta tiap adegan.</p>
+<p>Portofolio berasal dari kata membawa dan lembaran. Objek 3D di halaman ini adalah ${COUNT} lembar kertas (${COLS} × ${ROWS}) yang sama dari awal sampai akhir. Tidak ada yang muncul atau hilang; lembarannya hanya menyusun ulang diri. Sisi belakang membawa warna tinta tiap adegan. Sisi depan digambar polos di sini; di situsnya sisi itu memuat foto karya, potongan halaman portofolio, atau nama pengunjung, sesuai catatan geraknya.</p>
 <p>Aturan gerak: posisi mengikuti gulir dan bisa mundur. Tiap lembar berangkat sedikit berbeda waktunya supaya terasa seperti kertas, bukan satu benda kaku. Bila pengunjung meminta gerak dikurangi, lembaran langsung berada di posisi diam.</p>
 ${rows}
 </html>
