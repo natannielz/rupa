@@ -12,7 +12,7 @@ const emit = defineEmits<{ lihat: [proyek: ProyekLengkap] }>()
   <div class="poster">
     <header>
       <div class="sinar" aria-hidden="true" />
-      <MaskotKertas nama="fahry" class="singa" />
+      <div class="singa"><MaskotKertas nama="fahry" /></div>
       <h1>{{ p.name }}</h1>
       <p v-if="p.role">{{ p.role }}</p>
     </header>
@@ -72,4 +72,18 @@ h3 { font-size: 1.4rem; }
 .proyek > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 32px; }
 .repo { background: var(--kertas); }
 @media (prefers-reduced-motion: reduce) { .sinar { animation: none; } }
+/* The name is stamped on, the lion sinks behind it, and the tickets land crooked. */
+@media (prefers-reduced-motion: no-preference) {
+  h1 { animation: cap 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) 0.15s backwards; }
+  @supports (animation-timeline: view()) {
+    .singa { animation: turun linear both; animation-timeline: scroll(root); animation-range: 0 80svh; }
+    .bulat { animation: gulung linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    .proyek > div > * { animation: tiket linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+    .proyek > div > :nth-child(even) { --arah: -1; }
+  }
+}
+@keyframes cap { from { scale: 1.5; opacity: 0; } }
+@keyframes turun { to { translate: 0 22svh; scale: 0.8; } }
+@keyframes gulung { from { translate: -40vw 0; rotate: -200deg; } }
+@keyframes tiket { from { translate: 0 90px; rotate: calc(var(--arah, 1) * 7deg); } }
 </style>

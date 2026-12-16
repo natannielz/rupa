@@ -31,4 +31,10 @@ h3 a:hover { text-decoration: underline; }
 /* The whole card opens the detail page; the button stays on top of it. */
 h3 a::after { content: ''; position: absolute; inset: 0; }
 button { position: relative; min-height: 44px; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+/* The picture is pulled out of its mat as the card scrolls in. The timeline sits on the card because the mat clips. */
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+  article { view-timeline: --kartu; }
+  .mat img { animation: tarik linear both; animation-timeline: --kartu; animation-range: entry 0% cover 30%; }
+} }
+@keyframes tarik { from { translate: 0 55%; rotate: 3deg; } }
 </style>

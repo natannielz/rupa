@@ -15,7 +15,7 @@ const dilihat = ref<ProyekLengkap>()
     <NavSitus />
     <main id="isi">
       <header>
-        <h1>Showcase</h1>
+        <h1 class="tulis-awal">Showcase</h1>
         <label class="cari">
           <span>{{ tab === 'proyek' ? 'Cari proyek' : 'Cari repo' }}</span>
           <input v-model="cari" type="search" placeholder="Misalnya Laravel" autocomplete="off">
@@ -36,7 +36,7 @@ const dilihat = ref<ProyekLengkap>()
           </KartuProyek>
         </TransitionGroup>
         <div v-else class="kosong">
-          <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M18 22h84v58H18z" /><path d="M18 22 34 8h52l16 14M46 46l28 18M74 46 46 64" /></svg>
+          <svg viewBox="0 0 120 90" aria-hidden="true"><path pathLength="1" d="M18 22h84v58H18z" /><path pathLength="1" d="M18 22 34 8h52l16 14M46 46l28 18M74 46 46 64" /></svg>
           <h2>Tidak ada proyek yang cocok</h2>
           <p>Coba kata lain, atau tampilkan semuanya lagi.</p>
           <button type="button" class="tombol" @click="bersihkan">Tampilkan semua proyek</button>
@@ -74,4 +74,7 @@ input { height: 54px; padding: 0 18px; border: 2px solid var(--tinta); backgroun
 .kosong svg { width: 150px; fill: none; stroke: var(--biru); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
 .kartu-move, .kartu-enter-active { transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s; }
 .kartu-enter-from { opacity: 0; transform: scale(0.96); }
+/* The crossed-out box draws itself when a search finds nothing. */
+@media (prefers-reduced-motion: no-preference) { .kosong path { stroke-dasharray: 1; animation: gambar 0.9s ease-out backwards; } .kosong path + path { animation-delay: 0.35s; } }
+@keyframes gambar { from { stroke-dashoffset: 1; } }
 </style>

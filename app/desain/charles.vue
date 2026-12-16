@@ -83,4 +83,9 @@ section:has(.bingkai) { overflow: visible; }
 /* The sheet faces left; the visitor walks right. */
 .tamu { position: absolute; bottom: 4px; width: var(--tamu); transform: translateX(-50%) scaleX(-1); pointer-events: none; filter: drop-shadow(0 6px 5px rgb(90 10 35 / 0.3)); }
 .rel i { display: block; height: 100%; background: var(--ink); transform-origin: left; }
+/* Frames swing on their nail as they come into view; the gallery scrolls sideways, hence inline. */
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+  .bingkai { transform-origin: 50% -49px; animation: ayun linear both; animation-timeline: view(inline); animation-range: entry 0% cover 50%; }
+} }
+@keyframes ayun { from { transform: rotate(7deg); } 55% { transform: rotate(-3deg); } 80% { transform: rotate(1deg); } to { transform: none; } }
 </style>

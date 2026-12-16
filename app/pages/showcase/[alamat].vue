@@ -29,7 +29,7 @@ const tanggal = (iso: string) => new Date(iso).toLocaleDateString('id-ID', { day
     <main id="isi">
       <header>
         <NuxtLink to="/showcase">Semua proyek</NuxtLink>
-        <h1>{{ p.title }}</h1>
+        <h1 class="tulis-awal">{{ p.title }}</h1>
         <p>{{ p.description }}</p>
       </header>
 
@@ -95,4 +95,17 @@ dd button { padding: 0; border: 0; background: none; font-weight: 650; text-deco
 .lanjut:hover strong { text-decoration: underline; text-decoration-thickness: 0.06em; }
 .lanjut:focus-visible { outline-color: var(--kertas); outline-offset: -8px; }
 @media (max-width: 820px) { .kolom { grid-template-columns: minmax(0, 1fr); } aside { position: static; } }
+.lanjut strong { transition: translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (prefers-reduced-motion: no-preference) {
+  .lanjut:hover strong { translate: 24px 0; }
+  /* Opening the tab ticks the features off one by one. */
+  .fitur li { animation: baris 0.4s ease-out backwards; }
+  .fitur li::before { animation: centang 0.35s 0.2s ease-out backwards; }
+  .fitur li:nth-child(2), .fitur li:nth-child(2)::before { animation-delay: 0.15s; }
+  .fitur li:nth-child(3), .fitur li:nth-child(3)::before { animation-delay: 0.3s; }
+  .fitur li:nth-child(n + 4), .fitur li:nth-child(n + 4)::before { animation-delay: 0.45s; }
+  section { animation: baris 0.35s ease-out; }
+}
+@keyframes baris { from { opacity: 0; translate: 0 14px; } }
+@keyframes centang { from { scale: 0; } }
 </style>

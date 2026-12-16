@@ -9,6 +9,18 @@ const anggota: Anggota = {
   bio: '', // satu atau dua paragraf, pisahkan paragraf dengan \n\n
   photo: '', // contoh: '/anggota/farhan/foto.webp', filenya di public/anggota/farhan/
 
+  // Konsep dan skenario pemakaian halaman ini, tampil di Beranda dan Tim. Sesuaikan kalau desainnya berubah.
+  konsep: 'Papan widget dengan jam yang benar-benar berjalan.',
+  skenario: {
+    pengunjung: 'Dosen yang menilai banyak portofolio sekaligus',
+    tujuan: 'Menemukan informasi penting tanpa banyak menggulir',
+    langkah: [
+      'Baca nama dan lihat foto di baris atas',
+      'Lirik widget proyek dan pengalaman',
+      'Ambil tautan di widget kontak',
+    ],
+  },
+
   rupa: 'cincin', // objek 3D: bola, pilin, gelombang, cincin, atau galeri
   warna: 'langit', // kobalt, kuning, mint, jambon, langit, atau jingga
 

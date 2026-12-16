@@ -19,7 +19,7 @@ const read = () => ({ from: dinding, to: dinding, t: 0, text: String(props.error
     <NavSitus />
     <main id="isi">
       <div>
-        <h1>{{ hilang ? 'Lembar ini tidak ada di tumpukan kami.' : 'Halaman ini gagal dibuka.' }}</h1>
+        <h1 class="tulis-awal">{{ hilang ? 'Lembar ini tidak ada di tumpukan kami.' : 'Halaman ini gagal dibuka.' }}</h1>
         <p>{{ hilang ? 'Alamatnya mungkin salah ketik, atau halamannya sudah pindah.' : 'Coba lagi beberapa menit lagi.' }}</p>
       </div>
       <div class="aksi">

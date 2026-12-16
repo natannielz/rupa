@@ -76,7 +76,7 @@ const jarum = computed(() => {
     'kontak kontak kontak pengalaman pengalaman pengalaman pengalaman pengalaman proyek proyek proyek proyek'
     'repo repo repo repo repo repo repo repo repo repo repo repo';
 }
-section { position: relative; min-width: 0; padding: 24px; border-radius: 26px; background: var(--kertas); overflow: hidden; display: grid; gap: 14px; align-content: start; }
+section { position: relative; min-width: 0; padding: 24px; border-radius: 26px; background: var(--kertas); overflow: clip; display: grid; gap: 14px; align-content: start; }
 .nama { grid-area: nama; background: #ffd649; align-content: end; }
 /* Dot grid, like the paper a wireframe starts on. */
 .nama::before { content: ''; position: absolute; inset: 0; background: radial-gradient(var(--ink) 1.6px, transparent 2px) 0 0 / 22px 22px; mask: linear-gradient(#000, transparent 70%); }
@@ -103,4 +103,16 @@ h3 { font-size: 1.15rem; }
   .objek, .jam { min-height: 170px; }
   .objek { padding: 12px; }
 }
+/* Widgets snap onto the board: the first rows on load, the rest while scrolling. */
+@media (prefers-reduced-motion: no-preference) {
+  section { animation: pasang 0.5s cubic-bezier(0.2, 1.2, 0.4, 1) backwards; }
+  .foto { animation-delay: 0.08s; }
+  .objek { animation-delay: 0.16s; }
+  .jam { animation-delay: 0.24s; }
+  .bio { animation-delay: 0.32s; }
+  @supports (animation-timeline: view()) {
+    .proyek, .pengalaman, .kontak, .repo { animation: pasang linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  }
+}
+@keyframes pasang { from { scale: 0.86; opacity: 0; } }
 </style>

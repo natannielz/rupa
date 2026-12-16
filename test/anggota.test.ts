@@ -23,6 +23,8 @@ for (const file of files) {
     assert.ok(a.name.trim(), 'name belum diisi')
     assert.ok(existsSync(join(root, 'app/desain', file.replace('.ts', '.vue'))), 'desain di app/desain belum ada')
     if (!a.draft) for (const k of ['role', 'bio'] as const) assert.ok(a[k].trim(), `${k} belum diisi`)
+    assert.ok(a.konsep.trim() && a.skenario.pengunjung.trim() && a.skenario.tujuan.trim(), 'konsep atau skenario belum diisi')
+    assert.ok(a.skenario.langkah.length >= 2 && a.skenario.langkah.every(l => l.trim()), 'skenario butuh minimal dua langkah')
     assert.ok(RUPA.includes(a.rupa), `rupa "${a.rupa}" tidak dikenal`)
     assert.ok(Object.hasOwn(WARNA, a.warna), `warna "${a.warna}" tidak dikenal`)
     for (const p of a.projects) assert.ok(p.title.trim() && p.description.trim(), 'ada proyek tanpa judul atau penjelasan')

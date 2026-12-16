@@ -35,4 +35,12 @@ h1, h2 { font-weight: 700; line-height: 0.98; letter-spacing: -0.03em; text-wrap
 .pil:hover { background: rgb(20 27 52 / 0.1); }
 .pil[aria-pressed='true'] { background: var(--tinta); color: var(--kertas); }
 
+/* Headings are written from left to right, like the names on the landing. .tulis follows the scroll, .tulis-awal plays on load. */
+@keyframes tulis-judul { from { clip-path: inset(-15% 100% -25% -5%); } to { clip-path: inset(-15% -5% -25% -5%); } }
+@media (prefers-reduced-motion: no-preference) {
+  .tulis-awal { animation: tulis-judul 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) backwards; }
+  @supports (animation-timeline: view()) {
+    .tulis { animation: tulis-judul linear both; animation-timeline: view(); animation-range: entry 20% cover 30%; }
+  }
+}
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

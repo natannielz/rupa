@@ -31,7 +31,7 @@ GitHub membatasi 60 permintaan per jam untuk satu jaringan. Kalau habis, pesanny
 | Fitur | Tempat |
 |---|---|
 | Search dan filter kategori | Showcase. `hasil` adalah `computed` dari `cari` dan `kategori` |
-| Tab | Showcase dan Detail, lewat `TabPilihan.vue` |
+| Tab | Showcase, Detail, dan skenario di Tim, lewat `TabPilihan.vue` |
 | Modal | Lihat cepat proyek dan konfirmasi kirim pesan, lewat `ModalDialog.vue` |
 | Empty state | Pencarian tanpa hasil, dengan tombol untuk menampilkan semuanya lagi |
 
@@ -39,17 +39,50 @@ GitHub membatasi 60 permintaan per jam untuk satu jaringan. Kalau habis, pesanny
 
 | Materi | Penerapan |
 |---|---|
-| Z-pattern | Home: nama situs, menu, nama anggota, penjelasan, lalu tombol utama di kanan bawah |
+| Z-pattern | Home: nama situs, menu, nama anggota, penjelasan, lalu tombol utama di kanan bawah. Pola ini berlaku di layar pertama; bagian di bawahnya dibaca dengan menggulir |
 | Grid adaptif | Showcase: `repeat(auto-fill, minmax(...))`, proyek pertama memakai dua kolom di layar lebar |
 | F-pattern 2/3 dan 1/3 | Detail: judul melintang di atas, isi di kolom lebar, fakta proyek di kolom kanan |
-| Props | Semua desain anggota menerima `p`; `KartuProyek` menerima `proyek` |
+| Props | Semua desain anggota menerima `p`; `KartuProyek` menerima `proyek`; `MaskotKertas` menerima `frame`, sehingga hewan di Beranda melangkah mengikuti gulir |
 | Emit | `KartuProyek` dan desain anggota mengirim `lihat`; `ModalDialog` mengirim `update:open` |
 | Slot | Desain anggota menyediakan slot `repo`; `ModalDialog` punya slot isi, `aksi`, dan `tutup` |
 | Dynamic component | `<component :is>` di `app/pages/p/[slug].vue` memilih desain sesuai anggota |
-| Data terpusat | `app/composables/usePortofolio.ts` |
+| Data terpusat | `app/composables/usePortofolio.ts`. Konsep dan skenario tiap anggota juga dibaca dari sini oleh Beranda dan Tim |
+| State dan computed | Skenario di Tim: `pilih` menentukan anggota, `a` dan `pose` dihitung darinya. Kontak: pesawat naik sesuai `terisi` |
 | ClientOnly | Papan jepit 3D di `app/desain/yonathan.vue`, dengan foto sebagai pengganti sementara |
 
 Di HP, papan jepit memakai tekstur setengah ukuran, tanpa bayangan, dan 30 gambar per detik.
+
+## Animasi per halaman
+
+Semua gerak mati di mode kurangi gerak.
+
+| Halaman | Gerak | Pemicu |
+|---|---|---|
+| Home | Dinding kertas berhamburan, hewan melangkah, pesawat kertas terbang masuk | Gulir |
+| Tim | Punggung buku naik satu per satu; panel skenario masuk | Halaman dibuka; tab dipilih |
+| Showcase | Gambar tertarik keluar dari bingkai; kotak kosong tergambar | Gulir; pencarian tanpa hasil |
+| Detail | Daftar fitur dicentang satu per satu | Tab Fitur dibuka |
+| Contact | Pesawat mendongak, pesan salah bergoyang | Isian terisi; isian salah |
+| Yonathan | Garis pengalaman tergambar, judul proyek tertulis | Gulir |
+| Charles | Bingkai berayun di pakunya | Geser ke samping |
+| Fahry | Nama dicap, singa turun ke balik nama, foto menggelinding | Halaman dibuka; gulir |
+| Farhan | Widget menempel satu per satu | Halaman dibuka; gulir |
+| Fathir | Rubah melompat ke pose baru, foto miring | Bagian berganti; gulir |
+| Rayhan | Paus menyelam, kolom naik dari kedalaman berbeda | Gulir |
+
+## Use case tiap anggota
+
+Tampil di `/tim` lewat `app/components/SkenarioTim.vue`. Isinya ada di `skenario` dalam `app/anggota/<nama>.ts`. Pengunjung di sini adalah rancangan, bukan hasil wawancara.
+
+```mermaid
+flowchart LR
+  A([Perekrut]) --> Y[Yonathan: tahu proyeknya dalam dua menit]
+  B([Penikmat visual]) --> C[Charles: melihat karya satu per satu]
+  D([Teman kampus]) --> E[Fahry: kenal dan ingat namanya]
+  F([Dosen]) --> G[Farhan: semua informasi tanpa banyak menggulir]
+  H([Calon rekan proyek]) --> I[Fathir: langsung ke bagian yang dicari]
+  J([Pengunjung HP]) --> K[Rayhan: kenalan sambil menikmati suasana]
+```
 
 ## User flow: form Contact
 

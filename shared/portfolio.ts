@@ -47,6 +47,8 @@ export interface Project {
   more?: Gambar[]
 }
 export interface Experience { role: string, place?: string, period: string, description?: string }
+/** Who the member's page is designed for and how that visitor gets what they came for. */
+export interface Skenario { pengunjung: string, tujuan: string, langkah: string[] }
 export interface Anggota {
   /** Still a template: the test only checks the name. Remove this line once the page is filled in. */
   draft?: boolean
@@ -55,6 +57,9 @@ export interface Anggota {
   bio: string
   /** Path inside public/, for example /anggota/yonathan/foto.webp. Empty shows initials instead. */
   photo?: string
+  /** The idea behind the page in app/desain, in one short sentence. */
+  konsep: string
+  skenario: Skenario
   rupa: Rupa
   warna: Warna
   projects: Project[]

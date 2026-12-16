@@ -72,7 +72,7 @@ onBeforeUnmount(() => {
         </section>
         <section class="tentang"><p><template v-for="(kata, i) in p.bio.split(/(\s+)/)" :key="i"><span v-if="kata.trim()">{{ kata }}</span><template v-else>{{ kata }}</template></template></p></section>
         <section v-for="k in p.projects" :id="k.alamat" :key="k.alamat" class="proyek">
-          <h2>{{ k.title }}</h2>
+          <h2 class="tulis">{{ k.title }}</h2>
           <p>{{ k.description }}</p>
           <ul><li v-for="t in k.tech" :key="t">{{ t }}</li></ul>
           <div class="aksi">
@@ -84,7 +84,7 @@ onBeforeUnmount(() => {
     </div>
 
     <section class="pengalaman">
-      <h2>Pengalaman</h2>
+      <h2 class="tulis">Pengalaman</h2>
       <div>
         <MaskotKertas nama="yonathan" class="hantu" />
         <ul>
@@ -98,7 +98,7 @@ onBeforeUnmount(() => {
     </section>
 
     <section class="repo">
-      <h2>Kode saya di GitHub</h2>
+      <h2 class="tulis">Kode saya di GitHub</h2>
       <slot name="repo" />
     </section>
 
@@ -145,7 +145,7 @@ h1 { font-size: clamp(3.4rem, 8.2vw, 9rem); font-weight: 780; font-stretch: 112%
 .pengalaman h2, footer h2 { font-size: clamp(2.4rem, 4.8vw, 5rem); letter-spacing: -0.035em; }
 /* The owl perches on the first line of the list. */
 .hantu { width: 340px; margin: 0 0 -3px auto; }
-.pengalaman li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); padding: 22px 0; border-top: 2px solid var(--tinta); align-items: baseline; }
+.pengalaman li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); padding: 22px 0; align-items: baseline; }
 .pengalaman h3 { font-size: clamp(1.3rem, 1.9vw, 1.9rem); font-weight: 650; line-height: 1.15; letter-spacing: -0.02em; }
 .pengalaman p { grid-column: 2; margin-top: 8px; }
 
@@ -182,4 +182,12 @@ footer :focus-visible { outline-color: #fff; }
   .papan nav { display: none; }
   .tentang p, .proyek p { font-size: 1rem; }
 }
+.pengalaman li { position: relative; }
+.pengalaman li::before { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: var(--tinta); transform-origin: left; }
+/* Each line is ruled before its words arrive. */
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+  .pengalaman li { view-timeline: --baris; }
+  .pengalaman li::before { animation: garis linear both; animation-timeline: --baris; animation-range: entry 0% cover 30%; }
+} }
+@keyframes garis { from { transform: scaleX(0); } }
 </style>

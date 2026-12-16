@@ -21,14 +21,15 @@ Tempat setiap syarat Tugas Besar dikerjakan ada di [docs/tugas-besar.md](docs/tu
 
 ## Fitur utama
 
-- **Beranda**: satu layar penuh tanpa gulir. 280 lembar kertas 3D menulis nama anggota bergantian, dengan warna masing-masing. Menyorot satu nama menahan animasi di nama itu, dan ada tombol jeda.
-- **Tim**: enam punggung buku berwarna yang terbuka saat disorot. Tiap anggota diwakili hewan kertasnya sampai fotonya diisi.
+- **Beranda**: bagian atasnya satu layar penuh, tempat 280 lembar kertas 3D menulis nama anggota bergantian. Menyorot satu nama menahan animasi di nama itu, dan ada tombol jeda. Saat digulir, kertasnya berhamburan, lalu muncul perkenalan tim, tiga proyek dari Showcase, dan ajakan ke Kontak.
+- **Tim**: enam punggung buku berwarna yang terbuka saat disorot. Tiap anggota diwakili hewan kertasnya sampai fotonya diisi. Di bawahnya ada skenario pengunjung untuk tiap halaman anggota.
 - **Showcase**: proyek kelompok dengan pencarian, filter kategori, dan lihat cepat. Tab kedua menampilkan repo GitHub tiap anggota.
 - **Detail**: satu halaman untuk tiap proyek, dengan tab dan data terbaru dari GitHub.
 - **Kontak**: form dengan pemeriksaan isian dan konfirmasi. Pesan dikirim sebagai issue di GitHub.
 - **Halaman anggota**: `/p/<nama>`, tiap orang punya desain sendiri di dalam kerangka yang sama.
 - **Halaman Yonathan**: papan jepit 3D yang lembarannya terbalik mengikuti gulir, versi ringan untuk HP, burung hantu kertas, dan musik dengan tombol putar dan jeda.
 - **Anggota terdaftar otomatis**: file data di `app/anggota` langsung muncul di beranda.
+- **Animasi mengikuti gulir**: judul tertulis dari kiri, gambar proyek tertarik keluar dari bingkainya, dan tiap halaman anggota punya gerak sendiri. Dibuat dengan CSS; browser yang belum mendukung menampilkan halaman tanpa gerak itu.
 - **Aksesibilitas**: mode kurangi gerak dihormati, isi tetap terbaca tanpa WebGL, musik baru berbunyi setelah tombolnya ditekan.
 
 ## Status singkat
@@ -100,8 +101,10 @@ Satu file per anggota dengan bentuk `Anggota` di [shared/portfolio.ts](shared/po
 ## Tangkapan layar
 
 ![Beranda](docs/gambar/beranda.png)
+![Perkenalan tim di Beranda](docs/gambar/beranda-gulir.png)
 ![Halaman Yonathan](docs/gambar/yonathan.png)
 ![Tim](docs/gambar/tim.png)
+![Skenario pengunjung di Tim](docs/gambar/tim-skenario.png)
 ![Showcase](docs/gambar/showcase.png)
 ![Detail proyek](docs/gambar/proyek.png)
 ![Kontak](docs/gambar/kontak.png)
@@ -155,8 +158,8 @@ Branch `feat/`, `fix/`, atau `docs/`, lalu PR ke `main`. Belum ada deploy otomat
 
 ## Peta jalan
 
-- **Selesai**: halaman wajib Tugas Besar, GitHub API, beranda satu layar, portofolio Yonathan (tanpa foto), template untuk lima anggota lain, pemasangan di VPS.
-- **Berikutnya**: foto Yonathan, isi portofolio anggota lain.
+- **Selesai**: halaman wajib Tugas Besar, GitHub API, beranda yang bisa digulir, skenario pengunjung tiap anggota, portofolio Yonathan (tanpa foto), template untuk lima anggota lain, pemasangan di VPS.
+- **Berikutnya**: foto, pengalaman magang, dan sertifikat Yonathan, isi portofolio anggota lain.
 
 ## Keterbatasan & catatan
 

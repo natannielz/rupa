@@ -10,12 +10,12 @@ useSeoMeta({ title: 'Tim Rupa', description: `Kenalan dengan ${anggota.map(a => 
     <NavSitus />
     <main id="isi">
       <header>
-        <h1>Enam orang di balik Rupa</h1>
+        <h1 class="tulis-awal">Enam orang di balik Rupa</h1>
         <p>Rupa kami buat untuk mata kuliah UI Lanjut. Datanya satu sumber, tetapi tiap orang merancang halamannya sendiri, jadi keenamnya tidak ada yang sama.</p>
       </header>
       <!-- Six spines on a shelf; the one you point at opens. -->
       <ul class="rak">
-        <li v-for="(a, i) in anggota" :key="a.slug" :style="{ '--bg': a.colors.bg, '--ink': a.colors.ink, '--tunda': `${0.6 + i * 0.3}s` }">
+        <li v-for="(a, i) in anggota" :key="a.slug" :style="{ '--bg': a.colors.bg, '--ink': a.colors.ink, '--urut': i, '--tunda': `${0.6 + i * 0.3}s` }">
           <NuxtLink :to="`/p/${a.slug}`">
             <strong>{{ a.name }}</strong>
             <span class="ket">{{ a.role || 'Portofolio sedang disiapkan' }}</span>
@@ -25,6 +25,7 @@ useSeoMeta({ title: 'Tim Rupa', description: `Kenalan dengan ${anggota.map(a => 
           </NuxtLink>
         </li>
       </ul>
+      <SkenarioTim />
       <div class="aksi">
         <NuxtLink to="/showcase" class="tombol">Lihat proyek kami</NuxtLink>
         <NuxtLink to="/kontak" class="tombol kedua">Hubungi tim</NuxtLink>
@@ -63,4 +64,7 @@ svg, img { transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
   svg, img, li:not(:hover, :focus-within) :is(svg, img) { left: auto; right: 10px; width: 92px; transform: none; }
   .hewan, :is(li:hover, li:focus-within) .hewan { left: auto; right: 12px; bottom: 10px; width: min(132px, 104px * (var(--rasio))); transform: none; }
 }
+@media (prefers-reduced-motion: no-preference) { li { animation: berdiri 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--urut) * 80ms) backwards; } }
+/* The spines slide up onto the shelf one after another. */
+@keyframes berdiri { from { clip-path: inset(100% 0 0); translate: 0 60px; } to { clip-path: inset(0); } }
 </style>

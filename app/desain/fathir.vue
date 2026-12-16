@@ -27,7 +27,7 @@ onBeforeUnmount(() => removeEventListener('scroll', baca))
 <template>
   <div class="belah">
     <header>
-      <div class="rubah"><MaskotKertas nama="fathir" :frame="BAGIAN.findIndex(([id]) => id === aktif)" /></div>
+      <div class="rubah"><MaskotKertas :key="aktif" nama="fathir" :frame="BAGIAN.findIndex(([id]) => id === aktif)" /></div>
       <nav aria-label="Bagian halaman">
         <a v-for="[id, label] in BAGIAN" :key="id" :href="`#${id}`" :aria-current="aktif === id ? 'true' : undefined" @click="dituju = aktif = id">{{ label }}</a>
       </nav>
@@ -44,7 +44,7 @@ onBeforeUnmount(() => removeEventListener('scroll', baca))
         <SlotIsi v-else>Tempat cerita singkat tentang Fathir</SlotIsi>
       </section>
       <section id="proyek">
-        <h2>Proyek</h2>
+        <h2 class="tulis">Proyek</h2>
         <KartuProyek v-for="k in p.projects" :key="k.alamat" :proyek="k" @lihat="emit('lihat', k)" />
         <template v-if="!p.projects.length">
           <SlotIsi>Proyek pertama</SlotIsi>
@@ -52,12 +52,12 @@ onBeforeUnmount(() => removeEventListener('scroll', baca))
         </template>
       </section>
       <section id="pengalaman">
-        <h2>Pengalaman</h2>
+        <h2 class="tulis">Pengalaman</h2>
         <div v-for="e in p.experience" :key="e.role + e.period"><h3>{{ e.role }}</h3><p>{{ [e.place, e.period].filter(Boolean).join(', ') }}</p><p v-if="e.description">{{ e.description }}</p></div>
         <SlotIsi v-if="!p.experience.length">Organisasi, kepanitiaan, atau magang</SlotIsi>
       </section>
       <section id="repo">
-        <h2>Repo GitHub</h2>
+        <h2 class="tulis">Repo GitHub</h2>
         <slot name="repo" />
       </section>
       <section id="kontak">
@@ -97,4 +97,13 @@ header :focus-visible { outline-color: var(--bg); }
   h1 { font-size: 26vw; }
   nav a[aria-current] { transform: none; }
 }
+/* The fox hops into each new pose, and the photo straightens and tilts the other way as it leaves. */
+@media (prefers-reduced-motion: no-preference) {
+  .rubah > * { animation: lompat 0.5s cubic-bezier(0.3, 0.7, 0.3, 1); }
+  @supports (animation-timeline: view()) {
+    .kenalan :deep(.foto) { animation: miring linear both; animation-timeline: view(); animation-range: contain 40% exit 100%; }
+  }
+}
+@keyframes lompat { 45% { translate: 0 -16%; rotate: -5deg; } }
+@keyframes miring { to { rotate: 6deg; } }
 </style>

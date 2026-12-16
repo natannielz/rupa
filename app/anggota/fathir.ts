@@ -9,6 +9,18 @@ const anggota: Anggota = {
   bio: '', // satu atau dua paragraf, pisahkan paragraf dengan \n\n
   photo: '', // contoh: '/anggota/fathir/foto.webp', filenya di public/anggota/fathir/
 
+  // Konsep dan skenario pemakaian halaman ini, tampil di Beranda dan Tim. Sesuaikan kalau desainnya berubah.
+  konsep: 'Layar terbelah dengan rubah yang ganti pose di tiap bagian.',
+  skenario: {
+    pengunjung: 'Calon rekan proyek yang mencari bagian tertentu',
+    tujuan: 'Langsung sampai ke bagian yang dibutuhkan',
+    langkah: [
+      'Pilih bagian dari menu halaman',
+      'Ikuti pose rubah dan menu yang menandai posisi bacaan',
+      'Buka Kontak dari menu yang sama',
+    ],
+  },
+
   rupa: 'pilin', // objek 3D: bola, pilin, gelombang, cincin, atau galeri
   warna: 'jingga', // kobalt, kuning, mint, jambon, langit, atau jingga
 

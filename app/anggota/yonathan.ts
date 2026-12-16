@@ -6,6 +6,18 @@ const anggota: Anggota = {
   bio: 'Saya suka memulai dari pertanyaan sederhana: apa yang sebenarnya dibutuhkan pengguna? Jawabannya saya tuangkan ke alur pengguna dulu, baru ke kode.\n\nSehari-hari saya membangun antarmuka dengan Vue, dan beberapa proyek saya memakai React, Laravel, dan .NET.',
   photo: '', // TODO: taruh foto di public/anggota/yonathan/ lalu isi, misalnya '/anggota/yonathan/foto.webp'
 
+  // Konsep dan skenario pemakaian halaman ini, tampil di Beranda dan Tim. Sesuaikan kalau desainnya berubah.
+  konsep: 'Papan jepit 3D yang lembarannya terbalik mengikuti gulir.',
+  skenario: {
+    pengunjung: 'Perekrut yang cuma punya dua menit',
+    tujuan: 'Tahu apa saja yang pernah dibuat Yonathan',
+    langkah: [
+      'Gulir halaman, lembar proyek di papan jepit terbalik satu per satu',
+      'Tekan Lihat cepat untuk membaca ringkasan tanpa pindah halaman',
+      'Buka detail proyek, lalu lihat kodenya di GitHub',
+    ],
+  },
+
   rupa: 'pilin',
   warna: 'kobalt',
 

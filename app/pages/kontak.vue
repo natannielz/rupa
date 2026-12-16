@@ -10,6 +10,7 @@ const diperiksa = ref(false)
 const salah = computed(() => diperiksa.value ? cekPesan(form) : {})
 const tanya = ref(false)
 const terbuka = ref(false)
+const terisi = computed(() => [form.nama, form.isi].filter(x => x.trim()).length)
 const alamat = computed(() => alamatPesan(form))
 function periksa() {
   diperiksa.value = true
@@ -29,8 +30,8 @@ function ulang() {
     <NavSitus />
     <main id="isi">
       <header>
-        <h1>Kirim surat ke kami</h1>
-        <svg viewBox="0 0 200 120" aria-hidden="true" :class="{ terbang: terbuka }"><path d="M4 58 196 4 118 116 84 78Z" fill="#fff" /><path d="M196 4 84 78v34l20-24Z" fill="#E2347C" /><path d="M4 58 196 4 84 78Z" fill="#fff" stroke="#141b34" stroke-width="1.5" /></svg>
+        <h1 class="tulis-awal">Kirim surat ke kami</h1>
+        <svg viewBox="0 0 200 120" aria-hidden="true" :class="{ terbang: terbuka }" :style="{ '--isi': terisi }"><path d="M4 58 196 4 118 116 84 78Z" fill="#fff" /><path d="M196 4 84 78v34l20-24Z" fill="#E2347C" /><path d="M4 58 196 4 84 78Z" fill="#fff" stroke="#141b34" stroke-width="1.5" /></svg>
       </header>
 
       <div class="kolom">
@@ -86,7 +87,7 @@ function ulang() {
 main { padding: clamp(16px, 3vw, 44px) var(--tepi) clamp(56px, 8vw, 110px); }
 header { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: clamp(24px, 4vw, 52px); }
 h1 { font-size: clamp(2.8rem, 7.6vw, 8rem); font-weight: 780; letter-spacing: -0.05em; line-height: 0.9; max-width: 9ch; }
-svg { flex: none; width: clamp(96px, 24vw, 380px); overflow: visible; transform: rotate(-4deg); }
+svg { flex: none; width: clamp(96px, 24vw, 380px); overflow: visible; }
 .terbang { animation: terbang 1.6s cubic-bezier(0.5, 0, 0.9, 0.6) forwards; }
 @keyframes terbang { 25% { transform: translate(-40px, 14px) rotate(4deg); } to { transform: translate(60vw, -70vh) rotate(-16deg); } }
 .kolom { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 44px clamp(28px, 6vw, 100px); align-items: start; }
@@ -108,4 +109,14 @@ h2 { font-size: clamp(1.7rem, 2.8vw, 2.6rem); }
 blockquote { margin: 0; padding: 18px; background: #FFD649; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 32svh; overflow-y: auto; }
 @media (max-width: 820px) { .kolom { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .terbang { animation: none; } }
+/* The plane lifts its nose as the letter fills up, and the words of a mistake shake once. */
+svg { transform: translate(calc(var(--isi) * -16px), calc(var(--isi) * -8px)) rotate(calc(-4deg - var(--isi) * 7deg)); transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (prefers-reduced-motion: no-preference) {
+  svg:not(.terbang) { animation: melayang 4s ease-in-out infinite alternate; }
+  .salah:not(:empty) { animation: geleng 0.35s; }
+  .langsung li { transition: padding 0.3s; }
+  .langsung li:hover { padding-left: 12px; }
+}
+@keyframes melayang { to { translate: 0 -12px; } }
+@keyframes geleng { 25% { translate: -6px 0; } 75% { translate: 6px 0; } }
 </style>

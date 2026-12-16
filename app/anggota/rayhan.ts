@@ -9,6 +9,18 @@ const anggota: Anggota = {
   bio: '', // satu atau dua paragraf, pisahkan paragraf dengan \n\n
   photo: '', // contoh: '/anggota/rayhan/foto.webp', filenya di public/anggota/rayhan/
 
+  // Konsep dan skenario pemakaian halaman ini, tampil di Beranda dan Tim. Sesuaikan kalau desainnya berubah.
+  konsep: 'Laut tempat paus kertas berenang di antara ombak.',
+  skenario: {
+    pengunjung: 'Pengunjung HP yang menggulir santai',
+    tujuan: 'Kenal Rayhan sambil menikmati suasananya',
+    langkah: [
+      'Lihat paus berenang di antara ombak',
+      'Gulir ke bawah permukaan untuk cerita dan proyek',
+      'Buka repo GitHub di dasar halaman',
+    ],
+  },
+
   rupa: 'gelombang', // objek 3D: bola, pilin, gelombang, cincin, atau galeri
   warna: 'mint', // kobalt, kuning, mint, jambon, langit, atau jingga
 

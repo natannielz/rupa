@@ -9,6 +9,18 @@ const anggota: Anggota = {
   bio: '', // satu atau dua paragraf, pisahkan paragraf dengan \n\n
   photo: '', // contoh: '/anggota/charles/foto.webp', filenya di public/anggota/charles/
 
+  // Konsep dan skenario pemakaian halaman ini, tampil di Beranda dan Tim. Sesuaikan kalau desainnya berubah.
+  konsep: 'Galeri seni yang berjalan ke samping.',
+  skenario: {
+    pengunjung: 'Penikmat visual yang ingin melihat karya satu per satu',
+    tujuan: 'Memperhatikan tiap karya Charles tanpa terburu-buru',
+    langkah: [
+      'Tekan Lanjut atau geser dinding galeri ke samping',
+      'Lihat posisi lewat flamingo yang berjalan di bawah',
+      'Berhenti di satu bingkai, lalu buka karyanya',
+    ],
+  },
+
   rupa: 'galeri', // objek 3D: bola, pilin, gelombang, cincin, atau galeri
   warna: 'jambon', // kobalt, kuning, mint, jambon, langit, atau jingga
 

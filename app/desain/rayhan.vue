@@ -73,4 +73,13 @@ h3 { font-size: 1.3rem; }
 @media (max-width: 900px) { .kolom { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 900px) and (orientation: portrait) { header { --paus: 74vw; height: 56svh; } .ombak { width: 400%; } }
 @media (prefers-reduced-motion: reduce) { .ombak, .paus { animation: none; } }
+/* Scrolling makes the whale dive and the columns surface at different depths. */
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+  .paus { animation: ayun 7s ease-in-out infinite alternate, selam linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 90svh; }
+  .kolom section { animation: naik linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  .kolom section:nth-child(2) { --dalam: 120px; }
+  .kolom section:nth-child(3) { --dalam: 180px; }
+} }
+@keyframes selam { to { translate: -14vw 24svh; rotate: -14deg; } }
+@keyframes naik { from { translate: 0 var(--dalam, 60px); opacity: 0.3; } }
 </style>
