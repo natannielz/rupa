@@ -22,12 +22,12 @@ Tempat setiap syarat Tugas Besar dikerjakan ada di [docs/tugas-besar.md](docs/tu
 ## Fitur utama
 
 - **Beranda**: satu layar penuh tanpa gulir. 280 lembar kertas 3D menulis nama anggota bergantian, dengan warna masing-masing. Menyorot satu nama menahan animasi di nama itu, dan ada tombol jeda.
-- **Tim**: enam punggung buku berwarna yang terbuka saat disorot.
+- **Tim**: enam punggung buku berwarna yang terbuka saat disorot. Tiap anggota diwakili hewan kertasnya sampai fotonya diisi.
 - **Showcase**: proyek kelompok dengan pencarian, filter kategori, dan lihat cepat. Tab kedua menampilkan repo GitHub tiap anggota.
 - **Detail**: satu halaman untuk tiap proyek, dengan tab dan data terbaru dari GitHub.
 - **Kontak**: form dengan pemeriksaan isian dan konfirmasi. Pesan dikirim sebagai issue di GitHub.
 - **Halaman anggota**: `/p/<nama>`, tiap orang punya desain sendiri di dalam kerangka yang sama.
-- **Halaman Yonathan**: papan jepit 3D yang lembarannya terbalik mengikuti gulir, versi ringan untuk HP, dan musik dengan tombol putar dan jeda.
+- **Halaman Yonathan**: papan jepit 3D yang lembarannya terbalik mengikuti gulir, versi ringan untuk HP, burung hantu kertas, dan musik dengan tombol putar dan jeda.
 - **Anggota terdaftar otomatis**: file data di `app/anggota` langsung muncul di beranda.
 - **Aksesibilitas**: mode kurangi gerak dihormati, isi tetap terbaca tanpa WebGL, musik baru berbunyi setelah tombolnya ditekan.
 
@@ -39,11 +39,11 @@ Portofolio Yonathan sudah terisi, kecuali foto. Rayhan, Charles, Fahry, Farhan, 
 
 | Anggota | Isi | Tampilan | Gaya awal |
 |---|---|---|---|
-| M Rayhan Garci | `app/anggota/rayhan.ts` | `app/desain/rayhan.vue` | Laut dengan gelombang bergerak |
+| M Rayhan Garci | `app/anggota/rayhan.ts` | `app/desain/rayhan.vue` | Laut dengan paus kertas yang berenang di antara gelombang |
 | Charles Prayoga | `app/anggota/charles.ts` | `app/desain/charles.vue` | Galeri seni yang digeser ke samping, ditemani flamingo kertas yang berjalan |
 | Fahry | `app/anggota/fahry.ts` | `app/desain/fahry.vue` | Poster singa kertas dengan sinar berputar |
 | Farhan | `app/anggota/farhan.ts` | `app/desain/farhan.vue` | Papan widget dengan jam dan gajah kertas |
-| Fathir | `app/anggota/fathir.ts` | `app/desain/fathir.vue` | Layar terbelah dengan daftar isi |
+| Fathir | `app/anggota/fathir.ts` | `app/desain/fathir.vue` | Layar terbelah dengan daftar isi dan rubah kertas yang ganti pose di tiap bagian |
 
 1. Buat branch, misalnya `feat/portofolio-fahry`.
 2. Taruh foto dan gambar proyek di `public/anggota/fahry/`. Foto paling pas berbentuk tegak 4:5. Usahakan di bawah 300 KB.

@@ -14,6 +14,7 @@ const SUSUN = 1.5
 const DIAM = 3.4
 const LEPAS = 1
 
+const utama = useTemplateRef('utama')
 const aktif = ref(0)
 const jeda = ref(false)
 /** The member the visitor points at; the wall goes there next and stays. */
@@ -46,7 +47,9 @@ function read(): StageState {
 
   const a = ANGGOTA[aktif.value]!
   const look = { ink: a.colors.ink, bg: null }
-  const wall = { ...DINDING, ...look }
+  // The wall sits halfway between the menu and the names, whatever the screen shape.
+  const atas = utama.value?.offsetTop ?? 0
+  const wall = { ...DINDING, ...look, ...(atas && { y: 1 - (atas + 68) / innerHeight }) }
   const loose = { ...TERCECER, ...look }
   const t = fase === 'diam' ? 0 : Math.min(1, (performance.now() - mulai) / 1000 / (fase === 'lepas' ? LEPAS : SUSUN))
   return { from: fase === 'susun' ? loose : wall, to: fase === 'lepas' ? loose : wall, t, text: a.name, art: karya(a) }
@@ -58,7 +61,7 @@ function read(): StageState {
   <div class="layar" :style="{ '--bg': warna.bg }">
     <RupaKanvas :read="read" />
     <NavSitus />
-    <main id="isi">
+    <main id="isi" ref="utama">
       <nav aria-label="Anggota kelompok" @mouseleave="sorot = undefined">
         <NuxtLink
           v-for="(a, i) in ANGGOTA" :key="a.slug" :to="`/p/${a.slug}`" :class="{ aktif: aktif === i }"
@@ -90,7 +93,7 @@ h1 { font-size: 1.05rem; font-weight: 500; letter-spacing: 0; line-height: 1.35;
 @media (max-width: 900px) and (min-height: 521px) {
   nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   nav a { min-height: 52px; font-size: 1.1rem; }
-  .bawah { flex-wrap: wrap; }
+  .bawah { flex-wrap: wrap; column-gap: 12px; }
   h1 { width: 100%; }
 }
 @media (max-height: 520px) {

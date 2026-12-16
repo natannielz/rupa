@@ -21,4 +21,5 @@ nav a:hover, nav .router-link-active:not([href='/']), nav .router-link-exact-act
 .lompat { position: absolute; left: var(--tepi); top: -80px; padding: 10px 16px; background: var(--tinta); color: var(--kertas); z-index: 1; }
 .lompat:focus { top: 10px; }
 @media (max-width: 480px) { .merek { font-size: 1.3rem; } nav a { font-size: 0.88rem; } }
+@media (max-width: 360px) { .merek { font-size: 1.1rem; } nav { gap: 9px; } nav a { font-size: 0.76rem; } }
 </style>

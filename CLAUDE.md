@@ -10,7 +10,7 @@ Web portofolio kelompok untuk mata kuliah UI Lanjut. Front end saja: Nuxt 4 (Vue
 ## Aturan proyek
 - Semua data lewat `app/composables/usePortofolio.ts`: anggota, proyek, filter, dan GitHub API. Logika murninya ada di `shared/portfolio.ts` dan dites di `test/data.test.ts`.
 - Tiap anggota punya dua file bernama sama: isi di `app/anggota/<nama>.ts` dan tampilan di `app/desain/<nama>.vue`, yang dimuat `app/pages/p/[slug].vue`. Kontraknya: prop `p`, emit `lihat`, slot `repo`. Gambarnya di `public/anggota/<nama>/`.
-- Maskot kertas: `public/anggota/<nama>/maskot.webp` berisi empat frame berjajar dengan latar transparan, diputar oleh `app/components/MaskotKertas.vue`.
+- Maskot kertas: `public/anggota/<nama>/maskot.webp` berisi empat frame berjajar dengan latar transparan, diputar oleh `app/components/MaskotKertas.vue`. Rasio satu framenya didaftarkan di `MASKOT` dalam `shared/portfolio.ts`; halaman Tim memakai daftar yang sama.
 - Desain tiap anggota sengaja berbeda; jangan disatukan. Isi anggota lain diisi pemiliknya. `draft: true` berarti belum diisi.
 - Repo Yonathan yang tampil dipilih di `repos`; jangan menampilkan semuanya.
 - Syarat Tugas Besar dan letak pengerjaannya ada di `docs/tugas-besar.md`; perbarui kalau strukturnya berubah.

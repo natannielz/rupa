@@ -49,7 +49,7 @@ const jalan = (arah: number) => jalur.value?.scrollBy({ left: arah * jalur.value
     </div>
     <div class="kendali">
       <button type="button" class="pil" :disabled="maju < 0.01" @click="jalan(-1)">Mundur</button>
-      <span class="rel" aria-hidden="true"><i :style="{ transform: `scaleX(${maju})` }" /><MaskotKertas nama="charles" rasio="278 / 306" :frame="langkah" class="tamu" :style="{ left: `${maju * 100}%` }" /></span>
+      <span class="rel" aria-hidden="true"><i :style="{ transform: `scaleX(${maju})` }" /><MaskotKertas nama="charles" :frame="langkah" class="tamu" :style="{ left: `${maju * 100}%` }" /></span>
       <button type="button" class="pil" :disabled="maju > 0.99" @click="jalan(1)">Lanjut</button>
     </div>
   </div>
@@ -65,6 +65,7 @@ section { flex: none; height: 84svh; max-height: 92%; padding: 0 clamp(24px, 4vw
 .objek { position: absolute; inset: 0 0 24%; }
 h1 { position: relative; color: var(--ink); font-size: clamp(3rem, 9vw, 9.6rem); font-weight: 250; letter-spacing: -0.055em; line-height: 0.95; }
 h2 { color: var(--ink); font-size: clamp(2rem, 3vw, 3.2rem); font-weight: 350; letter-spacing: -0.04em; }
+h2:not(:first-child) { margin-top: 28px; }
 h3 { font-size: 1.25rem; }
 .sedang { width: min(86vw, 520px); }
 .lebar { width: min(92vw, 980px); }
@@ -75,11 +76,11 @@ h3 { font-size: 1.25rem; }
 section:has(.bingkai) { overflow: visible; }
 .potret { width: min(78vw, 46svh); min-width: 270px; }
 .karya { width: min(84vw, 560px); }
-.kendali { display: flex; align-items: center; gap: 20px; padding: 10px var(--tepi) 14px; }
+.kendali { --tamu: clamp(76px, 8vw, 112px); display: flex; align-items: center; gap: clamp(8px, 2vw, 20px); padding: 10px var(--tepi) 14px; }
 .kendali .pil { background: var(--kertas); }
 .kendali .pil:disabled { opacity: 0.45; cursor: default; }
-.rel { position: relative; flex: 1; margin: 0 44px; height: 6px; background: rgb(255 255 255 / 0.6); }
+.rel { position: relative; flex: 1; margin: 0 calc(var(--tamu) / 2); height: 6px; background: rgb(255 255 255 / 0.6); }
 /* The sheet faces left; the visitor walks right. */
-.tamu { position: absolute; bottom: 4px; width: 100px; transform: translateX(-50%) scaleX(-1); pointer-events: none; filter: drop-shadow(0 6px 5px rgb(90 10 35 / 0.3)); }
+.tamu { position: absolute; bottom: 4px; width: var(--tamu); transform: translateX(-50%) scaleX(-1); pointer-events: none; filter: drop-shadow(0 6px 5px rgb(90 10 35 / 0.3)); }
 .rel i { display: block; height: 100%; background: var(--ink); transform-origin: left; }
 </style>

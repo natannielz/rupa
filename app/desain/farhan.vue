@@ -25,7 +25,7 @@ const jarum = computed(() => {
       <p v-if="p.role">{{ p.role }}</p>
     </section>
     <section class="foto"><FotoAnggota :data="p" /></section>
-    <section class="objek"><MaskotKertas nama="farhan" rasio="463 / 289" /></section>
+    <section class="objek"><MaskotKertas nama="farhan" /></section>
     <section class="jam">
       <svg viewBox="-50 -50 100 100" role="img" aria-label="Jam saat ini">
         <line v-for="n in 12" :key="n" y1="-45" :y2="n % 3 ? -41 : -36" :transform="`rotate(${n * 30})`" />
@@ -101,5 +101,6 @@ h3 { font-size: 1.15rem; }
   .papan { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-template-areas: 'nama nama' 'foto objek' 'foto jam' 'bio bio' 'proyek proyek' 'pengalaman pengalaman' 'kontak kontak' 'repo repo'; }
   .nama { min-height: 240px; }
   .objek, .jam { min-height: 170px; }
+  .objek { padding: 12px; }
 }
 </style>

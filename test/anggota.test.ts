@@ -3,10 +3,17 @@ import { existsSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import type { Anggota } from '../shared/portfolio.ts'
-import { KATEGORI, RUPA, WARNA } from '../shared/portfolio.ts'
+import { KATEGORI, MASKOT, RUPA, WARNA } from '../shared/portfolio.ts'
 
 const root = join(import.meta.dirname, '..')
 const files = readdirSync(join(root, 'app/anggota')).filter(f => f.endsWith('.ts') && !f.startsWith('_'))
+
+test('maskot punya gambar dan pemilik', () => {
+  for (const nama of Object.keys(MASKOT)) {
+    assert.ok(files.includes(`${nama}.ts`), `maskot ${nama} tidak punya anggota`)
+    assert.ok(existsSync(join(root, `public/anggota/${nama}/maskot.webp`)), `maskot.webp untuk ${nama} belum ada`)
+  }
+})
 
 // Messages are in Indonesian: members read them when their own file fails.
 for (const file of files) {

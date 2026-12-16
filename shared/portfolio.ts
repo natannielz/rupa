@@ -13,6 +13,16 @@ export const WARNA = {
 } as const
 export type Warna = keyof typeof WARNA
 
+/** Aspect ratio of one frame in public/anggota/<nama>/maskot.webp. A member without an entry has no mascot. */
+export const MASKOT: Record<string, string> = {
+  yonathan: '532 / 285',
+  charles: '278 / 306',
+  fahry: '375 / 369',
+  farhan: '463 / 289',
+  fathir: '359 / 318',
+  rayhan: '481 / 255',
+}
+
 export const KATEGORI = ['Bisnis', 'Sosial', 'Alat', 'Cerita', 'Lainnya'] as const
 export type Kategori = typeof KATEGORI[number]
 

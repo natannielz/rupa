@@ -12,7 +12,7 @@ const emit = defineEmits<{ lihat: [proyek: ProyekLengkap] }>()
   <div class="poster">
     <header>
       <div class="sinar" aria-hidden="true" />
-      <MaskotKertas nama="fahry" rasio="375 / 369" class="singa" />
+      <MaskotKertas nama="fahry" class="singa" />
       <h1>{{ p.name }}</h1>
       <p v-if="p.role">{{ p.role }}</p>
     </header>
@@ -60,7 +60,7 @@ header { position: relative; min-height: calc(100svh - var(--nav)); padding: 0 v
 .bulat :deep(.foto) { height: 100%; aspect-ratio: 1; }
 .bulat :deep(span) { font-size: 0.75rem; bottom: 12%; }
 h1, header p { position: relative; }
-h1 { color: var(--ink); font-size: min(19vw, 32svh); font-weight: 900; font-stretch: 125%; letter-spacing: -0.06em; line-height: 0.8; padding-bottom: 0.14em; text-shadow: 0.035em 0.035em 0 var(--tinta); }
+h1 { color: var(--ink); font-size: min(26vw, 32svh); font-weight: 900; font-stretch: 125%; letter-spacing: -0.06em; line-height: 0.8; padding-bottom: 0.14em; text-shadow: 0.035em 0.035em 0 var(--tinta); }
 h2 { color: var(--ink); font-size: clamp(2.4rem, 5.4vw, 5.4rem); font-weight: 900; font-stretch: 125%; letter-spacing: -0.05em; }
 h3 { font-size: 1.4rem; }
 .sempit { max-width: 760px; margin: 0 auto; padding: 76px var(--tepi); display: grid; gap: 24px; }

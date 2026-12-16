@@ -1,29 +1,35 @@
 <script setup lang="ts">
 import type { AnggotaLengkap, ProyekLengkap } from '~/composables/usePortofolio'
 
-// Halaman Fathir: layar terbelah. Sisi kiri diam dan menunjukkan bagian yang sedang dibaca di sisi kanan.
+// Halaman Fathir: layar terbelah. Sisi kiri diam dan menunjukkan bagian yang sedang dibaca; rubah kertasnya ganti pose di tiap bagian.
 // Isinya dari app/anggota/fathir.ts. Tampilan di file ini bebas kamu ubah.
 // Yang tetap: prop `p`, emit `lihat` untuk lihat cepat proyek, dan slot `repo` untuk repo GitHub.
 const { p } = defineProps<{ p: AnggotaLengkap }>()
 const emit = defineEmits<{ lihat: [proyek: ProyekLengkap] }>()
 
 const BAGIAN = [['kenalan', 'Kenalan'], ['proyek', 'Proyek'], ['pengalaman', 'Pengalaman'], ['repo', 'Repo GitHub'], ['kontak', 'Kontak']] as const
-const aktif = ref('kenalan')
-let pantau: IntersectionObserver | undefined
-onMounted(() => {
-  // A section is "being read" while it crosses the middle of the screen.
-  pantau = new IntersectionObserver((lihat) => { for (const e of lihat) if (e.isIntersecting) aktif.value = e.target.id }, { rootMargin: '-45% 0px -50%' })
-  for (const [id] of BAGIAN) pantau.observe(document.getElementById(id)!)
-})
-onBeforeUnmount(() => pantau?.disconnect())
+const aktif = ref<string>('kenalan')
+/** The section picked in the menu; the last ones are too short to reach the top of the screen. */
+let dituju: string | undefined
+// The last section whose top has passed the upper third; the end of the page means the picked one, or the last.
+function baca() {
+  const habis = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+  if (habis) aktif.value = dituju ?? 'kontak'
+  else {
+    dituju = undefined
+    aktif.value = BAGIAN.findLast(([id]) => document.getElementById(id)!.getBoundingClientRect().top < innerHeight / 3)?.[0] ?? 'kenalan'
+  }
+}
+onMounted(() => { baca(); addEventListener('scroll', baca, { passive: true }) })
+onBeforeUnmount(() => removeEventListener('scroll', baca))
 </script>
 
 <template>
   <div class="belah">
     <header>
-      <div class="objek"><RupaObjek :shape="p.rupa" ink="#E2347C" /></div>
+      <div class="rubah"><MaskotKertas nama="fathir" :frame="BAGIAN.findIndex(([id]) => id === aktif)" /></div>
       <nav aria-label="Bagian halaman">
-        <a v-for="[id, label] in BAGIAN" :key="id" :href="`#${id}`" :aria-current="aktif === id ? 'true' : undefined">{{ label }}</a>
+        <a v-for="[id, label] in BAGIAN" :key="id" :href="`#${id}`" :aria-current="aktif === id ? 'true' : undefined" @click="dituju = aktif = id">{{ label }}</a>
       </nav>
       <div class="nama">
         <h1>{{ p.name }}</h1>
@@ -67,7 +73,9 @@ onBeforeUnmount(() => pantau?.disconnect())
 .belah { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 /* The zigzag edge makes the dark half look cut with pinking shears. */
 header { position: sticky; top: 0; height: 100svh; padding: 32px clamp(20px, 3.4vw, 52px) calc(var(--nav) + 28px); background: var(--ink); color: var(--bg); display: flex; flex-direction: column; justify-content: space-between; font-weight: 600; overflow: hidden; mask: conic-gradient(from 225deg at right, #000 90deg, #0000 0) right / 22px 44px repeat-y, linear-gradient(#000 0 0) left / calc(100% - 21px) 100% no-repeat; }
-.objek { position: absolute; inset: 0 -8% 20% 18%; }
+/* A paper sun, so the burgundy fox stands clear of the burgundy wall. */
+.rubah { position: absolute; right: clamp(20px, 5vw, 80px); top: 43%; width: min(27vw, 46svh); aspect-ratio: 1; transform: translateY(-50%); display: grid; align-items: end; border-radius: 50%; background: var(--bg); }
+.rubah > * { width: 92%; margin: 0 auto 9%; filter: drop-shadow(0 14px 12px rgb(90 10 30 / 0.35)); }
 nav { position: relative; display: grid; justify-items: start; }
 nav a { display: flex; align-items: center; min-height: 40px; text-decoration: none; opacity: 0.75; transition: transform 0.35s, opacity 0.35s; transform-origin: left; }
 nav a:hover { opacity: 1; text-decoration: underline; }
@@ -81,9 +89,12 @@ section { display: grid; gap: 20px; min-width: 0; scroll-margin-top: 40px; }
 h2 { color: var(--ink); font-size: clamp(2.2rem, 4vw, 4rem); font-weight: 500; letter-spacing: -0.055em; }
 h3 { font-size: 1.5rem; }
 header :focus-visible { outline-color: var(--bg); }
+@media (max-height: 520px) and (min-width: 761px) { header { padding-top: 12px; } h1 { font-size: 3.4rem; } }
 @media (max-width: 760px) {
   .belah { grid-template-columns: minmax(0, 1fr); }
-  header { position: relative; height: 78svh; mask: none; }
+  header { position: relative; height: 78svh; padding-bottom: 28px; mask: none; }
+  .rubah { width: 52vw; top: 46%; }
+  h1 { font-size: 26vw; }
   nav a[aria-current] { transform: none; }
 }
 </style>

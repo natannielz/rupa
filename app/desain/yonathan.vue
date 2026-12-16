@@ -85,13 +85,16 @@ onBeforeUnmount(() => {
 
     <section class="pengalaman">
       <h2>Pengalaman</h2>
-      <ul>
-        <li v-for="e in p.experience" :key="e.role + e.period">
-          <span>{{ e.period }}</span>
-          <h3>{{ e.role }}</h3>
-          <p v-if="e.place || e.description">{{ [e.place, e.description].filter(Boolean).join('. ') }}</p>
-        </li>
-      </ul>
+      <div>
+        <MaskotKertas nama="yonathan" class="hantu" />
+        <ul>
+          <li v-for="e in p.experience" :key="e.role + e.period">
+            <span>{{ e.period }}</span>
+            <h3>{{ e.role }}</h3>
+            <p v-if="e.place || e.description">{{ [e.place, e.description].filter(Boolean).join('. ') }}</p>
+          </li>
+        </ul>
+      </div>
     </section>
 
     <section class="repo">
@@ -138,16 +141,18 @@ h1 { font-size: clamp(3.4rem, 8.2vw, 9rem); font-weight: 780; font-stretch: 112%
 .proyek ul { display: flex; flex-wrap: wrap; gap: 8px; }
 .proyek li { padding: 5px 12px; background: var(--kertas); font-size: 0.95rem; font-weight: 550; }
 
-.pengalaman { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: 40px 0; padding: clamp(80px, 11vw, 170px) var(--tepi); }
+.pengalaman { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: 40px 0; padding: clamp(72px, 8vw, 128px) var(--tepi); }
 .pengalaman h2, footer h2 { font-size: clamp(2.4rem, 4.8vw, 5rem); letter-spacing: -0.035em; }
+/* The owl perches on the first line of the list. */
+.hantu { width: 340px; margin: 0 0 -3px auto; }
 .pengalaman li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); padding: 22px 0; border-top: 2px solid var(--tinta); align-items: baseline; }
 .pengalaman h3 { font-size: clamp(1.3rem, 1.9vw, 1.9rem); font-weight: 650; line-height: 1.15; letter-spacing: -0.02em; }
 .pengalaman p { grid-column: 2; margin-top: 8px; }
 
-.repo { --ink: var(--biru); background: var(--latar); padding: clamp(72px, 9vw, 140px) var(--tepi); display: grid; gap: 40px; }
+.repo { --ink: var(--biru); background: var(--latar); padding: clamp(72px, 8vw, 128px) var(--tepi); display: grid; gap: 40px; }
 .repo h2 { font-size: clamp(2.2rem, 4.4vw, 4.6rem); letter-spacing: -0.035em; max-width: 14ch; }
 
-footer { background: var(--biru); color: #fff; padding: clamp(80px, 11vw, 170px) var(--tepi); display: grid; gap: 36px; }
+footer { background: var(--biru); color: #fff; padding: clamp(72px, 8vw, 128px) var(--tepi); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 48px; }
 footer ul { display: flex; flex-wrap: wrap; gap: 12px; }
 footer .tombol { background: #fff; color: var(--tinta); border-color: #fff; }
 footer .tombol:hover { background: transparent; color: #fff; }
@@ -156,13 +161,19 @@ footer :focus-visible { outline-color: #fff; }
 /* Tall screens: the board keeps the top half and the words pass below it. */
 @media (max-width: 760px), (max-aspect-ratio: 95/100) {
   .cerita { grid-template-columns: minmax(0, 1fr); }
-  .papan { grid-area: auto; height: 54svh; z-index: 2; background: var(--bg); }
+  .papan { grid-area: auto; height: 48svh; z-index: 2; background: var(--bg); }
   .papan nav { display: none; }
   .bagian { grid-area: auto; }
-  .bagian section { min-height: 78svh; align-content: start; padding: 12px var(--tepi) 48px; gap: 16px; }
+  .bagian section { min-height: 56svh; align-content: start; padding: 12px var(--tepi) 40px; gap: 16px; scroll-margin-top: 48svh; }
+  .bagian .tombol { padding: 0 18px; }
+  /* Only the icon, so the button never covers the words. */
+  .musik { right: 12px; bottom: 12px; padding: 0 12px; }
+  .musik :deep(.teks) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   h1 { font-size: clamp(3rem, 15vw, 8rem); }
+  .proyek h2 { font-size: min(2.8rem, 12.6vw); }
   .tentang p { font-size: 1.2rem; }
   .pengalaman { grid-template-columns: minmax(0, 1fr); }
+  .hantu { width: 200px; margin-top: -24px; margin-right: calc(var(--tepi) * -1); }
 }
 /* Phones on their side. */
 @media (min-aspect-ratio: 95/100) and (max-height: 520px) {
