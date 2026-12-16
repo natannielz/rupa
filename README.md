@@ -122,7 +122,13 @@ npm run dev
 
 `npm run build` menghasilkan folder `.output/public` yang bisa dipasang di hosting statis mana pun.
 
-VPS masih menjalankan versi lama yang memakai login. Jangan jalankan perintah pembaruan yang lama di sana (`git pull`, build, lalu `systemctl restart rupa`): versi ini tidak punya server Node, jadi layanannya akan mati. Cara memasang versi baru belum diputuskan.
+Situs ini terpasang di VPS sebagai file statis di `/var/www/rupa` dan disajikan oleh Caddy, tanpa server Node. Untuk memperbaruinya, jalankan build lalu kirim hasilnya dari Git Bash (ganti `<key>` dan `<server>`):
+
+```bash
+tar -C .output/public -czf - . | ssh -i <key> root@<server> 'set -e; cd /var/www; rm -rf rupa.baru; mkdir rupa.baru; tar -xzf - -C rupa.baru --no-same-owner; chmod -R u=rwX,go=rX rupa.baru; test -s rupa.baru/index.html; rm -rf rupa.lama; mv rupa rupa.lama; mv rupa.baru rupa'
+```
+
+Versi sebelumnya tersimpan di `/var/www/rupa.lama`. Caddy tidak perlu dimuat ulang.
 
 ## Struktur folder
 
@@ -149,8 +155,8 @@ Branch `feat/`, `fix/`, atau `docs/`, lalu PR ke `main`. Belum ada deploy otomat
 
 ## Peta jalan
 
-- **Selesai**: halaman wajib Tugas Besar, GitHub API, beranda satu layar, portofolio Yonathan (tanpa foto), template untuk lima anggota lain.
-- **Berikutnya**: foto Yonathan, isi portofolio anggota lain, pemasangan di VPS.
+- **Selesai**: halaman wajib Tugas Besar, GitHub API, beranda satu layar, portofolio Yonathan (tanpa foto), template untuk lima anggota lain, pemasangan di VPS.
+- **Berikutnya**: foto Yonathan, isi portofolio anggota lain.
 
 ## Keterbatasan & catatan
 

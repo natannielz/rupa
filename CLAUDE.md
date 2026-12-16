@@ -21,4 +21,4 @@ Web portofolio kelompok untuk mata kuliah UI Lanjut. Front end saja: Nuxt 4 (Vue
 
 ## Alur Git
 - Remote: `natannielz/rupa` di GitHub (public). PR ditujukan ke `main`.
-- Merge ke `main` tidak men-deploy apa pun. VPS masih menjalankan versi lama yang memakai server Node; cara memasang versi statis belum diputuskan. Jangan tulis alamat server, email, atau isi `.env` di repo.
+- Merge ke `main` tidak men-deploy apa pun. Situs dipasang manual ke VPS sebagai file statis di `/var/www/rupa` (Caddy); perintahnya ada di README bagian "Memasang situs". Pemasangan selalu minta persetujuan dulu. Jangan tulis alamat server, email, atau isi `.env` di repo.
