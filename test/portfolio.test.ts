@@ -45,3 +45,9 @@ test('suggestions point at missing contact, images and stories, and stop when al
   assert.match(saran(d)[2]!.teks, /cerita singkat untuk "Kursi"/)
   assert.deepEqual(saran({ ...d, email: 'a@contoh.example', projects: [{ ...d.projects[0]!, description: 'Cerita' }] }), [])
 })
+
+test('3D stays on unless the owner turned it off, and the chosen shape is remembered', () => {
+  assert.equal(parsePortfolio({ rupa: 'cincin' }).polos, false)
+  const p = parsePortfolio({ rupa: 'cincin', polos: true })
+  assert.deepEqual([p.polos, p.rupa], [true, 'cincin'])
+})

@@ -334,7 +334,7 @@ h1, h2 { font-size: clamp(2.8rem, min(5.6vw, 10svh), 6.2rem); font-weight: 680; 
 #pilih .isi { align-items: center; text-align: center; justify-content: space-between; gap: 16px; }
 #pilih h2 { font-size: clamp(2.6rem, min(4.8vw, 9svh), 5.4rem); }
 #pilih .rinci { flex: 1; align-content: space-between; justify-items: center; }
-#pilih p { max-width: 54ch; }
+#pilih p { max-width: 46ch; text-wrap: balance; }
 #pilih .aksi { justify-content: center; gap: 0; }
 #pilih .aksi .tombol + .tombol { margin-left: -2px; }
 

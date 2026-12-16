@@ -9,7 +9,7 @@ if (error.value?.statusCode === 401) await navigateTo('/masuk', { replace: true 
 const JUDUL: Record<Langkah, { tab: string, judul: string, guna: string }> = {
   profil: { tab: 'Profil', judul: 'Isi profil', guna: 'Nama dan peranmu tampil paling besar di bagian atas halaman. Bio dan kontak menyusul di bawahnya.' },
   proyek: { tab: 'Proyek', judul: 'Tambah proyek', guna: 'Tiap proyek tampil sebagai satu gambar besar dengan judul dan ceritanya. Yang paling atas dilihat lebih dulu.' },
-  tampilan: { tab: 'Tampilan', judul: 'Pilih tampilan', guna: 'Bentuk 3D dan warna ini menyambut orang saat halamanmu dibuka. Hasilnya langsung terlihat di pratinjau.' },
+  tampilan: { tab: 'Tampilan', judul: 'Pilih tampilan', guna: 'Bagian ini menyambut orang saat halamanmu dibuka. Pakai bentuk 3D, atau cukup nama dan warnamu. Hasilnya langsung terlihat di pratinjau.' },
   terbit: { tab: 'Terbitkan', judul: 'Terbitkan halamanmu', guna: 'Setelah terbit, siapa pun yang punya tautannya bisa melihat portofoliomu.' },
 }
 const route = useRoute()
@@ -218,14 +218,16 @@ const daftarWarna = Object.entries(WARNA) as [Warna, typeof WARNA[Warna]][]
 
       <section v-else-if="langkah === 'tampilan'">
         <fieldset>
-          <legend>Bentuk 3D</legend>
+          <legend>Pembuka halaman</legend>
           <div class="pilihan">
             <button
               v-for="r in RUPA" :key="r" type="button" class="tombol tombol-garis"
-              :aria-pressed="data.rupa === r" @click="data.rupa = r"
+              :aria-pressed="!data.polos && data.rupa === r" @click="data.rupa = r; data.polos = false"
             >{{ RUPA_LABEL[r] }}</button>
+            <button type="button" class="tombol tombol-garis" :aria-pressed="data.polos" @click="data.polos = true">Tanpa 3D</button>
           </div>
-          <small v-if="data.rupa === 'galeri'">Galeri mencetak gambar proyekmu di tiap lembarnya.{{ data.projects.some(p => p.image) ? '' : ' Tambahkan gambar proyek dulu supaya lembarnya terisi.' }}</small>
+          <small v-if="data.polos">Halamanmu dibuka dengan nama dan warnamu saja.</small>
+          <small v-else-if="data.rupa === 'galeri'">Galeri mencetak gambar proyekmu di tiap lembarnya.{{ data.projects.some(p => p.image) ? '' : ' Tambahkan gambar proyek dulu supaya lembarnya terisi.' }}</small>
         </fieldset>
         <fieldset>
           <legend>Warna</legend>

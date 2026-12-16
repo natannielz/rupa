@@ -47,7 +47,7 @@ export const SCENES: Scene[] = [
   {
     id: 'pilih', shape: 'cincin', ...WARNA.mint, x: 0, rise: -0.1, y: 0.42, fill: 0.64, tallFill: 0.86, ...LOOK.cincin,
     title: 'Pilih gaya pembukanya.',
-    body: 'Ini cuma pembukanya. Isi dan karyanya tetap milikmu.',
+    body: 'Ini cuma pembukanya, dan boleh juga tanpa 3D. Isi dan karyanya tetap milikmu.',
     motion: 'Galeri melipat jadi cincin. Tombol Bola, Pilin, Gelombang, Cincin, dan Galeri mengubah bentuknya langsung di tempat.',
     trigger: 'Gulir, lalu klik pengunjung',
   },

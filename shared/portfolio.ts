@@ -22,6 +22,8 @@ export interface PortfolioData {
   bio: string
   email: string
   rupa: Rupa
+  /** Open the page with only the name and colour; `rupa` is kept for when the owner turns 3D back on. */
+  polos: boolean
   warna: Warna
   /** The owner has confirmed the look; before that it is only the default. */
   styled: boolean
@@ -37,7 +39,7 @@ export const RESERVED_SLUGS = ['contoh', 'contoh-fotografer', 'contoh-ilustrator
 export const IMAGE_PATH = /^\/(?:gambar|contoh)\/[\w-]+\.(?:webp|jpg|png)$/
 
 export const emptyPortfolio = (): PortfolioData => ({
-  name: '', role: '', bio: '', email: '', rupa: 'bola', warna: 'kobalt', styled: false, projects: [], links: [],
+  name: '', role: '', bio: '', email: '', rupa: 'bola', polos: false, warna: 'kobalt', styled: false, projects: [], links: [],
 })
 
 export const slugify = (s: string) =>
@@ -67,6 +69,7 @@ export function parsePortfolio(input: unknown): PortfolioData {
     bio: text(d.bio, LIMITS.bio),
     email: /^[^\s@?&]+@[^\s@?&]+\.[^\s@?&]+$/.test(email) ? email : '',
     rupa: RUPA.find(r => r === d.rupa) ?? 'bola',
+    polos: d.polos === true,
     warna: typeof d.warna === 'string' && Object.hasOwn(WARNA, d.warna) ? d.warna as Warna : 'kobalt',
     styled: d.styled === true,
     projects: list(d.projects, LIMITS.projects).map(p => ({
