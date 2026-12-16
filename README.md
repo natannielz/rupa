@@ -28,7 +28,7 @@ Rupa dipakai orang yang punya karya tapi belum punya tempat memajangnya. Mereka 
 
 ## Status singkat
 
-Berjalan lokal dari daftar sampai terbit. Belum di-deploy. Lihat [Peta jalan](#peta-jalan).
+Berjalan dari daftar sampai terbit, di komputer sendiri maupun di VPS. Lihat [Peta jalan](#peta-jalan).
 
 ## Tech stack & bahasa
 
@@ -113,7 +113,19 @@ npm run dev
 
 Key hanya dibaca server saat ada permintaan dan tidak pernah dikirim ke browser. Tanpa key, bagian lain situs tetap berjalan.
 
-Untuk produksi: `npm run build`, lalu `npm start`. Sajikan lewat HTTPS karena cookie masuk hanya dikirim di koneksi aman.
+### Deploy ke VPS
+
+Situs berjalan sebagai layanan systemd ([deploy/rupa.service](deploy/rupa.service)) dengan user `rupa`, di belakang Caddy yang mengurus HTTPS. HTTPS wajib karena cookie masuk dan mikrofon hanya bekerja di koneksi aman.
+
+- Kode di `/opt/rupa`. Database dan gambar di `/var/lib/rupa`, jadi tidak ikut terhapus saat kode diperbarui.
+- Rahasia di `/opt/rupa/.env` milik root dengan izin 600, diisi langsung di server. Isinya `NUXT_SESSION_PASSWORD` dan `GEMINI_API_KEY`.
+- `/etc/caddy/Caddyfile` berisi alamat situs dan `reverse_proxy 127.0.0.1:3000`.
+
+Memperbarui situs, dijalankan di server sebagai root:
+
+```bash
+cd /opt/rupa && git pull --ff-only && npm ci && npm run build && systemctl restart rupa
+```
 
 ## Struktur folder
 
@@ -126,6 +138,7 @@ Untuk produksi: `npm run build`, lalu `npm start`. Sajikan lewat HTTPS karena co
 | `shared` | Tipe data portofolio dan validasinya |
 | `scripts` | Pembuat storyboard dan tangkapan halaman contoh (`npm run tangkap`) |
 | `test` | Tes unit dan API |
+| `deploy` | Layanan systemd untuk VPS |
 
 ## Pemeriksaan & CI
 
@@ -133,19 +146,19 @@ Untuk produksi: `npm run build`, lalu `npm start`. Sajikan lewat HTTPS karena co
 
 ## Alur kerja Git
 
-Branch `feat/`, `fix/`, atau `docs/`, lalu PR ke `main`. Belum ada deploy otomatis.
+Branch `feat/`, `fix/`, atau `docs/`, lalu PR ke `main`. Belum ada deploy otomatis; lihat [Deploy ke VPS](#deploy-ke-vps).
 
 ## Peta jalan
 
-- **Selesai**: storyboard, landing page, akun, dasbor, isi lewat suara, studio, halaman publik.
-- **Berikutnya**: pilih hosting dan deploy, atur ulang kata sandi lewat email, hapus akun, bersihkan gambar yang tidak terpakai.
+- **Selesai**: storyboard, landing page, akun, dasbor, isi lewat suara, studio, halaman publik, deploy ke VPS.
+- **Berikutnya**: cadangan data otomatis, atur ulang kata sandi lewat email, hapus akun, bersihkan gambar yang tidak terpakai.
 - **Nanti**: domain sendiri, lebih banyak bentuk.
 
 ## Keterbatasan & catatan
 
 - Belum ada fitur lupa kata sandi, jadi akun dengan sandi yang hilang tidak bisa dipulihkan dari aplikasi.
 - SQLite dan gambar disimpan di disk. Hosting harus punya disk permanen; hosting serverless tidak cocok tanpa perubahan.
-- Pembatas percobaan masuk dihitung per alamat koneksi dan disimpan di memori. Di belakang reverse proxy semua pengunjung terhitung satu alamat, jadi atur ini sebelum deploy.
+- Pembatas percobaan masuk dihitung per alamat koneksi dan disimpan di memori. Di belakang proxy di mesin yang sama, alamat pengunjung dibaca dari `X-Forwarded-For`.
 - Di kuota gratis Gemini, Google memakai teks yang dikirim untuk mengembangkan produknya dan peninjau manusia bisa membacanya. [Ketentuannya](https://aistudio.google.com/docs/terms) juga meminta agar informasi pribadi tidak dikirim, melarang layanan yang ditujukan untuk anak di bawah 18 tahun, dan mewajibkan paket berbayar untuk pengguna di Eropa. Tinjau ini sebelum situs dibuka untuk umum.
 - Pengenal suara bergantung pada browser. Chrome mengirim suara ke server Google untuk diubah jadi teks.
 - Jatah penyusunan cerita dibatasi 5 per menit dan 40 per hari per alamat koneksi, dan 20 per hari per akun.

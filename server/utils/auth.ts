@@ -44,8 +44,15 @@ export async function requireUserId(event: H3Event) {
 // shortcut: per-process memory, resets on restart and isn't shared between instances; move to SQLite or Redis when running more than one server.
 const hits = new Map<string, { n: number, until: number }>()
 
+// Only a proxy on this machine may name the visitor. The last address is the one it added itself.
+function visitor(event: H3Event) {
+  const from = event.node.req.socket.remoteAddress ?? ''
+  const local = from === '::1' || /^(::ffff:)?127\./.test(from)
+  return (local && getRequestHeader(event, 'x-forwarded-for')?.split(',').pop()?.trim()) || from
+}
+
 export function rateLimit(event: H3Event, bucket: string, max = 10, windowMs = 60_000) {
-  const key = `${bucket}:${event.node.req.socket.remoteAddress}`
+  const key = `${bucket}:${visitor(event)}`
   const now = Date.now()
   if (hits.size > 10_000) for (const [k, v] of hits) if (v.until < now) hits.delete(k)
   if (hits.size > 10_000) hits.clear()

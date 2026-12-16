@@ -15,4 +15,5 @@ Pembuat portofolio satu halaman. Nuxt 4 (Vue) untuk tampilan dan server, SQLite 
 - `app/rupa/stage.ts` hanya boleh diimpor secara dinamis supaya Three.js tidak ikut bundel awal.
 
 ## Alur Git
-- PR ditujukan ke `main`. Belum ada deploy otomatis dan belum ada remote.
+- Remote: `natannielz/rupa` di GitHub (public). PR ditujukan ke `main`.
+- Merge ke `main` tidak men-deploy apa pun. Deploy dijalankan manual di VPS, lihat "Deploy ke VPS" di README. Jangan tulis alamat server, email, atau isi `.env` di repo.

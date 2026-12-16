@@ -1,0 +1,23 @@
+[Unit]
+Description=Rupa portfolio builder
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=rupa
+WorkingDirectory=/opt/rupa
+EnvironmentFile=/opt/rupa/.env
+Environment=NODE_ENV=production HOST=127.0.0.1 PORT=3000 NUXT_DATA_DIR=/var/lib/rupa
+ExecStart=/usr/bin/node .output/server/index.mjs
+Restart=always
+RestartSec=3
+StateDirectory=rupa
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

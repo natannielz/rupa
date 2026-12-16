@@ -217,3 +217,11 @@ t('login is rate limited', async () => {
     last = (await call('/api/masuk', { method: 'POST', body: { email: 'x@contoh.id', password: 'salah-sekali-ya' } })).status
   assert.equal(last, 429)
 })
+
+t('behind a local proxy each visitor has their own limit, and a made-up address does not help', async () => {
+  const login = async (from: string) =>
+    (await call('/api/masuk', { method: 'POST', headers: { 'x-forwarded-for': from }, body: { email: 'x@contoh.id', password: 'salah-sekali-ya' } })).status
+  for (let i = 0; i < 10; i++) assert.equal(await login(`10.0.0.${i}, 203.0.113.7`), 401)
+  assert.equal(await login('10.0.0.99, 203.0.113.7'), 429)
+  assert.equal(await login('203.0.113.8'), 401)
+})
