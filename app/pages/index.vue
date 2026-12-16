@@ -5,7 +5,7 @@ import type { Letters, StageState, View } from '~/rupa/stage'
 
 useSeoMeta({
   title: 'Rupa: bikin website portofoliomu sendiri',
-  description: 'Alat pembuat portofolio online. Unggah karyamu, pilih gaya 3D-nya, lalu bagikan satu tautan. Tanpa kode.',
+  description: 'Alat pembuat portofolio online. Unggah karyamu, pilih tampilan pembukanya, lalu bagikan satu tautan. Tanpa kode.',
 })
 // The scenes are stacked by script; without it they simply follow each other.
 useHead({ noscript: [{ innerHTML: '<style>.adegan{margin-top:0!important;height:auto!important}.adegan *{opacity:1!important;transform:none!important}</style>' }] })
@@ -186,6 +186,7 @@ const stretch = computed(() => [112, 75, 88, 100, 112, 125][active.value])
     <header>
       <NuxtLink to="/" class="merek" :style="{ fontStretch: `${stretch}%` }">Rupa</NuxtLink>
       <nav>
+        <Transition name="timbul"><NuxtLink v-if="active > 0 && active < LAST" to="/masuk?baru" class="tombol ajakan">Buat portofolio</NuxtLink></Transition>
         <button type="button" class="polos" :aria-pressed="sound" @click="toggleSound">Suara {{ sound ? 'nyala' : 'mati' }}</button>
         <a href="#contoh" class="ke-contoh">Contoh</a>
         <NuxtLink to="/masuk">Masuk</NuxtLink>
@@ -218,7 +219,7 @@ const stretch = computed(() => [112, 75, 88, 100, 112, 125][active.value])
           </component>
 
           <div class="rinci">
-            <p><template v-for="(k, j) in kata(s.body)" :key="j"><span :style="{ '--w': k.w }">{{ k.t }}</span>{{ ' ' }}</template></p>
+            <p v-if="s.body"><template v-for="(k, j) in kata(s.body)" :key="j"><span :style="{ '--w': k.w }">{{ k.t }}</span>{{ ' ' }}</template></p>
 
             <div v-if="s.id === 'mekar'" class="aksi">
               <NuxtLink to="/masuk?baru" class="tombol">Buat portofolio</NuxtLink>
@@ -266,8 +267,11 @@ header::before {
 }
 .merek { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; text-decoration: none; transition: font-stretch 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
 nav { display: flex; gap: 28px; align-items: center; font-weight: 550; font-size: 0.95rem; }
-nav a { text-decoration: none; padding: 10px 0; }
-nav a:hover, .polos:hover { text-decoration: underline; }
+nav a:not(.tombol) { text-decoration: none; padding: 10px 0; }
+nav a:not(.tombol):hover, .polos:hover { text-decoration: underline; }
+.ajakan { min-height: 42px; padding: 0 18px; }
+.timbul-enter-active, .timbul-leave-active { transition: opacity 0.35s, background 0.2s, color 0.2s; }
+.timbul-enter-from, .timbul-leave-to { opacity: 0; }
 .polos { background: none; border: 0; padding: 10px 0; font-weight: inherit; cursor: pointer; text-underline-offset: 0.2em; }
 
 main { position: relative; z-index: 1; }
@@ -307,9 +311,16 @@ h1, h2 { font-size: clamp(2.8rem, min(5.6vw, 10svh), 6.2rem); font-weight: 680; 
 @keyframes muncul { from { opacity: 0; } }
 
 /* Object in the middle, words on the floor: statement left, detail right. */
-#mekar .isi, #bagikan .isi, #nama .isi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, max(424px, 28vw)); align-content: end; align-items: end; gap: 24px 8vw; }
-#mekar h1 { max-width: 12.5ch; }
-#bagikan h2 { max-width: 14ch; }
+#mekar .isi, #nama .isi { display: grid; align-content: end; align-items: end; gap: 24px 4vw; }
+#mekar .isi { grid-template-columns: max-content minmax(0, 1fr); }
+#mekar h1 { max-width: 9.8em; }
+#mekar .rinci { justify-items: end; }
+#mekar .aksi { justify-content: flex-end; }
+#nama .isi { grid-template-columns: minmax(0, 1fr) minmax(280px, max(424px, 28vw)); }
+/* One line across the floor; what it means and what to do next share the line under it. */
+#bagikan .isi { justify-content: flex-end; gap: 26px; }
+#bagikan .rinci { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px 8vw; }
+#bagikan p { max-width: 52ch; }
 
 #tercecer .isi { align-items: center; text-align: center; gap: 28px; }
 #tercecer h2 { font-size: clamp(3rem, min(7.4vw, 14svh), 8.4rem); max-width: 16ch; line-height: 0.98; opacity: calc(clamp(0, (var(--in) - 0.6) / 0.25, 1) * (1 - clamp(0, var(--out) / 0.2, 1))); }
@@ -323,10 +334,9 @@ h1, h2 { font-size: clamp(2.8rem, min(5.6vw, 10svh), 6.2rem); font-weight: 680; 
 #pilih .isi { align-items: center; text-align: center; justify-content: space-between; gap: 16px; }
 #pilih h2 { font-size: clamp(2.6rem, min(4.8vw, 9svh), 5.4rem); }
 #pilih .rinci { flex: 1; align-content: space-between; justify-items: center; }
-#pilih p { max-width: 48ch; }
+#pilih p { max-width: 54ch; }
 #pilih .aksi { justify-content: center; gap: 0; }
 #pilih .aksi .tombol + .tombol { margin-left: -2px; }
-#pilih .aksi .tombol[aria-pressed='true'] { background: var(--tinta); color: var(--kertas); }
 
 .contoh { position: relative; background: var(--kertas); padding: clamp(96px, 12vw, 190px) var(--tepi) clamp(120px, 14vw, 220px); display: grid; gap: clamp(48px, 6vw, 88px); }
 .pembuka { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 400px); gap: 20px 8vw; align-items: end; }
@@ -365,7 +375,9 @@ h1, h2 { font-size: clamp(2.8rem, min(5.6vw, 10svh), 6.2rem); font-weight: 680; 
   #mekar .isi, #bagikan .isi, #nama .isi, #pilih .isi, #kumpul .isi { display: flex; align-items: flex-start; justify-content: flex-end; text-align: left; padding: 88px var(--tepi) 36px; gap: 16px; }
   .rinci { gap: 20px; }
   h1, h2, #pilih h2 { font-size: clamp(2.2rem, min(10.4vw, 5.4svh), 6rem); }
-  #mekar h1 { max-width: 14ch; }
+  #mekar .rinci { justify-items: start; }
+  #mekar .aksi { justify-content: flex-start; }
+  #bagikan .rinci { grid-template-columns: 1fr; gap: 20px; }
   #tercecer h2 { font-size: clamp(2.8rem, min(13.4vw, 7svh), 8rem); max-width: 11ch; }
   #tercecer .isi { gap: 20px; }
   .isi p { font-size: 1.08rem; }
@@ -379,12 +391,15 @@ h1, h2 { font-size: clamp(2.8rem, min(5.6vw, 10svh), 6.2rem); font-weight: 680; 
   .contoh li:nth-child(n) { --geser: 60px; }
 }
 @media (max-width: 520px) {
+  .ajakan { display: none; }
   .nama { flex-direction: column; align-items: stretch; }
 }
 
 /* Phones on their side: object right, words left, as the stage does at this height. */
 @media (min-aspect-ratio: 95/100) and (max-height: 520px) {
   #mekar .isi, #bagikan .isi, #pilih .isi, .isi { padding-top: 64px; padding-bottom: 16px; gap: 10px; }
+  #mekar .rinci { justify-items: start; }
+  #bagikan .rinci { grid-template-columns: 1fr; gap: 14px; }
   #mekar .aksi { flex-wrap: nowrap; gap: 8px; }
   #mekar .tombol { white-space: nowrap; }
   .rinci { gap: 14px; }

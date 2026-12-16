@@ -316,7 +316,6 @@ fieldset { border: 0; padding: 0; margin: 0 0 12px; display: grid; gap: 10px; }
 legend { font-weight: 600; padding: 0; margin-bottom: 10px; }
 .pilihan { display: flex; flex-wrap: wrap; gap: 8px; }
 .pilihan .tombol { min-height: 48px; padding: 0 18px; }
-.pilihan .tombol[aria-pressed='true'] { background: var(--tinta); color: var(--kertas); }
 .warna { gap: 10px; }
 .contoh { width: 18px; height: 18px; border: 4px solid; }
 .proyek { display: grid; gap: 16px; padding: 20px 0 28px; border-top: 2px solid var(--tinta); }

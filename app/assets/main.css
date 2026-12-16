@@ -29,7 +29,7 @@ h1, h2 { font-weight: 700; line-height: 0.98; letter-spacing: -0.03em; text-wrap
 .tombol:hover { background: var(--kertas); color: var(--tinta); }
 .tombol:disabled { opacity: 0.5; cursor: default; }
 .tombol-garis { background: transparent; color: var(--tinta); }
-.tombol-garis:hover, .tombol-garis[aria-pressed='true'] { background: var(--kertas); color: var(--tinta); }
+.tombol-garis:hover, .tombol-garis[aria-pressed='true'] { background: var(--tinta); color: var(--kertas); }
 
 .isian { display: grid; gap: 6px; font-weight: 600; }
 .isian input, .isian textarea, .isian select {

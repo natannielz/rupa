@@ -50,7 +50,7 @@ const rows = SCENES.map((s, i) => {
     <figure>${frame(from, s.shape, 1, s, s.bg, s.ink, s.shape === 'dinding' ? 'NAMAMU' : '')}<figcaption>Posisi diam</figcaption></figure>
   </div>
   <dl>
-    <dt>Teks</dt><dd>${esc(s.body)}</dd>
+    ${s.body && `<dt>Teks</dt><dd>${esc(s.body)}</dd>`}
     <dt>Gerak</dt><dd>${esc(s.motion)}</dd>
     <dt>Pemicu</dt><dd>${esc(s.trigger)}</dd>
     <dt>Warna</dt><dd><i style="background:${s.bg}"></i>latar ${s.bg} <i style="background:${s.ink}"></i>tinta ${s.ink}</dd>

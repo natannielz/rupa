@@ -23,9 +23,9 @@ export interface Scene extends View {
 
 export const SCENES: Scene[] = [
   {
-    id: 'mekar', shape: 'bola', ...WARNA.kobalt, x: 0, rise: 0.2, y: 0.42, fill: 0.68, tallFill: 0.86, ...LOOK.bola,
+    id: 'mekar', shape: 'bola', ...WARNA.kobalt, x: 0, rise: 0.17, y: 0.32, fill: 0.74, tallFill: 0.92, ...LOOK.bola,
     title: 'Bikin website portofoliomu sendiri.',
-    body: 'Rupa adalah alat pembuat portofolio online. Unggah karyamu, pilih gaya 3D-nya, lalu bagikan satu tautan. Tanpa kode.',
+    body: '',
     motion: 'Tumpukan kertas tertutup, lalu mekar jadi bola di tengah layar. Kata-kata judul terbuka satu per satu bersamaan dengan lembarannya.'
       + ' Setelah itu bola berputar pelan. Lembar di dekat kursor terangkat dan memperlihatkan sisi birunya.',
     trigger: 'Halaman selesai dimuat, sekali saja',
@@ -47,12 +47,12 @@ export const SCENES: Scene[] = [
   {
     id: 'pilih', shape: 'cincin', ...WARNA.mint, x: 0, rise: -0.1, y: 0.42, fill: 0.64, tallFill: 0.86, ...LOOK.cincin,
     title: 'Pilih gaya pembukanya.',
-    body: 'Objek 3D ini menyambut orang di bagian paling atas portofoliomu. Klik untuk mencoba.',
+    body: 'Ini cuma pembukanya. Isi dan karyanya tetap milikmu.',
     motion: 'Galeri melipat jadi cincin. Tombol Bola, Pilin, Gelombang, Cincin, dan Galeri mengubah bentuknya langsung di tempat.',
     trigger: 'Gulir, lalu klik pengunjung',
   },
   {
-    id: 'bagikan', shape: 'layar', bg: '#A9CDF2', ink: '#2446E0', x: 0, rise: 0.21, y: 0.42, fill: 1.14, tallFill: 0.95, radius: 7.4, tilt: 0.04, spin: 0, yaw: -0.42, print: 'halaman',
+    id: 'bagikan', shape: 'layar', bg: '#A9CDF2', ink: '#2446E0', x: 0, rise: 0.19, y: 0.42, fill: 1.2, tallFill: 0.95, radius: 7.4, tilt: 0.04, spin: 0, yaw: -0.42, print: 'halaman',
     title: 'Portofoliomu siap dibagikan.',
     body: 'Halamanmu terbit di alamatnya sendiri. Kirim tautannya untuk melamar kerja, menawarkan jasa, atau memajang tugas akhir.',
     motion: 'Lembaran berbaris jadi layar melengkung. Tiap lembar membawa satu potongan, dan setelah rapi terlihat satu portofolio jadi. Layarnya datang menyamping, lalu menghadap pengunjung selama digulir.',

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { SLUG, cleanUrl, parsePortfolio, slugify, stepsDone } from '../shared/portfolio.ts'
+import { SLUG, cleanUrl, parsePortfolio, saran, slugify, stepsDone } from '../shared/portfolio.ts'
 
 test('garbage input becomes an empty, valid portfolio', () => {
   for (const bad of [null, 'x', 3, [], { projects: 'x', links: [null], warna: 'toString', rupa: 'kubus' }]) {
@@ -36,4 +36,12 @@ test('steps are only done when their content is really there', () => {
   assert.deepEqual(stepsDone(p, false), { profil: false, proyek: false, tampilan: false, terbit: false })
   const full = parsePortfolio({ ...p, bio: 'Halo', styled: true, projects: [{ title: 'Buku', image: '/gambar/1-a.webp' }] })
   assert.deepEqual(stepsDone(full, true), { profil: true, proyek: true, tampilan: true, terbit: true })
+})
+
+test('suggestions point at missing contact, images and stories, and stop when all are there', () => {
+  const d = parsePortfolio({ projects: [{ title: 'Kursi', image: '/contoh/bangku.webp' }, { description: 'Cerita' }] })
+  assert.deepEqual(saran(d).map(s => s.langkah), ['profil', 'proyek', 'proyek'])
+  assert.match(saran(d)[1]!.teks, /gambar untuk proyek tanpa judul/)
+  assert.match(saran(d)[2]!.teks, /cerita singkat untuk "Kursi"/)
+  assert.deepEqual(saran({ ...d, email: 'a@contoh.example', projects: [{ ...d.projects[0]!, description: 'Cerita' }] }), [])
 })

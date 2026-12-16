@@ -84,6 +84,16 @@ export function parsePortfolio(input: unknown): PortfolioData {
 export const LANGKAH = ['profil', 'proyek', 'tampilan', 'terbit'] as const
 export type Langkah = typeof LANGKAH[number]
 
+/** What would still make a portfolio stronger, most useful first. */
+export function saran(d: PortfolioData): { teks: string, langkah: Langkah }[] {
+  const nama = (p: Project) => (p.title ? `"${p.title}"` : 'proyek tanpa judul')
+  return [
+    ...(d.email || d.links.length ? [] : [{ teks: 'Tambahkan email atau tautan supaya orang bisa menghubungimu.', langkah: 'profil' as const }]),
+    ...d.projects.filter(p => !p.image).map(p => ({ teks: `Tambahkan gambar untuk ${nama(p)}.`, langkah: 'proyek' as const })),
+    ...d.projects.filter(p => !p.description).map(p => ({ teks: `Tulis cerita singkat untuk ${nama(p)}.`, langkah: 'proyek' as const })),
+  ]
+}
+
 /** Which of the four steps are done; the dashboard and the studio both read this. */
 export const stepsDone = (d: PortfolioData, published: boolean): Record<Langkah, boolean> => ({
   profil: !!(d.name && d.role && d.bio),
