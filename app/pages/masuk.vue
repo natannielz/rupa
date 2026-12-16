@@ -11,7 +11,7 @@ const password = ref('')
 const galat = ref('')
 const sibuk = ref(false)
 
-useHead({ title: () => (baru.value ? 'Buat akun' : 'Masuk') + ' · Rupa' })
+useHead({ title: () => (baru.value ? 'Buat akun' : 'Masuk') + ' di Rupa' })
 
 async function kirim() {
   galat.value = ''

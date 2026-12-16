@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { LIMITS, RUPA, RUPA_LABEL, WARNA, type PortfolioData, type Warna } from '#shared/portfolio'
 
-useHead({ title: 'Studio · Rupa' })
+useHead({ title: 'Studio Rupa' })
 
 const { data: saya, error } = await useFetch('/api/saya', { key: 'studio-saya' })
 if (error.value?.statusCode === 401) await navigateTo('/masuk', { replace: true })
@@ -280,6 +280,10 @@ legend { font-weight: 600; padding: 0; margin-bottom: 10px; }
 
 @media (max-width: 860px) {
   .studio { grid-template-columns: 1fr; grid-template-areas: 'bar' 'pratinjau' 'isi'; grid-template-rows: auto auto 1fr; }
+  .merek { display: none; }
+  .bar { padding-block: 10px; }
+  .aksi { gap: 4px 14px; }
+  .aksi .tombol { min-height: 44px; padding: 0 16px; }
   .panggung { position: relative; height: 240px; }
   .teks { bottom: 20px; }
   .nama { font-size: 36px; }

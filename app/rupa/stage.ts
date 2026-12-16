@@ -152,7 +152,7 @@ export function createStage(canvas: HTMLCanvasElement, read: () => StageState) {
   function render(now: number) {
     frame = requestAnimationFrame(render)
     if (!visible) { last = 0; return }
-    const dt = last ? Math.min((now - last) / 1000, 0.05) : 0.016
+    const dt = last ? Math.min((now - last) / 1000, 0.1) : 0.016
     last = now
     clock += dt
     const calm = still.matches
