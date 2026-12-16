@@ -97,6 +97,17 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
+    <section v-if="p.sertifikat?.length" class="pengalaman sertifikat">
+      <h2 class="tulis">Sertifikat</h2>
+      <ul>
+        <li v-for="s in p.sertifikat" :key="s.nama">
+          <span>{{ s.tahun }}</span>
+          <h3>{{ s.nama }}</h3>
+          <p>{{ s.penerbit }}<template v-if="s.berlaku">, berlaku sampai {{ s.berlaku }}</template></p>
+        </li>
+      </ul>
+    </section>
+
     <section class="repo">
       <h2 class="tulis">Kode saya di GitHub</h2>
       <slot name="repo" />
@@ -145,9 +156,10 @@ h1 { font-size: clamp(3.4rem, 8.2vw, 9rem); font-weight: 780; font-stretch: 112%
 .pengalaman h2, footer h2 { font-size: clamp(2.4rem, 4.8vw, 5rem); letter-spacing: -0.035em; }
 /* The owl perches on the first line of the list. */
 .hantu { width: 340px; margin: 0 0 -3px auto; }
-.pengalaman li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); padding: 22px 0; align-items: baseline; }
+.pengalaman li { display: grid; grid-template-columns: clamp(5.5rem, 10vw, 8rem) minmax(0, 1fr); padding: 22px 0; align-items: baseline; }
 .pengalaman h3 { font-size: clamp(1.3rem, 1.9vw, 1.9rem); font-weight: 650; line-height: 1.15; letter-spacing: -0.02em; }
-.pengalaman p { grid-column: 2; margin-top: 8px; }
+.pengalaman p { grid-column: 2; margin-top: 8px; max-width: 58ch; }
+.sertifikat { padding-top: 0; }
 
 .repo { --ink: var(--biru); background: var(--latar); padding: clamp(72px, 8vw, 128px) var(--tepi); display: grid; gap: 40px; }
 .repo h2 { font-size: clamp(2.2rem, 4.4vw, 4.6rem); letter-spacing: -0.035em; max-width: 14ch; }

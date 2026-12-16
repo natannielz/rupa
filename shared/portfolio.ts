@@ -49,6 +49,7 @@ export interface Project {
 export interface Experience { role: string, place?: string, period: string, description?: string }
 /** Who the member's page is designed for and how that visitor gets what they came for. */
 export interface Skenario { pengunjung: string, tujuan: string, langkah: string[] }
+export interface Sertifikat { nama: string, penerbit: string, tahun: string, berlaku?: string }
 export interface Anggota {
   /** Still a template: the test only checks the name. Remove this line once the page is filled in. */
   draft?: boolean
@@ -64,6 +65,8 @@ export interface Anggota {
   warna: Warna
   projects: Project[]
   experience: Experience[]
+  /** Only app/desain/yonathan.vue shows these so far. */
+  sertifikat?: Sertifikat[]
   /** GitHub username; their repositories are read live from the GitHub API. */
   github?: string
   /** Names of the repositories to show. Leave out to show all that are not forks. */

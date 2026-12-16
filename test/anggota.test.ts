@@ -30,6 +30,7 @@ for (const file of files) {
     for (const p of a.projects) assert.ok(p.title.trim() && p.description.trim(), 'ada proyek tanpa judul atau penjelasan')
     for (const p of a.projects) assert.ok(KATEGORI.includes(p.kategori), `kategori "${p.kategori}" tidak dikenal`)
     for (const e of a.experience) assert.ok(e.role.trim() && e.period.trim(), 'ada pengalaman tanpa peran atau waktu')
+    for (const s of a.sertifikat ?? []) assert.ok(s.nama.trim() && s.penerbit.trim() && s.tahun.trim(), 'ada sertifikat tanpa nama, penerbit, atau tahun')
     for (const src of [a.photo, ...a.projects.flatMap(p => [p.image, ...(p.more ?? []).map(g => g.src)])]) {
       if (src) assert.ok(src.startsWith('/anggota/') && existsSync(join(root, 'public', src)), `gambar ${src} tidak ada di folder public`)
     }

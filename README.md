@@ -159,7 +159,7 @@ Branch `feat/`, `fix/`, atau `docs/`, lalu PR ke `main`. Belum ada deploy otomat
 ## Peta jalan
 
 - **Selesai**: halaman wajib Tugas Besar, GitHub API, beranda yang bisa digulir, skenario pengunjung tiap anggota, portofolio Yonathan (tanpa foto), template untuk lima anggota lain, pemasangan di VPS.
-- **Berikutnya**: foto, pengalaman magang, dan sertifikat Yonathan, isi portofolio anggota lain.
+- **Berikutnya**: foto Yonathan, isi portofolio anggota lain.
 
 ## Keterbatasan & catatan
 

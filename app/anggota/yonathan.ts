@@ -84,11 +84,22 @@ const anggota: Anggota = {
     },
   ],
 
-  // TODO: lengkapi dari LinkedIn. Tiga baris ini berasal dari CV di GitHub.
+  // Magang dan sertifikat dari LinkedIn, tiga koordinator dari CV di GitHub.
   experience: [
+    {
+      role: 'Intern, Automation and Digitalization',
+      place: 'PT Ecogreen Oleochemicals Batam',
+      period: 'Jul–Sep 2026',
+      description: 'Ikut membangun dan menguji aplikasi web internal dengan Laravel, Vue 3, PostgreSQL, dan Docker: verifikasi nomor kontainer dengan OCR, perbaikan validasi dan hak akses di aplikasi pengadaan dan rekrutmen, serta digitalisasi inventori yang dicocokkan dengan data SAP.',
+    },
     { role: 'Koordinator Logistik Bansos', period: '2024' },
     { role: 'Koordinator Logistik Paskah', period: '2024' },
     { role: 'Koordinator Logistik Natal', period: '2023' },
+  ],
+  sertifikat: [
+    { nama: 'Certified Cyber Security Analyst (CCSA)', penerbit: 'Badan Nasional Sertifikasi Profesi (BNSP)', tahun: '2026', berlaku: 'Juni 2029' },
+    { nama: 'MikroTik Certified Routing Engineer (MTCRE)', penerbit: 'MikroTik', tahun: '2025', berlaku: 'Agustus 2028' },
+    { nama: 'MikroTik Certified Network Associate (MTCNA)', penerbit: 'MikroTik', tahun: '2025', berlaku: 'Agustus 2028' },
   ],
 
   github: 'natannielz',
